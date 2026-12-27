@@ -1350,7 +1350,7 @@ var MOTIVATION2 = [
   var gb = document.getElementById("googleBtn");
   var guest = document.getElementById("guestBtn");
   if(!AUTH_CONFIGURED && gb){ gb.textContent = "Continue with Google \u2014 setup needed"; }
-  if(AUTH_CONFIGURED && guest){ guest.hidden = true; }
+  if(guest){ guest.hidden = false; } /* Offline entry stays visible even when Google sign-in is configured. */
 })();
 
 var currentGoal = "mine";
