@@ -262,12 +262,32 @@ body{background:radial-gradient(120% 55% at 88% -5%,rgba(255,122,61,.30),transpa
 #bmSection .bmZone.bmOn{fill:#c2410c;stroke:#9a3412}
 @keyframes bmPop{0%{transform:scale(1)}35%{transform:scale(1.07)}70%{transform:scale(.985)}100%{transform:scale(1)}}
 #bmSection .bmZone.bmPop{animation:bmPop .55s cubic-bezier(.34,1.4,.64,1)}
+@keyframes bmPushOut{0%{transform:scale(1,1)}40%{transform:scale(1.18,.92)}75%{transform:scale(.99,1.01)}100%{transform:scale(1,1)}}
+#bmSection[data-bmview="chest-arms"] .bmZone.bmPop{animation:bmPushOut .6s cubic-bezier(.34,1.4,.64,1)}
+@keyframes bmStepDown{0%{transform:translateY(0) scaleY(1)}35%{transform:translateY(7px) scaleY(.96)}65%{transform:translateY(-5px) scaleY(1.05)}100%{transform:translateY(0) scaleY(1)}}
+#bmSection[data-bmview="legs"] .bmZone.bmPop{animation:bmStepDown .62s cubic-bezier(.34,1.4,.64,1)}
+@keyframes bmSqueeze{0%{transform:scale(1,1)}40%{transform:scale(.86,.9)}70%{transform:scale(1.06,1.04)}100%{transform:scale(1,1)}}
+#bmSection[data-bmview="core"] .bmZone.bmPop{animation:bmSqueeze .6s cubic-bezier(.34,1.4,.64,1)}
+@keyframes bmRise{0%{transform:translateY(5px) scaleY(.98)}45%{transform:translateY(-9px) scaleY(1.04)}75%{transform:translateY(2px) scaleY(1)}100%{transform:translateY(0) scaleY(1)}}
+#bmSection[data-bmview="back"] .bmZone.bmPop{animation:bmRise .62s cubic-bezier(.34,1.4,.64,1)}
+@keyframes bmPulseAll{0%{transform:scale(1)}25%{transform:scale(1.05)}50%{transform:scale(.99)}75%{transform:scale(1.02)}100%{transform:scale(1)}}
+#bmSection[data-bmview="full"] .bmZone.bmPop{animation:bmPulseAll .68s cubic-bezier(.34,1.4,.64,1)}
 @keyframes bmReadIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #bmSection .bmReadout.bmReadIn{animation:bmReadIn .38s cubic-bezier(.22,1,.36,1)}
 #bmSection .bmReadout.bmReadIn .bmRow{animation:bmReadIn .38s cubic-bezier(.22,1,.36,1) both}
 #bmSection .bmReadout.bmReadIn .bmRow:nth-of-type(1){animation-delay:.03s}
 #bmSection .bmReadout.bmReadIn .bmRow:nth-of-type(2){animation-delay:.09s}
 #bmSection .bmReadout.bmReadIn .bmRow:nth-of-type(3){animation-delay:.15s}
+@keyframes bmInLeft{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+#bmSection[data-bmview="chest-arms"] .bmReadout.bmReadIn{animation-name:bmInLeft}
+@keyframes bmInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#bmSection[data-bmview="legs"] .bmReadout.bmReadIn{animation-name:bmInUp}
+@keyframes bmInSqueeze{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#bmSection[data-bmview="core"] .bmReadout.bmReadIn{animation-name:bmInSqueeze;transform-origin:center}
+@keyframes bmInDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+#bmSection[data-bmview="back"] .bmReadout.bmReadIn{animation-name:bmInDown}
+@keyframes bmInAll{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+#bmSection[data-bmview="full"] .bmReadout.bmReadIn{animation-name:bmInAll;transform-origin:center}
 #bmSection .bmLimb{fill:none;stroke:#e2eaef;stroke-width:19;stroke-linecap:round;transition:stroke .35s cubic-bezier(.34,1.4,.64,1),transform .45s cubic-bezier(.34,1.56,.64,1)}
 #bmSection .bmLegLimb{stroke-width:23}
 #bmSection .bmLimb.bmOn{stroke:#c2410c}
@@ -296,7 +316,7 @@ body{background:radial-gradient(120% 55% at 88% -5%,rgba(255,122,61,.30),transpa
 #bmSection .bmStep strong{display:block;font-size:16px;margin-bottom:2px}
 #bmSection .bmNum{flex:none;width:28px;height:28px;border-radius:50%;background:#c2410c;color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:1px}
 #bmSection .bmFine{margin-top:14px;padding-top:12px;border-top:1px solid light-dark(rgba(64,92,84,.16),rgba(255,255,255,.14))}
-@media (prefers-reduced-motion:reduce){#bmSection .bmZone,#bmSection .bmLimb,#bmSection .bmLimbHalo{transition:none}#bmSection .bmZone.bmPop,#bmSection .bmReadout.bmReadIn,#bmSection .bmReadout.bmReadIn .bmRow{animation:none!important}#bmSection .pf-chip:active{transform:none}}
+@media (prefers-reduced-motion:reduce){#bmSection .bmZone,#bmSection .bmLimb,#bmSection .bmLimbHalo{transition:none}#bmSection .bmZone.bmPop,#bmSection .bmReadout.bmReadIn,#bmSection .bmReadout.bmReadIn .bmRow,#bmSection[data-bmview="chest-arms"] .bmZone.bmPop,#bmSection[data-bmview="legs"] .bmZone.bmPop,#bmSection[data-bmview="core"] .bmZone.bmPop,#bmSection[data-bmview="back"] .bmZone.bmPop,#bmSection[data-bmview="full"] .bmZone.bmPop,#bmSection[data-bmview="chest-arms"] .bmReadout.bmReadIn,#bmSection[data-bmview="legs"] .bmReadout.bmReadIn,#bmSection[data-bmview="core"] .bmReadout.bmReadIn,#bmSection[data-bmview="back"] .bmReadout.bmReadIn,#bmSection[data-bmview="full"] .bmReadout.bmReadIn{animation:none!important}#bmSection .pf-chip:active{transform:none}}
 #appView section:not(.hero):not(.finishCelebrate){background:light-dark(rgba(255,255,255,.62),rgba(26,38,44,.58));backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid light-dark(rgba(255,255,255,.65),rgba(255,255,255,.16));border-radius:28px;box-shadow:0 18px 38px rgba(38,62,56,.16)}
 .hero{background:linear-gradient(160deg,rgba(66,94,86,.88),rgba(43,66,60,.92));backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);border:1px solid rgba(255,255,255,.35);border-radius:30px;box-shadow:0 20px 40px rgba(38,62,56,.28)}
 .heroVisual{background:rgba(255,255,255,.92);border-radius:24px}
@@ -2618,6 +2638,7 @@ window.pfShowPage = function(tab){
   try{ var _f=document.querySelector('[data-pf-area].on'); if(_f) view=_f.getAttribute('data-pf-area'); }catch(e){}
   function savedAreas(){ var out=[]; document.querySelectorAll('[data-pf-area].on').forEach(function(x){ out.push(x.getAttribute('data-pf-area')); }); if(!out.length) document.querySelectorAll('[data-pq-area].on').forEach(function(x){ out.push(x.getAttribute('data-pq-area')); }); return out; }
   function paint(pop){
+    var _sec=document.getElementById('bmSection'); if(_sec) _sec.setAttribute('data-bmview',view);
     document.querySelectorAll('[data-bmzone]').forEach(function(z){ var on=z.getAttribute('data-bmzone').split(' ').indexOf(view)>=0; z.classList.toggle('bmOn', on); if(pop){ if(on){ z.classList.remove('bmPop'); try{ z.getBoundingClientRect(); }catch(e){} z.classList.add('bmPop'); } else { z.classList.remove('bmPop'); } } });
     var _ro=document.querySelector('.bmReadout'); if(_ro && pop){ _ro.classList.remove('bmReadIn'); void _ro.offsetWidth; _ro.classList.add('bmReadIn'); }
     document.querySelectorAll('[data-bodymap]').forEach(function(b){ var on=b.getAttribute('data-bodymap')===view; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
