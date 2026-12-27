@@ -194,6 +194,30 @@ select.mealInput{padding-right:34px}
 }
 @media (max-width:360px){.bottomNav5 button{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.checkRow input[type=checkbox]::after{transition:none}}
+
+.pf-page-hidden{display:none!important}
+.pf-menuBtn{flex:none;width:auto;margin-top:0;min-height:52px;border:1px solid rgba(255,255,255,.65);border-radius:14px;background:rgba(255,255,255,.16);color:#fff;padding:10px 13px;font-weight:900;font-size:19px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.pf-menuBtnLabel{font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+.pf-drawerScrim{position:fixed;inset:0;z-index:70;background:rgba(10,15,20,.55);border:0;border-radius:0;padding:0;margin:0;width:100%;height:100%;cursor:pointer}
+.pf-drawerScrim[hidden]{display:none!important}
+.pf-drawer{position:fixed;top:0;left:0;bottom:0;z-index:71;width:min(320px,88vw);background:var(--strong);color:var(--text);border-right:1px solid var(--line);box-shadow:18px 0 40px rgba(16,24,40,.28);padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;animation:pfDrawerIn .22s cubic-bezier(.2,.8,.3,1) both}
+.pf-drawer[hidden]{display:none!important}
+@keyframes pfDrawerIn{from{transform:translateX(-24px);opacity:.6}to{transform:none;opacity:1}}
+.pf-drawerHead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.pf-drawerHead .logoBig{width:44px;height:44px;flex:none}
+.pf-drawerTitleWrap{flex:1;min-width:0}
+.pf-drawerName{font-size:21px;font-weight:900;letter-spacing:.02em;line-height:1.1}
+.pf-drawerTag{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px;line-height:1.3}
+.pf-drawerClose{flex:none;width:48px;height:48px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:26px;font-weight:900;line-height:1;cursor:pointer;margin-top:0;padding:0}
+.pf-drawerNav{display:flex;flex-direction:column;gap:8px}
+.pf-drawerItem{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:100%;min-height:60px;margin-top:0;padding:12px 16px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);cursor:pointer}
+.pf-drawerItem.isActive{background:var(--accent);border-color:var(--accent);color:var(--accentText)}
+.pf-drawerItem.isActive .pf-drawerItemHint{color:rgba(255,255,255,.88)}
+.pf-drawerItemLabel{font-size:19px;font-weight:900;line-height:1.15}
+.pf-drawerItemHint{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.3}
+.pf-drawerFoot{margin:16px 0 0;font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
+@media (prefers-reduced-motion:reduce){.pf-drawer{animation:none}}
+@media (max-width:430px){.brandHeader{gap:8px}.pf-menuBtn{padding:9px 11px}.brandName{font-size:23px}}
 </style>
 </head>
 <body>
@@ -247,10 +271,16 @@ select.mealInput{padding-right:34px}
 <button type="button" data-nav5="plan">Plan</button>
 <button type="button" data-nav5="settings">Settings</button>
 </nav>
-<div class="brandHeader"><svg class="logoBig" viewBox="0 0 100 100" role="img" aria-label="POWA FORGE logo"><rect x="4" y="4" width="92" height="92" rx="22" fill="#ff5a1f"/><path d="M56 10 24 54h19l-7 34 36-46H53l9-32z" fill="#ffffff"/><rect x="20" y="68" width="60" height="9" rx="4.5" fill="#101418"/><rect x="11" y="62" width="11" height="21" rx="4" fill="#101418"/><rect x="78" y="62" width="11" height="21" rx="4" fill="#101418"/></svg><div><div class="brandName">POWA FORGE</div><div class="brandTag">Build muscle. Tone firm. Show up daily.</div></div></div>
+<div class="brandHeader"><button type="button" class="pf-menuBtn" id="pfMenuBtn" aria-label="Open menu" aria-expanded="false"><span aria-hidden="true">☰</span><span class="pf-menuBtnLabel">Menu</span></button><svg class="logoBig" viewBox="0 0 100 100" role="img" aria-label="POWA FORGE logo"><rect x="4" y="4" width="92" height="92" rx="22" fill="#ff5a1f"/><path d="M56 10 24 54h19l-7 34 36-46H53l9-32z" fill="#ffffff"/><rect x="20" y="68" width="60" height="9" rx="4.5" fill="#101418"/><rect x="11" y="62" width="11" height="21" rx="4" fill="#101418"/><rect x="78" y="62" width="11" height="21" rx="4" fill="#101418"/></svg><div><div class="brandName">POWA FORGE</div><div class="brandTag">Build muscle. Tone firm. Show up daily.</div></div></div>
 
 
-<section class="hero" id="heroSection" aria-label="Today workout">
+<div class="pf-drawerScrim" id="pfDrawerScrim" hidden></div>
+<aside class="pf-drawer" id="pfDrawer" aria-label="Menu" hidden>
+<div class="pf-drawerHead"><svg class="logoBig" viewBox="0 0 100 100" role="img" aria-label="POWA FORGE logo"><rect x="4" y="4" width="92" height="92" rx="22" fill="#ff5a1f"/><path d="M56 10 24 54h19l-7 34 36-46H53l9-32z" fill="#ffffff"/><rect x="20" y="68" width="60" height="9" rx="4.5" fill="#101418"/><rect x="11" y="62" width="11" height="21" rx="4" fill="#101418"/><rect x="78" y="62" width="11" height="21" rx="4" fill="#101418"/></svg><div class="pf-drawerTitleWrap"><div class="pf-drawerName">POWA FORGE</div><div class="pf-drawerTag">Build muscle. Tone firm. Show up daily.</div></div><button type="button" class="pf-drawerClose" id="pfDrawerClose" aria-label="Close menu">×</button></div>
+<nav class="pf-drawerNav" aria-label="App sections"><button type="button" class="pf-drawerItem isActive" data-pf-drawer-tab="today" aria-current="page"><span class="pf-drawerItemLabel">Today</span><span class="pf-drawerItemHint">Your workout</span></button><button type="button" class="pf-drawerItem" data-pf-drawer-tab="timer"><span class="pf-drawerItemLabel">Timer</span><span class="pf-drawerItemHint">Guided workout timer</span></button><button type="button" class="pf-drawerItem" data-pf-drawer-tab="meals"><span class="pf-drawerItemLabel">Meals</span><span class="pf-drawerItemHint">Kitchen meal builder</span></button><button type="button" class="pf-drawerItem" data-pf-drawer-tab="photos"><span class="pf-drawerItemLabel">Photos</span><span class="pf-drawerItemHint">Photo check</span></button><button type="button" class="pf-drawerItem" data-pf-drawer-tab="plan"><span class="pf-drawerItemLabel">Plan</span><span class="pf-drawerItemHint">Build my plan</span></button><button type="button" class="pf-drawerItem" data-pf-drawer-tab="settings"><span class="pf-drawerItemLabel">Settings</span><span class="pf-drawerItemHint">Change anything</span></button></nav>
+<p class="pf-drawerFoot">Home workouts · Weekdays · 7:00 AM · No equipment</p>
+</aside>
+<section class="hero" id="heroSection" aria-label="Today workout" data-pf-page="today">
 <div class="heroTopRow"><span class="heroEyebrow" id="heroEyebrow">Next workout · Week 1</span><span class="heroStreak" id="heroStreak">Day 1 — start strong</span></div>
 <h2 class="heroTitle" id="heroTitle">Easy start</h2>
 <p class="heroSub" id="heroSub"></p>
@@ -264,7 +294,7 @@ select.mealInput{padding-right:34px}
 <p class="heroPush" id="heroPush"></p>
 </section>
 
-<section class="card" id="fcSection">
+<section class="card pf-page-hidden" id="fcSection" data-pf-page="plan">
 <div class="eyebrow">Health fit-check</div>
 <div id="fcBody">
 <h2>Quick fit-check — skip anything</h2>
@@ -289,7 +319,7 @@ select.mealInput{padding-right:34px}
 <button type="button" id="fcSkip" class="mealRemove">Skip for now</button>
 </section>
 
-<section class="card" id="phSection">
+<section class="card pf-page-hidden" id="phSection" data-pf-page="photos">
 <div class="eyebrow">Photo assessment</div>
 <div id="phBody">
 <h2>Onboarding photos — front &amp; side</h2>
@@ -331,7 +361,7 @@ select.mealInput{padding-right:34px}
 </section>
 
 
-<section class="card" id="pqSection">
+<section class="card pf-page-hidden" id="pqSection" data-pf-page="plan">
 <div class="eyebrow">Sign-up questionnaire</div>
 <div id="pqBody">
 <h2>Build my plan from my answers</h2>
@@ -389,7 +419,7 @@ select.mealInput{padding-right:34px}
 <button type="button" id="pqSkip" class="mealRemove">Skip for now</button>
 </section>
 
-<header>
+<header data-pf-page="today">
 <div class="eyebrow">Home workouts · Weekdays · 7:00 AM</div>
 <h1 id="nextTitle">Your next workout</h1>
 <p class="sub" id="nextSub"></p>
@@ -397,7 +427,7 @@ select.mealInput{padding-right:34px}
 </header>
 
 
-<section class="card" id="pfSettingsSection">
+<section class="card pf-page-hidden" id="pfSettingsSection" data-pf-page="settings">
 <div class="eyebrow">Settings</div>
 <h2>Change anything, any time</h2>
 <p class="sub">Save once and your plan, timer, meals and reminders follow. Your own body-area picks below win over photo hints; health red flags in the fit-check still override toward gentler work. Settings are saved only on this device.</p>
@@ -450,14 +480,21 @@ select.mealInput{padding-right:34px}
 <button type="button" id="pfPrivacyBtn2" class="pf-bigBtn">Privacy Policy</button>
 </section>
 
-<section class="card" id="weeksCard"></section>
+<section class="card" id="weeksCard" data-pf-page="today"></section>
 
-<section class="card">
+<section class="card" data-pf-page="today">
 <div class="eyebrow" id="dayTag"></div>
 <h2 id="dayTitle"></h2>
 <p class="sub" id="daySub"></p>
 <button type="button" class="primary doneBtn" id="doneBtn">Mark done</button>
 
+<ol class="ex" id="exList"></ol>
+<p class="note" id="easierTxt"></p>
+</section>
+<section class="card pf-page-hidden" data-pf-page="timer" aria-label="Workout timer">
+<div class="eyebrow">Workout timer</div>
+<h2>Your guided workout</h2>
+<p class="sub">Press Start workout and follow move by move. Finishing marks the workout done.</p>
 <div class="card" style="margin-top:16px">
 <div class="eyebrow center" id="timerEyebrow">Workout timer</div>
 <div class="timerCanvasWrap"><canvas class="model" id="timerCanvas" aria-label="Animated 3D model. Drag to turn it round."></canvas></div>
@@ -488,13 +525,10 @@ select.mealInput{padding-right:34px}
 <button type="button" id="endBtn" hidden>End</button>
 </div>
 </div>
-
-<ol class="ex" id="exList"></ol>
-<p class="note" id="easierTxt"></p>
 </section>
 
 
-<section class="card">
+<section class="card" data-pf-page="today">
 <div class="eyebrow">Choose your goal</div>
 <h2>What are we building?</h2>
 <button type="button" class="goalBtn sel" id="gMine" data-goal="mine"><strong>My 4-week plan</strong><span>Your current plan, weekdays 7:00 AM — unchanged, with Done ticks (timer above).</span></button>
@@ -504,7 +538,7 @@ select.mealInput{padding-right:34px}
 <div id="gTracks"></div>
 </section>
 
-<section class="card">
+<section class="card pf-page-hidden" data-pf-page="meals">
 <div class="eyebrow">Kitchen meal builder</div>
 <h2>What food do you already have?</h2>
 <p class="sub">Type foods from your kitchen — Nigerian or international — and how much you have. Estimates use rough standard per-100 g values (cooked weight where stated), not medical advice.</p>
@@ -541,7 +575,7 @@ select.mealInput{padding-right:34px}
 <p class="note" style="margin-top:14px">All numbers are rough general estimates (per-100 g standard values; mixed soups and fried foods vary a lot with oil and recipe). Not medical advice. For medical conditions, sharp pain, dizziness, or concerns about eating or body image, get professional help from a qualified doctor or dietitian.</p>
 </section>
 
-<section class="card">
+<section class="card pf-page-hidden" data-pf-page="settings">
 <div class="eyebrow">Account</div>
 <h2 id="accountTitle">Offline on this phone</h2>
 <p class="sub" id="accountStatus">No sign-in. Done ticks are saved only in this browser on this phone.</p>
@@ -550,7 +584,7 @@ select.mealInput{padding-right:34px}
 <button type="button" id="signOutBtn">Sign out / back to sign-in</button>
 </section>
 
-<section>
+<section data-pf-page="today">
 <h2>All 4 weeks</h2>
 <div id="allDays"></div>
 </section>
@@ -2170,22 +2204,12 @@ function renderHero5(){
   }catch(e){}
 }
 document.getElementById("heroStart").addEventListener("click", function(){
+  try{ if(window.pfShowPage) window.pfShowPage("timer"); }catch(e){}
   try{ startTimer(); }catch(e){}
-  var te = document.getElementById("timerEyebrow");
-  if(te) te.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+  try{ window.scrollTo({top:0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }catch(e){}
 });
 document.querySelectorAll("[data-nav5]").forEach(function(b){
-  b.addEventListener("click", function(){
-    var k = b.getAttribute("data-nav5"); var el = null;
-    document.querySelectorAll("[data-nav5]").forEach(function(x){ x.classList.toggle("isActive", x===b); x.removeAttribute("aria-current"); }); b.setAttribute("aria-current","page");
-    if(k === "today") el = document.getElementById("heroSection");
-    if(k === "timer") el = document.getElementById("timerEyebrow");
-    if(k === "meals"){ el = document.getElementById("mAdd"); if(el) el = el.closest("section") || el; }
-    if(k === "photos") el = document.getElementById("phSection");
-    if(k === "plan") el = document.getElementById("pqSection");
-    if(k === "settings") el = document.getElementById("pfSettingsSection");
-    if(el) el.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
-  });
+  b.addEventListener("click", function(){ var k=b.getAttribute("data-nav5"); if(window.pfShowPage) window.pfShowPage(k); });
 });
 if(typeof renderAll === "function"){
   var _renderAll5 = renderAll;
@@ -2280,7 +2304,7 @@ if($("mPhoto")) $("mPhoto").addEventListener("change", function(ev){
   r.readAsDataURL(f);
 });
 // --- Privacy scroll buttons ---
-["pfPrivacyBtn","pfPrivacyBtn2"].forEach(function(id){ var b=$(id); if(b) b.addEventListener("click", function(){ var el=$("pfPrivacySection"); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }); });
+["pfPrivacyBtn","pfPrivacyBtn2"].forEach(function(id){ var b=$(id); if(b) b.addEventListener("click", function(){ var av=document.getElementById("appView"); if(window.pfShowPage && av && !av.hidden) window.pfShowPage("settings"); var el=$("pfPrivacySection"); if(el) el.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); }); });
 // --- Install (PWA) ---
 var deferredInstall = null;
 window.addEventListener("beforeinstallprompt", function(ev){ ev.preventDefault(); deferredInstall = ev; document.querySelectorAll(".pf-install-btn").forEach(function(b){ b.textContent = "Install POWA FORGE"; }); });
@@ -2342,6 +2366,71 @@ if($("pfMotionBtn")) $("pfMotionBtn").addEventListener("click", function(){
   showCount();
 });
 showCount();
+})();
+</script>
+<script>
+"use strict";
+window.pfCloseDrawer = function(){
+  var d=document.getElementById("pfDrawer"), s=document.getElementById("pfDrawerScrim"), b=document.getElementById("pfMenuBtn");
+  if(d) d.hidden=true; if(s) s.hidden=true; if(b) b.setAttribute("aria-expanded","false");
+};
+window.pfOpenDrawer = function(){
+  var d=document.getElementById("pfDrawer"), s=document.getElementById("pfDrawerScrim"), b=document.getElementById("pfMenuBtn");
+  if(d) d.hidden=false; if(s) s.hidden=false; if(b) b.setAttribute("aria-expanded","true");
+};
+window.pfShowPage = function(tab){
+  var appView=document.getElementById("appView");
+  document.querySelectorAll("[data-pf-page]").forEach(function(el){
+    if(appView && el.closest("#appView")!==appView) return;
+    el.classList.toggle("pf-page-hidden", el.getAttribute("data-pf-page")!==tab);
+  });
+  document.querySelectorAll("[data-nav5]").forEach(function(b){
+    var on=b.getAttribute("data-nav5")===tab;
+    b.classList.toggle("isActive", on);
+    if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  document.querySelectorAll("[data-pf-drawer-tab]").forEach(function(b){
+    var on=b.getAttribute("data-pf-drawer-tab")===tab;
+    b.classList.toggle("isActive", on);
+    if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  var priv=document.getElementById("pfPrivacySection");
+  if(priv && appView){
+    if(appView.hidden){
+      if(priv.parentElement!==appView.parentElement && appView.parentElement) appView.parentElement.insertBefore(priv, appView);
+      priv.style.display="";
+    } else if(tab==="settings"){
+      appView.appendChild(priv);
+      priv.style.display="";
+    } else {
+      priv.style.display="none";
+    }
+  }
+  window.pfCloseDrawer();
+  try{ window.dispatchEvent(new Event("resize")); }catch(e){}
+  try{ window.scrollTo({top:0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }catch(e){}
+};
+(function(){
+  var menuBtn=document.getElementById("pfMenuBtn");
+  if(menuBtn) menuBtn.addEventListener("click", function(){ window.pfOpenDrawer(); });
+  var closeBtn=document.getElementById("pfDrawerClose");
+  if(closeBtn) closeBtn.addEventListener("click", function(){ window.pfCloseDrawer(); });
+  var scrim=document.getElementById("pfDrawerScrim");
+  if(scrim) scrim.addEventListener("click", function(){ window.pfCloseDrawer(); });
+  document.querySelectorAll("[data-pf-drawer-tab]").forEach(function(b){
+    b.addEventListener("click", function(){ window.pfShowPage(b.getAttribute("data-pf-drawer-tab")); });
+  });
+  document.addEventListener("keydown", function(ev){ if(ev.key==="Escape") window.pfCloseDrawer(); });
+  var av=document.getElementById("appView");
+  if(av && window.MutationObserver){
+    new MutationObserver(function(){
+      var priv=document.getElementById("pfPrivacySection");
+      if(av.hidden){ var m=document.querySelector("main"); if(priv && m) m.insertBefore(priv, av); if(priv) priv.style.display=""; return; }
+      var t=document.querySelector("[data-nav5].isActive");
+      window.pfShowPage(t ? t.getAttribute("data-nav5") : "today");
+    }).observe(av,{attributes:true,attributeFilter:["hidden"]});
+  }
+  window.pfShowPage("today");
 })();
 </script>
 </body>
