@@ -539,11 +539,11 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <script>
 "use strict";
 /* ===== SIGN-IN CONFIG =====
-   Separate POWA FORGE Supabase project only (public values, never secrets):
-   fill SUPABASE_URL + SUPABASE_ANON_KEY with the new project's URL and
-   anon/publishable key, or set localStorage pf-supa-url / pf-anon-key. */
-var SUPABASE_URL = (function(){try{return localStorage.getItem("pf-supa-url")||"";}catch(e){return "";}})();
-var SUPABASE_ANON_KEY = (function(){try{return localStorage.getItem("pf-anon-key")||"";}catch(e){return "";}})();
+   Separate POWA FORGE Supabase project only (ozfnmqwnfldqvdpyyuqp, eu-west-1).
+   Public project URL + anon/publishable key only - never a secret. Defaults
+   below point at that project; localStorage pf-supa-url / pf-anon-key override. */
+var SUPABASE_URL = (function(){try{return localStorage.getItem("pf-supa-url")||"https://ozfnmqwnfldqvdpyyuqp.supabase.co";}catch(e){return "https://ozfnmqwnfldqvdpyyuqp.supabase.co";}})();
+var SUPABASE_ANON_KEY = (function(){try{return localStorage.getItem("pf-anon-key")||"sb_publishable_vjpFNDt77QkyVovQAw4U3Q_nvWdezcT";}catch(e){return "sb_publishable_vjpFNDt77QkyVovQAw4U3Q_nvWdezcT";}})();
 var AUTH_CONFIGURED = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 
 const BASE = {
@@ -1237,10 +1237,12 @@ function authMsg(t){ $("authMsg").textContent=t||""; }
 function setMode(m){ authMode=m; $("tabSignin").classList.toggle("on", m==="signin"); $("tabSignup").classList.toggle("on", m==="signup"); $("authSubmit").textContent = m==="signin"? "Sign in" : "Create account"; $("password").setAttribute("autocomplete", m==="signin"? "current-password" : "new-password"); authMsg(""); }
 $("tabSignin").addEventListener("click", function(){ setMode("signin"); });
 $("tabSignup").addEventListener("click", function(){ setMode("signup"); });
-function enterApp(label){
+var AUTH_SIGNED_IN=false;
+function enterApp(label, signedIn){
+  AUTH_SIGNED_IN=!!signedIn;
   $("authView").hidden=true; $("appView").hidden=false;
   $("accountTitle").textContent=label||"Offline on this phone";
-  $("accountStatus").textContent = AUTH_CONFIGURED? ("Signed in. Done ticks are saved on this phone.") : "Offline on this phone. Done ticks are saved only in this browser.";
+  $("accountStatus").textContent = AUTH_SIGNED_IN? ("Signed in. Done ticks are saved on this phone.") : "Offline on this phone. Done ticks are saved only in this browser.";
   renderAll(true); window.scrollTo(0,0);
 }
 function signInFailedMsg(){
@@ -1259,7 +1261,7 @@ $("authForm").addEventListener("submit", function(ev){
     $("password").value="";
     if(!res.ok){ authMsg((res.j && (res.j.msg || res.j.message || res.j.error_description)) || "Sign-in failed. Check your email and password."); return; }
     if(res.j && res.j.access_token){ try{ sessionStorage.setItem("exercise-session", res.j.access_token); }catch(e){} }
-    enterApp(email);
+    enterApp(email, true);
   })
   .catch(function(){ $("password").value=""; authMsg("Could not reach sign-in. Check your connection and try again."); });
 });
@@ -1268,9 +1270,16 @@ $("googleBtn").addEventListener("click", function(){
   var base=SUPABASE_URL.replace(/\/+$/,"");
   var redirectHome = "https://xavier235.github.io/powa-forge/";
   if(/^https?:$/.test(location.protocol) && location.hostname !== "xavier235.github.io"){ redirectHome = location.origin + location.pathname; }
-  location.href = base+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(redirectHome);
+  authMsg("Checking Google sign-in\u2026");
+  fetch(base+"/auth/v1/settings", {headers:{"apikey":SUPABASE_ANON_KEY}})
+  .then(function(r){ return r.json(); })
+  .then(function(j){
+    if(j && j.external && j.external.google){ location.href = base+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(redirectHome); }
+    else { authMsg("Google sign-in is not switched on yet. Use the email sign-in above, or Use offline on this phone."); }
+  })
+  .catch(function(){ authMsg("Could not check Google sign-in. Check your connection, or use Use offline on this phone."); });
 });
-$("guestBtn").addEventListener("click", function(){ enterApp("Offline on this phone"); });
+$("guestBtn").addEventListener("click", function(){ enterApp("Offline on this phone", false); });
 $("signOutBtn").addEventListener("click", function(){ try{sessionStorage.removeItem("exercise-session");}catch(e){} $("appView").hidden=true; $("authView").hidden=false; $("password").value=""; authMsg(""); });
 $("remindBtn").addEventListener("click", function(){
   var btn=$("remindBtn");
@@ -1291,12 +1300,12 @@ $("remindBtn").addEventListener("click", function(){
   else { arm(); }
 });
 (function initAuth(){
-  if(/[?&]guest=1/.test(location.search)){ enterApp("Offline on this phone"); return; }
+  if(/[?&]guest=1/.test(location.search)){ enterApp("Offline on this phone", false); return; }
   var hash=location.hash||"";
   var m=hash.match(/access_token=([^&]+)/);
-  if(m){ try{ sessionStorage.setItem("exercise-session", decodeURIComponent(m[1])); }catch(e){} history.replaceState(null,"",location.pathname+location.search); enterApp("Signed in with Google"); return; }
+  if(m){ try{ sessionStorage.setItem("exercise-session", decodeURIComponent(m[1])); }catch(e){} history.replaceState(null,"",location.pathname+location.search); enterApp("Signed in with Google", true); return; }
   var saved=null; try{ saved=sessionStorage.getItem("exercise-session"); }catch(e){}
-  if(saved && AUTH_CONFIGURED){ enterApp("Welcome back"); return; }
+  if(saved && AUTH_CONFIGURED){ enterApp("Welcome back", true); return; }
   renderAll(true);
 })();
 </script>
