@@ -996,7 +996,7 @@ function animatedJoints(visual, phase) {
       return cycleSets([up, pose], phase);
     }
     case 'kneePlank': case 'plank': {
-      const breathed = shiftJoints(pose, ['head', 'neck', 'chest', 'pelvis', 'shL', 'shR'], 0.02);
+      const breathed = shiftJoints(pose, ['head', 'neck', 'chest', 'pelvis', 'shL', 'shR'], 0.04);
       return mixSets(pose, breathed, upDown(phase));
     }
     case 'walkout': {
@@ -1413,7 +1413,7 @@ function renderAll(rebuildTimer){
   $("doneBtn").classList.toggle("on", done);
   $("easierTxt").textContent=w.easier;
   var list=$("exList"); list.innerHTML="";
-  models = models.filter(function(m){ return m.canvas===timerModel.canvas; });
+  models = models.filter(function(m){ return m.canvas.isConnected && !list.contains(m.canvas); });
   w.exercises.forEach(function(ex){
     var li=document.createElement("li");
     var th=document.createElement("span"); th.className="thumb";
@@ -2347,7 +2347,7 @@ function renderHero5(){
     $("heroTitle").textContent = w.title;
     $("heroSub").textContent = w.weekday + ", " + fmtDate(w.date) + " \u00b7 " + w.minutes + " \u00b7 at home, no equipment";
     var first = w.exercises[0];
-    if(first && heroModel5){ heroModel5.visual = first.visual; heroModel5.yaw = (POSES[first.visual] || POSES.march).yaw; heroModel5.pitch = 0.32; }
+    if(first && heroModel5){ heroModel5.visual = first.visual; heroModel5.yaw = (POSES[first.visual] || POSES.march).yaw; heroModel5.pitch = 0.32; try{ drawOne(heroModel5, REDUCED? null : 0); }catch(e){} }
     var chips = [w.minutes, WEEK_INTENSITY5[w.week - 1] || "Build up"].concat(heroFocus5(w)).concat(["7:00 AM"]);
     $("heroChips").innerHTML = chips.map(function(c){ return "<span class=\"chip\">" + c + "</span>"; }).join("");
     var wk = WORKOUTS.filter(function(x){ return x.week === w.week; });
