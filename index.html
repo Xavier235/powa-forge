@@ -1,0 +1,2361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c2410c">
+<meta name="description" content="POWA FORGE: home workouts that build muscle or tone firm, guided timer, kitchen meal builder, motivation. Works offline after first load when hosted.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="POWA FORGE">
+<title>POWA FORGE — Exercise routine</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--panel:light-dark(#f4f7fa,#1a2129);--strong:light-dark(#ffffff,#202933);--text:light-dark(#16202a,#f2f6fa);--muted:light-dark(#5b6a77,#aebcc8);--line:light-dark(#dce5ec,#2e3a47);--accent:#2f7fb8;--accentText:#fff;--doneBg:light-dark(#e7f3e8,#213528);--doneText:light-dark(#17612d,#a9dfb2)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:28px;margin:8px 0}h2{font-size:22px;margin:6px 0}.sub{color:var(--muted);font-size:16px;line-height:1.45}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;margin:16px 0}
+.cardStrong{background:var(--strong) same}
+button{font:inherit;min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--strong);color:var(--text);padding:12px 16px;cursor:pointer;width:100%;margin-top:10px}
+button.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent);font-weight:800;font-size:17px}
+button:disabled{opacity:.55}
+input{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--strong);color:var(--text);padding:12px 14px;font:inherit;margin-top:6px}
+label{display:block;font-weight:700;margin-top:14px}
+.tabs{display:flex;gap:8px}.tabs button{flex:1}.tabs button.on{background:var(--accent);color:var(--accentText);border-color:var(--accent)}
+.msg{min-height:22px;color:#c0392b;font-weight:600}.note{color:var(--muted);font-size:14px;line-height:1.5}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 14px}.bar span{display:block;height:100%;background:var(--accent)}
+.weekRow{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+canvas.model{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.modelWrap{width:100%;aspect-ratio:4/3;touch-action:pan-y}
+.timerCanvasWrap{width:200px;max-width:100%;margin:10px auto 4px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 8px;aspect-ratio:4/3}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:4px 0 0}
+.timerTitle{font-size:23px;font-weight:850;text-align:center;margin-top:8px}
+.center{text-align:center}.clock{font-size:56px;font-weight:850;text-align:center;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:8px}
+.controls{display:flex;gap:10px;flex-wrap:wrap}.controls button{flex:1 1 110px;width:auto}
+.controls button.primary{flex:1 1 100%}
+ol.ex{list-style:none;margin:0;padding:0}ol.ex li{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.thumb{flex:none;width:96px;min-width:96px;background:var(--strong);border:1px solid var(--line);border-radius:14px;padding:4px 6px}
+.thumb .modelWrap{aspect-ratio:4/3}
+.exName{font-weight:800;font-size:16px}.exDose{color:var(--muted);font-size:15px}.exTime{color:var(--accent);font-size:13px;font-weight:800}
+.dayRow{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin:8px 0;background:var(--strong)}
+.dayRow.sel{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.doneBtn.on{background:var(--doneBg);color:var(--doneText);border-color:var(--doneBg)}
+[hidden]{display:none!important}
+
+#splash{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#101418,#7a2b00 55%,#1d4ed8);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#splash .logoBig{width:110px;height:110px;animation:splashPop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes splashPop{from{transform:scale(.55) rotate(-7deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.splashName{font-size:44px;font-weight:900;letter-spacing:.03em;line-height:1}
+.splashBar{width:min(270px,72%);height:12px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+.splashBar span{display:block;height:100%;width:0;background:#ffb020;animation:splashLoad 1.45s ease forwards}
+@keyframes splashLoad{to{width:100%}}
+#splashEnter{min-width:190px;width:auto;font-size:17px}
+.brandHeader{background:linear-gradient(135deg,#ff5a1f,#c2410c 55%,#1d4ed8);color:#fff;border-radius:22px;padding:16px 18px;display:flex;gap:14px;align-items:center;margin:16px 0}
+.brandHeader .logoBig{width:58px;height:58px;flex:none}
+.brandName{font-size:30px;font-weight:900;line-height:1}
+.brandTag{font-size:14px;font-weight:800;opacity:.94;margin-top:5px}
+.googleBig{min-height:64px;font-size:18px;margin-top:16px}
+.divider{text-align:center;color:var(--muted);font-weight:800;margin:18px 0 4px}
+.goalBtn{width:100%;text-align:left;min-height:64px;margin-top:10px}
+.goalBtn.sel{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.goalBtn strong{display:block;font-size:17px}
+.goalBtn span{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.35}
+button{transition:transform .18s cubic-bezier(.2,1.8,.4,1)}
+button:active{transform:scale(.96)}
+h1{font-size:34px}
+.clock{font-size:64px}
+.mealGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mealLabel{display:block;font-size:14px;font-weight:800;margin-top:12px}
+.mealInput{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--strong);color:var(--text);padding:11px 12px;font:inherit;font-size:16px;margin-top:6px}
+.mealItem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.mealRemove{width:auto;flex:none;min-height:44px;margin-top:0}
+@media (prefers-reduced-motion: reduce){
+  #splash .logoBig{animation:none}
+  .splashBar span{animation:none;width:100%}
+  button{transition:none}
+  button:active{transform:none}
+}
+
+
+.pqDays{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pqDay{flex:1 1 auto;min-height:52px;min-width:44px;width:auto;margin-top:0}
+.pqDay.on{background:var(--accent);color:var(--accentText);border-color:var(--accent)}
+.pqBanner{background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700;line-height:1.5}
+
+.hero{background:linear-gradient(145deg,#ff5a1f 0%,#c2410c 48%,#1d4ed8 118%);color:#fff;border-radius:26px;padding:20px 18px 18px;margin:0 0 16px;box-shadow:0 14px 30px rgba(194,65,12,.28)}
+.heroTopRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.heroEyebrow{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#ffe1b3}
+.heroStreak{flex:none;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:900}
+.heroTitle{font-size:34px;font-weight:900;line-height:1.08;margin:10px 0 6px;color:#fff}
+.heroSub{margin:0;font-size:16px;font-weight:700;line-height:1.4;color:#fff7ed}
+.heroVisual{width:248px;max-width:88%;margin:16px auto 4px;background:rgba(255,255,255,.94);border-radius:20px;padding:8px 10px}
+.heroHint{text-align:center;font-size:13px;font-weight:700;color:#ffe9d6;margin:0}
+.chipRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:850;color:#fff}
+.heroMetaRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.weekDots{display:flex;gap:8px}
+.wdot{width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.75)}
+.wdot.done{background:#fff}
+.wdot.today{box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.heroWeekText{font-weight:900;font-size:15px}
+.heroProgress{height:12px;border-radius:999px;background:rgba(255,255,255,.3);overflow:hidden;margin-top:12px}
+.heroProgress span{display:block;height:100%;background:#fff;border-radius:inherit;transition:width .25s ease}
+.heroProgressText{margin:8px 0 0;font-size:14px;font-weight:800;color:#ffedd5}
+.heroStart{width:100%;min-height:76px;margin-top:16px;border:0;border-radius:20px;background:#fff;color:#c2410c;font-size:23px;font-weight:900;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.heroPush{margin:14px 0 0;font-size:16px;font-weight:800;line-height:1.45;color:#fff}
+.timerCanvasWrap{width:262px;max-width:92%;margin:12px auto 4px}
+.card.phaseWork{border-top:7px solid #ff5a1f}
+.card.phaseRest{border-top:7px solid #2f7fb8}
+.phaseWork #timerClock{color:#d9480f}
+.phaseRest #timerClock{color:#1d6fb8}
+.phaseRest #timerBar{background:#2f7fb8}
+.card.finishCelebrate{background:linear-gradient(145deg,#ff5a1f 0%,#c2410c 52%,#1d4ed8 120%);color:#fff}
+.card.finishCelebrate #timerTitle{color:#fff;font-size:32px}
+.card.finishCelebrate #timerDetail,.card.finishCelebrate #timerMeta,.card.finishCelebrate #timerNext{color:#fff}
+.finishRing{width:98px;height:98px;border-radius:50%;background:#fff;color:#c2410c;font-size:56px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;margin:6px auto 14px;animation:finishPop5 .65s cubic-bezier(.2,1.7,.4,1) both;box-shadow:0 10px 22px rgba(0,0,0,.25)}
+@keyframes finishPop5{from{transform:scale(.5) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.bottomNav5{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:6px;background:light-dark(#ffffff,#141a21);border-top:1px solid #8a97a3;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px))}
+.bottomNav5 button{flex:1 1 0;min-height:56px;border:1px solid #8a97a3;border-radius:14px;background:light-dark(#f4f7fa,#1a2129);color:light-dark(#16202a,#f2f6fa);font-size:15px;font-weight:900;width:auto;margin-top:0}
+.bottomNav5 button:first-child{background:#2f7fb8;color:#fff;border-color:#2f7fb8}
+#appView{padding-bottom:92px}
+@media(prefers-reduced-motion:reduce){.finishRing{animation:none}.heroProgress span{transition:none}}
+.bottomNav5{width:100%;box-sizing:border-box}
+.bottomNav5 button{min-width:0;padding:8px 2px;font-size:14px}
+.card.finishCelebrate .hint{color:#fff}
+
+.pf-chipRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pf-chip{flex:1 1 auto;min-height:56px;min-width:44px;border:1px solid #8a97a3;border-radius:14px;background:#f4f7fa;color:#16202a;font-weight:900;font-size:16px;cursor:pointer;padding:12px 10px;width:auto;margin-top:0}
+.pf-chip.on{background:#c2410c;color:#fff;border-color:#c2410c}
+.pf-setupStep{background:#f4f7fa;border:1px solid #8a97a3;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.55;margin-top:12px}
+.pf-setupStep strong{display:block;font-size:17px;margin-bottom:5px}
+.pf-code{display:block;margin-top:8px;background:#fff;border:1px solid #8a97a3;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:800;word-break:break-all}
+.pf-warn{background:#fff1f1;border:1px solid #b3261e;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.55;margin-top:14px}
+.pf-saved{background:#e6f4ea;border:1px solid #1e7e34;border-radius:14px;padding:12px 14px;font-weight:800;margin-top:14px}
+#pfOffline{position:fixed;top:0;left:0;right:0;z-index:80;background:#101418;color:#fff;text-align:center;font-weight:800;font-size:15px;padding:10px 14px}
+.pf-photoPrev{width:100%;max-height:220px;object-fit:contain;border-radius:14px;border:1px solid #8a97a3;display:block;margin-top:10px}
+.pf-bigBtn{width:100%;min-height:56px;font-size:17px;font-weight:900;margin-top:14px}
+@media (prefers-color-scheme:dark){.pf-setupStep{background:#1a2129}.pf-code{background:#101418}.pf-warn{background:#3a1717}.pf-saved{background:#123324}}
+
+/* POWA FORGE experimental redesign: bold type, layered depth, springy motion */
+body{background:radial-gradient(120% 55% at 88% -5%,rgba(255,90,31,.20),transparent 55%),radial-gradient(90% 45% at -10% 28%,rgba(29,78,216,.14),transparent 55%),linear-gradient(180deg,#fff7ed,#ffffff 30%)}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(120% 55% at 88% -5%,rgba(255,90,31,.22),transparent 55%),radial-gradient(90% 45% at -10% 28%,rgba(59,130,246,.16),transparent 55%),#0d1117}}
+h1,h2,.brandName,.splashName,.heroTitle,#timerClock{font-weight:900;letter-spacing:.02em;text-transform:uppercase}
+h1{font-size:34px;line-height:1.08}
+h2{font-size:25px;line-height:1.15}
+.heroTitle{font-size:40px;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+#timerClock{font-size:64px;text-shadow:0 4px 18px rgba(217,72,15,.25)}
+.card,.hero{border-radius:24px;box-shadow:0 14px 32px rgba(16,24,40,.12)}
+.hero{box-shadow:0 24px 48px rgba(194,65,12,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+.heroVisual{transform:perspective(720px) rotateX(2deg) rotateY(-3deg);transition:transform .35s cubic-bezier(.2,1.6,.4,1);box-shadow:0 16px 30px rgba(0,0,0,.28)}
+.heroVisual:hover{transform:perspective(720px) rotateX(0deg) rotateY(4deg) scale(1.02)}
+button{transition:transform .18s cubic-bezier(.2,1.8,.4,1),box-shadow .18s ease}
+button:active{transform:scale(.96)}
+.primary{box-shadow:0 12px 24px rgba(194,65,12,.32);letter-spacing:.02em}
+.heroStart{box-shadow:0 14px 26px rgba(0,0,0,.32)}
+@keyframes pfRise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{animation:pfRise .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes clockPulse{from{transform:scale(1)}to{transform:scale(1.025)}}
+#timerClock{animation:clockPulse .9s ease-in-out infinite alternate}
+.bottomNav5{backdrop-filter:blur(14px);box-shadow:0 -10px 30px rgba(16,24,40,.16)}
+.pf-chip{transition:transform .18s cubic-bezier(.2,1.8,.4,1)}
+.pf-chip:active{transform:scale(.95)}
+.pf-setupStep{border-left:6px solid #c2410c}
+.mealInput:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
+#splash{background:linear-gradient(160deg,#101418,#7a2b00 45%,#c2410c 70%,#1d4ed8 125%)}
+.splashName{text-shadow:0 5px 0 rgba(0,0,0,.25);font-size:46px}
+.goalBtn.sel{box-shadow:0 12px 26px rgba(194,65,12,.28)}
+@media (prefers-reduced-motion:reduce){
+ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{animation:none}
+ #timerClock{animation:none}
+ .heroVisual{transform:none;transition:none}
+ button{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="splash"><svg class="logoBig" viewBox="0 0 100 100" role="img" aria-label="POWA FORGE logo"><rect x="4" y="4" width="92" height="92" rx="22" fill="#ff5a1f"/><path d="M56 10 24 54h19l-7 34 36-46H53l9-32z" fill="#ffffff"/><rect x="20" y="68" width="60" height="9" rx="4.5" fill="#101418"/><rect x="11" y="62" width="11" height="21" rx="4" fill="#101418"/><rect x="78" y="62" width="11" height="21" rx="4" fill="#101418"/></svg><div class="splashName">POWA FORGE</div><p style="margin:0;font-weight:800;font-size:17px">Build muscle. Tone firm. Show up daily.</p><div class="splashBar"><span></span></div><button type="button" id="splashEnter" class="primary" hidden>Enter workout</button><p id="splashLoading" style="margin:0">Loading your workout…</p></div>
+<div id="pfOffline" hidden>You are offline - POWA FORGE is saved on this phone and still works. Workouts, timer, meals and your saved ticks are here.</div>
+<main>
+<section id="authView" class="card">
+<div class="eyebrow">Exercise routine · Weekdays 7:00 AM</div>
+<h1>Welcome to POWA FORGE</h1>
+<p class="sub">Use your email and password, or Google. Your password is never saved on this phone or in this file — when sign-in is connected it goes straight to Supabase, and Google sign-in goes through Google.</p>
+<button type="button" id="googleBtn" class="primary googleBig">Continue with Google</button>
+<p class="divider">or use your email</p>
+<div class="tabs">
+<button type="button" id="tabSignin" class="on">Sign in</button>
+<button type="button" id="tabSignup">Create account</button>
+</div>
+<form id="authForm">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+<p class="msg" id="authMsg" role="status"></p>
+<button type="submit" class="primary" id="authSubmit">Sign in</button>
+</form>
+<button type="button" id="guestBtn">Use offline on this phone — no sign-in</button>
+<button type="button" id="pfPrivacyBtn" class="pf-bigBtn">Privacy Policy</button>
+<button type="button" id="pfInstallBtn" class="pf-bigBtn pf-install-btn">Install POWA FORGE on this phone</button>
+<div id="pfInstallGuide" class="pf-setupStep" hidden><strong>Install POWA FORGE</strong>Install only works from the hosted https web address - a single downloaded file cannot be installed as an app. Android phone: open the POWA FORGE web address in Chrome, then tap Install when the browser offers it, or open the browser menu (three dots) and tap "Install app" / "Add to Home screen". iPhone or iPad: open the web address in Safari, tap the Share button, then "Add to Home Screen", then Add. After installing, POWA FORGE opens offline from your Home Screen once it has loaded online one time.</div>
+<p class="note" id="authNote">Note: Google and password sign-in only work after the one Supabase setup step (a separate Supabase project for this app, with Google turned on there). Until then this screen will say setup is needed and will <b>not</b> send or save your password. Offline mode still works fully; Done ticks are saved only on this phone.</p>
+</section>
+
+
+<section class="card" id="pfSetupSection">
+<div class="eyebrow">Google sign-in setup</div>
+<h2>Turn on Google sign-in - plain steps</h2>
+<p class="sub">Google sign-in needs POWA FORGE hosted at a real https web address to work. A downloaded file opened on its own cannot complete Google's return trip, so until it is hosted, Google sign-in stays "not configured yet" and the offline button is the way in. No password or secret ever goes into this app or into chat.</p>
+<div class="pf-setupStep"><strong>Step 1 - Where sign-in lives: Supabase</strong>Accounts live safely in Supabase, not in any app file. You can reuse the existing AugurEdu Supabase project (brcoyzwhsnfhlktqshvk) or make a new Supabase project just for POWA FORGE. Your password is held by Supabase and Google - never by POWA FORGE itself.</div>
+<div class="pf-setupStep"><strong>Step 2 - Google Cloud Console: make the OAuth client</strong>Go to Google Cloud Console, then APIs and Services, then Credentials, then Create credentials, then OAuth client ID (Web application). Under "Authorized redirect URIs" add exactly this address, on its own line:<span class="pf-code">https://brcoyzwhsnfhlktqshvk.supabase.co/auth/v1/callback</span>Under "Authorized JavaScript origins" add the Supabase address:<span class="pf-code">https://brcoyzwhsnfhlktqshvk.supabase.co</span>If a new Supabase project is used instead, use that project's address in the same two places.</div>
+<div class="pf-setupStep"><strong>Step 3 - Paste Google's keys ONLY inside Supabase</strong>In Supabase, open Authentication, then Providers, then Google, turn Google on, and paste the Google Client ID and Client Secret there only. Never paste the Client Secret into POWA FORGE, and never send it in chat. The secret stays inside Supabase.</div>
+<div class="pf-setupStep"><strong>Step 4 - Supabase Auth URL settings</strong>In Supabase, open Authentication, then URL Configuration. Site URL is wherever POWA FORGE is hosted:<span class="pf-code" data-live-url>https://xavier235.github.io/powa-forge/</span>Add that same web address under Redirect URLs too, so Google can send you back after sign-in:<span class="pf-code" data-live-url>https://xavier235.github.io/powa-forge/</span></div>
+<div class="pf-setupStep"><strong>Step 5 - Public details on this page</strong>Below, you may paste two public values: your Supabase URL and your anon/publishable key. These two are safe to show in a browser - they are not secrets. They only tell POWA FORGE which Supabase project to talk to.</div>
+<div class="pf-warn"><strong>Never paste these here or in chat:</strong> your Google Client Secret, your Supabase service-role key, or any password. If a key can log you in as admin, it does not belong in POWA FORGE.</div>
+<label class="mealLabel">Supabase URL (public)<input class="mealInput" id="pfSupaUrl" type="text" inputMode="url" placeholder="https://brcoyzwhsnfhlktqshvk.supabase.co"></label>
+<label class="mealLabel">Supabase anon / publishable key (public)<input class="mealInput" id="pfAnonKey" type="text" placeholder="Paste the public anon key only"></label>
+<button type="button" id="pfSetupSave" class="primary pf-bigBtn">Save public Supabase details</button>
+<p id="pfSetupSaved" class="pf-saved" hidden>Saved on this device. These two public values only point POWA FORGE at your Supabase project.</p>
+<button type="button" id="pfGoogleTest" class="primary pf-bigBtn" disabled>Continue with Google - not configured yet</button>
+<p class="note">Still needs Debola/the owner: the Google Cloud OAuth client (Step 2), pasting Google's ID and Secret inside Supabase only (Step 3), the Supabase URL settings (Step 4) using the live address above, and POWA FORGE hosted at that https address (done - see Install). Nothing secret is asked for in chat.</p>
+</section>
+
+<section class="card" id="pfPrivacySection">
+<div class="eyebrow">Privacy Policy</div>
+<h2>Your privacy in POWA FORGE, in plain words</h2>
+<p class="sub">Last updated: 27 December 2026. Owner to fill contact: add the app owner's support email or contact address here before sharing POWA FORGE with other people. (No business name, address or contact is invented on this page.)</p>
+<div class="pf-setupStep"><strong>1. What POWA FORGE keeps</strong>Only what you give it: your account email when Google sign-in is switched on, your questionnaire and Settings answers (goal, body details, health ticks, training days, sleep and wake times, foods to avoid), your workout done ticks and streak, the meals you build, and the front/side assessment photos you choose to add. Nothing else is collected by this app.</div>
+<div class="pf-setupStep"><strong>2. Where it lives - pick your version</strong>In the Wabi app: inside that app's private store, on your own Wabi account only. In this downloaded/hosted file: only on that phone/device, in that browser's local storage - the file itself sends your answers, meals and photos nowhere. If you finish the Google setup in Supabase: your sign-in email and password are handled by Supabase (never inside the app file), and your POWA FORGE answers can be saved with that account there.</div>
+<div class="pf-setupStep"><strong>3. Your photos</strong>Assessment and meal photos stay private on your own account/device. They are never posted publicly by this app and never sold. A photo alone cannot diagnose anything, and this app makes no medical claims and does not use real medical records.</div>
+<div class="pf-setupStep"><strong>4. Rough numbers</strong>Calorie, protein and photo-guide numbers are rough general estimates only - not medical advice, not a precise measurement of your body.</div>
+<div class="pf-setupStep"><strong>5. Deleting your things and signing out</strong>Delete assessment photos any time in the Photos section or in Settings (one photo, or all of them). Meal entries clear when you remove them in the meal builder. In this file, use Sign out on the login screen to clear the sign-in kept on that device. To delete saved data in this file: clear the browser's site data for this address, or delete the file itself.</div>
+<div class="pf-setupStep"><strong>6. The offline file</strong>Because this file works offline, everything you enter in it stays on that device only. If you delete the file or clear browser storage, that information is gone from the file - keep your own copy if you need it.</div>
+</section>
+
+<section id="appView" hidden>
+<nav class="bottomNav5" aria-label="App sections">
+<button type="button" data-nav5="today">Today</button>
+<button type="button" data-nav5="timer">Timer</button>
+<button type="button" data-nav5="meals">Meals</button>
+<button type="button" data-nav5="photos">Photos</button>
+<button type="button" data-nav5="plan">Plan</button>
+<button type="button" data-nav5="settings">Settings</button>
+</nav>
+<div class="brandHeader"><svg class="logoBig" viewBox="0 0 100 100" role="img" aria-label="POWA FORGE logo"><rect x="4" y="4" width="92" height="92" rx="22" fill="#ff5a1f"/><path d="M56 10 24 54h19l-7 34 36-46H53l9-32z" fill="#ffffff"/><rect x="20" y="68" width="60" height="9" rx="4.5" fill="#101418"/><rect x="11" y="62" width="11" height="21" rx="4" fill="#101418"/><rect x="78" y="62" width="11" height="21" rx="4" fill="#101418"/></svg><div><div class="brandName">POWA FORGE</div><div class="brandTag">Build muscle. Tone firm. Show up daily.</div></div></div>
+
+
+<section class="hero" id="heroSection" aria-label="Today workout">
+<div class="heroTopRow"><span class="heroEyebrow" id="heroEyebrow">Next workout · Week 1</span><span class="heroStreak" id="heroStreak">Day 1 — start strong</span></div>
+<h2 class="heroTitle" id="heroTitle">Easy start</h2>
+<p class="heroSub" id="heroSub"></p>
+<div class="heroVisual"><canvas class="model" id="heroCanvas" aria-label="Animated 3D model. Drag to turn it round."></canvas></div>
+<p class="heroHint">Animated 3D model — drag to turn it round</p>
+<div class="chipRow" id="heroChips"></div>
+<div class="heroMetaRow"><div class="weekDots" id="heroDots"></div><span class="heroWeekText" id="heroWeekText"></span></div>
+<div class="heroProgress"><span id="heroBarFill"></span></div>
+<p class="heroProgressText" id="heroProgressText"></p>
+<button type="button" class="heroStart" id="heroStart">▶ START WORKOUT</button>
+<p class="heroPush" id="heroPush"></p>
+</section>
+
+<section class="card" id="fcSection">
+<div class="eyebrow">Health fit-check</div>
+<div id="fcBody">
+<h2>Quick fit-check — skip anything</h2>
+<p class="sub">Answer only what you want. This tailors intensity and exercise choices, and health flags override photos. Answers stay on this screen in this downloaded file.</p>
+<div class="mealGrid">
+<label class="mealLabel">Age<input class="mealInput" id="fcAge" type="number" inputMode="numeric" placeholder="Skip if you like"></label>
+<label class="mealLabel">Usual activity<select class="mealInput" id="fcActivity"><option value="">Choose (optional)</option><option value="sedentary">Mostly sitting</option><option value="light">Light moving around</option><option value="moderate">Moderate</option><option value="active">Active most days</option></select></label>
+<label class="mealLabel">Height (cm)<input class="mealInput" id="fcHeight" type="number" inputMode="decimal" placeholder="Optional"></label>
+<label class="mealLabel">Weight (kg)<input class="mealInput" id="fcWeight" type="number" inputMode="decimal" placeholder="Optional"></label>
+</div>
+<label class="mealLabel">Your goal<select class="mealInput" id="fcGoal"><option value="">Choose (optional)</option><option value="bulk">Bulk up — gain muscle</option><option value="tone">Tone down — firm and muscular</option><option value="mine">Follow the 4-week plan</option></select></label>
+<label class="mealLabel">Any injuries?<input class="mealInput" id="fcInjuries" type="text" placeholder="Optional — e.g. left knee last year"></label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="fcPain" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Joint or back pain at the moment</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="fcHeart" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Breathing or heart trouble</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="fcDizzy" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Dizziness during exercise</label>
+<label class="mealLabel">Anything else that limits you?<input class="mealInput" id="fcOther" type="text" placeholder="Optional"></label>
+<button type="button" class="primary" id="fcBtn">Show my adjustments</button>
+<div id="fcAdvice"></div>
+<p class="note" style="margin-top:12px">Stop for sharp pain, chest pain or dizziness, and get urgent help for chest pain or severe breathlessness. General fitness guidance only — not medical advice.</p>
+</div>
+<p class="note" id="fcSkippedNote" hidden>Fit-check skipped. The app works the same without it. <button type="button" id="fcReopen" class="mealRemove">Reopen</button></p>
+<button type="button" id="fcSkip" class="mealRemove">Skip for now</button>
+</section>
+
+<section class="card" id="phSection">
+<div class="eyebrow">Photo assessment</div>
+<div id="phBody">
+<h2>Onboarding photos — front &amp; side</h2>
+<p class="sub">Optional and skippable without losing anything. Clear full-body shots help you notice posture and build honestly: whole body in frame, good light, plain background, camera level. If a shot is blurry, cropped or dark, retake it — the guide below is only as good as the photos.</p>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="phConsent" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">I consent to storing these assessment photos privately on this phone/browser only, for my own planning. I can delete them any time below.</label>
+<div class="mealGrid">
+<div>
+<p style="font-weight:800;margin:14px 0 6px">Front photo</p>
+<img id="phFrontImg" alt="Front assessment photo" style="width:100%;max-height:240px;object-fit:contain;border:1px solid var(--line);border-radius:14px;background:var(--strong)" hidden>
+<input class="mealInput" type="file" id="phFront" accept="image/*">
+</div>
+<div>
+<p style="font-weight:800;margin:14px 0 6px">Side photo</p>
+<img id="phSideImg" alt="Side assessment photo" style="width:100%;max-height:240px;object-fit:contain;border:1px solid var(--line);border-radius:14px;background:var(--strong)" hidden>
+<input class="mealInput" type="file" id="phSide" accept="image/*">
+</div>
+</div>
+<p id="phMsg" style="color:#b3261e;font-weight:700"></p>
+<div id="phList"></div>
+<h3 style="margin-top:18px">What do you notice in your photos?</h3>
+<p class="sub">Tick only what you can actually see. This is your own read of your photos, plus your numbers and goal — no magic measurement.</p>
+<label class="mealLabel">Build impression (your read of the photos)<select class="mealInput" id="phBuild"><option value="">Choose (optional)</option><option value="slim">Slimmer build</option><option value="average">In between</option><option value="larger">Larger build</option></select></label>
+<div class="mealGrid">
+<label class="mealLabel">Height (cm)<input class="mealInput" id="phHeight" type="number" inputMode="decimal" placeholder="Optional"></label>
+<label class="mealLabel">Weight (kg)<input class="mealInput" id="phWeight" type="number" inputMode="decimal" placeholder="Optional"></label>
+</div>
+<label class="mealLabel">Goal<select class="mealInput" id="phGoal"><option value="">Choose (optional)</option><option value="bulk">Bulk up</option><option value="tone">Tone down</option><option value="mine">4-week plan</option></select></label>
+<div id="phCues"></div>
+<button type="button" class="primary" id="phBtn">Estimate my focus areas</button>
+<div id="phAdvice"></div>
+<p class="note" style="margin-top:12px">Photos stay in this browser on this phone only — they are not uploaded or shared publicly by this file. They are only for your own rough comparison and planning. A photo alone cannot diagnose a medical condition or accurately measure body fat, muscle or health, and this file does not access real medical records. General fitness guidance only — not medical advice.</p>
+<div id="phDeleteWrap" style="margin-top:8px;border-top:1px solid var(--line);padding-top:12px" hidden>
+<p style="font-weight:800;margin:0 0 8px">Delete my photos</p>
+<button type="button" class="mealRemove" id="phDeleteAll">Delete all my photos</button>
+</div>
+</div>
+<p class="note" id="phSkippedNote" hidden>Photo assessment skipped. The app works the same without it. <button type="button" id="phReopen" class="mealRemove">Reopen</button></p>
+<button type="button" id="phSkip" class="mealRemove">Skip for now</button>
+</section>
+
+
+<section class="card" id="pqSection">
+<div class="eyebrow">Sign-up questionnaire</div>
+<div id="pqBody">
+<h2>Build my plan from my answers</h2>
+<p class="sub">Short and plain. Skip anything — blanks just use the gentler defaults. This sits right after sign-in and the optional photo step, and composes your track, difficulty, rest days and timer lengths from your answers plus the photo focus areas you ticked above.</p>
+<label class="mealLabel">Goal<select class="mealInput" id="pqGoal"><option value="">Choose (optional)</option><option value="bulk">Bulk up — gain muscle</option><option value="tone">Tone down — firm and muscular</option><option value="other">Other / not sure yet</option></select></label>
+<div class="mealGrid">
+<label class="mealLabel">Age<input class="mealInput" id="pqAge" type="number" inputMode="numeric" placeholder="Optional"></label>
+<label class="mealLabel">Sex<select class="mealInput" id="pqSex"><option value="">Choose (optional)</option><option value="female">Female</option><option value="male">Male</option></select></label>
+<label class="mealLabel">Height (cm)<input class="mealInput" id="pqHeight" type="number" inputMode="decimal" placeholder="Optional"></label>
+<label class="mealLabel">Weight (kg)<input class="mealInput" id="pqWeight" type="number" inputMode="decimal" placeholder="Optional"></label>
+</div>
+<label class="mealLabel">Usual activity<select class="mealInput" id="pqActivity"><option value="">Choose (optional)</option><option value="sedentary">Mostly sitting</option><option value="light">Light moving around</option><option value="moderate">Moderate</option><option value="active">Active most days</option></select></label>
+<p class="mealLabel" style="margin-bottom:0">Training days</p>
+<div class="pqDays" id="pqDays">
+<button type="button" class="pqDay on" data-day="Monday">Mon</button><button type="button" class="pqDay on" data-day="Tuesday">Tue</button><button type="button" class="pqDay on" data-day="Wednesday">Wed</button><button type="button" class="pqDay on" data-day="Thursday">Thu</button><button type="button" class="pqDay on" data-day="Friday">Fri</button><button type="button" class="pqDay" data-day="Saturday">Sat</button><button type="button" class="pqDay" data-day="Sunday">Sun</button>
+</div>
+<div class="mealGrid">
+<label class="mealLabel">Preferred workout time<input class="mealInput" type="time" id="pqWorkout" value="07:00"></label>
+<label class="mealLabel">Home / equipment limits<select class="mealInput" id="pqEquip"><option value="">Bodyweight at home (default)</option><option value="chair">Chair available</option><option value="floor">No floor exercises</option><option value="small">Small space only</option></select></label>
+</div>
+<label class="mealLabel">Injuries, pain or limits<input class="mealInput" id="pqInjuries" type="text" placeholder="Optional — e.g. sore left knee"></label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqPain" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Joint or back pain at the moment</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqHeart" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Breathing or heart trouble</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqDizzy" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Dizziness during exercise</label>
+<p class="mealLabel" style="margin-bottom:0">Body areas you want to work on (pick any - yours win over photo hints)</p>
+<div class="pf-chipRow" id="pqAreas">
+<button type="button" class="pf-chip" data-pq-area="chest-arms">Chest &amp; arms</button>
+<button type="button" class="pf-chip" data-pq-area="legs">Legs &amp; glutes</button>
+<button type="button" class="pf-chip" data-pq-area="core">Core</button>
+<button type="button" class="pf-chip" data-pq-area="back">Back &amp; posture</button>
+<button type="button" class="pf-chip" data-pq-area="full">Full body</button>
+</div>
+<p class="mealLabel" style="margin-bottom:0">Focus areas (from your photo check)</p>
+<div id="pqFocusWrap"></div>
+<label class="mealLabel">Foods to avoid<input class="mealInput" id="pqFoods" type="text" placeholder="Optional — e.g. groundnut, milk"></label>
+<button type="button" class="primary" id="pqCompose">Compose my plan</button>
+<button type="button" id="pqKeep" class="pf-bigBtn">Keep my existing plan (one tap)</button>
+<div id="pqPlan"></div>
+<h3 style="margin-top:22px">Sleep, wake-up &amp; reminders</h3>
+<p class="sub">Your sleep hours are quiet time: reminders stay silent then, except the wake-up time you set here. Times are saved on this phone in this file.</p>
+<div class="mealGrid">
+<label class="mealLabel">Usual sleep time<input class="mealInput" type="time" id="pqSleep" value="22:30"></label>
+<label class="mealLabel">Wake-up alarm time<input class="mealInput" type="time" id="pqWake" value="06:30"></label>
+</div>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqOptWorkout" checked style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Remind me at workout time</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqOptWindDown" checked style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Wind-down reminder 30 minutes before sleep</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqOptWake" checked style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Wake-up reminder at my wake time</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqOptStreak" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Streak motivation at workout time</label>
+<button type="button" class="primary" id="pqEnable">Turn on reminders</button>
+<div class="pqBanner" id="pqBanner">In-app reminders: wake <span id="pqWakeEcho">06:30</span> · workout <span id="pqWorkoutEcho">07:00</span> · wind-down 30 min before sleep. Quiet hours stay silent except your wake-up.</div>
+<p class="note" id="pqRemindStatus">Notifications are off until you turn them on above. If browser permission is denied or background notifications are unsupported on this phone, the banner above is the fallback and shows while this page is open — nothing here is a silent background push.</p>
+<p class="note" style="margin-top:10px">Real wake-up alarm: this downloaded file cannot set your phone Clock alarm by itself and has no Google Clock connection. Strongest real setup: (1) set the same wake time in your phone Clock app — Android: Clock → Alarm → + → time → save; iPhone: Clock → Alarms → + → time → save; If you want calendar-style reminders too, set the same wake, workout and wind-down times in your own calendar app. No calendar file is created by this app. Stop for sharp pain, chest pain or dizziness, and get urgent help for chest pain or severe breathlessness. General fitness guidance only — not medical advice.</p>
+</div>
+<p class="note" id="pqSkippedNote" hidden>Questionnaire skipped. Your existing plans still work the same. <button type="button" id="pqReopen" class="mealRemove">Reopen</button></p>
+<button type="button" id="pqSkip" class="mealRemove">Skip for now</button>
+</section>
+
+<header>
+<div class="eyebrow">Home workouts · Weekdays · 7:00 AM</div>
+<h1 id="nextTitle">Your next workout</h1>
+<p class="sub" id="nextSub"></p>
+<div id="countBadge" class="note"></div>
+</header>
+
+
+<section class="card" id="pfSettingsSection">
+<div class="eyebrow">Settings</div>
+<h2>Change anything, any time</h2>
+<p class="sub">Save once and your plan, timer, meals and reminders follow. Your own body-area picks below win over photo hints; health red flags in the fit-check still override toward gentler work. Settings are saved only on this device (local storage) in this file version.</p>
+<button type="button" id="pfKeepPlan" class="primary pf-bigBtn">Keep my existing 4-week plan (one tap)</button>
+<label class="mealLabel">Your goal<select class="mealInput" id="pfGoal"><option value="mine">My 4-week plan (unchanged)</option><option value="bulk">Bulk up - gain muscle</option><option value="tone">Tone down - firm and muscular</option></select></label>
+<p class="mealLabel" style="margin-bottom:0">Body areas you want to work on (pick any)</p>
+<div class="pf-chipRow" id="pfAreas">
+<button type="button" class="pf-chip" data-pf-area="chest-arms">Chest &amp; arms</button>
+<button type="button" class="pf-chip" data-pf-area="legs">Legs &amp; glutes</button>
+<button type="button" class="pf-chip" data-pf-area="core">Core</button>
+<button type="button" class="pf-chip" data-pf-area="back">Back &amp; posture</button>
+<button type="button" class="pf-chip" data-pf-area="full">Full body</button>
+</div>
+<p class="note" id="pfAreasNote">No body areas picked yet - your plan keeps its balanced mix. Photo hints still show as extras.</p>
+<div class="mealGrid">
+<label class="mealLabel">Age<input class="mealInput" id="pfAge" type="number" inputMode="numeric" placeholder="Optional"></label>
+<label class="mealLabel">Sex<select class="mealInput" id="pfSex"><option value="">Choose (optional)</option><option value="female">Female</option><option value="male">Male</option></select></label>
+<label class="mealLabel">Height (cm)<input class="mealInput" id="pfHeight" type="number" inputMode="decimal" placeholder="Optional"></label>
+<label class="mealLabel">Weight (kg)<input class="mealInput" id="pfWeight" type="number" inputMode="decimal" placeholder="Optional"></label>
+</div>
+<label class="mealLabel">Usual activity<select class="mealInput" id="pfActivity"><option value="">Choose (optional)</option><option value="1.2">Mostly sitting</option><option value="1.375">Light moving around</option><option value="1.55">Moderate</option><option value="1.725">Active most days</option><option value="1.9">Very active / physical work</option></select></label>
+<p class="mealLabel" style="margin-bottom:0">Training days</p>
+<div class="pf-chipRow" id="pfDays">
+<button type="button" class="pf-chip" data-pf-day="Monday">Mon</button><button type="button" class="pf-chip" data-pf-day="Tuesday">Tue</button><button type="button" class="pf-chip" data-pf-day="Wednesday">Wed</button><button type="button" class="pf-chip" data-pf-day="Thursday">Thu</button><button type="button" class="pf-chip" data-pf-day="Friday">Fri</button><button type="button" class="pf-chip" data-pf-day="Saturday">Sat</button><button type="button" class="pf-chip" data-pf-day="Sunday">Sun</button>
+</div>
+<div class="mealGrid">
+<label class="mealLabel">Workout time<input class="mealInput" id="pfWorkoutTime" type="time"></label>
+<label class="mealLabel">Food entry default<select class="mealInput" id="pfMealUnit"><option value="servings">By serving (plate, cup, handful)</option><option value="g">By grams</option><option value="photo">By meal photo</option></select></label>
+<label class="mealLabel">Sleep time<input class="mealInput" id="pfSleepTime" type="time"></label>
+<label class="mealLabel">Wake-up time<input class="mealInput" id="pfWakeTime" type="time"></label>
+</div>
+<p class="mealLabel" style="margin-bottom:0">Reminders (quiet during sleep hours, except your wake-up)</p>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfNotifyWorkout" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Remind me at workout time</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfNotifyWindDown" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Wind-down reminder before sleep</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfNotifyWake" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Wake-up reminder at my wake time</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfNotifyStreak" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Streak motivation at workout time</label>
+<p class="mealLabel" style="margin-bottom:0">Workout timer</p>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfTimerSound" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Sound when a move changes or finishes</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfTimerVibrate" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Vibrate when a move changes</label>
+<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfReducedMotion" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Still pictures (no moving 3D figures)</label>
+<label class="mealLabel">Foods to avoid<input class="mealInput" id="pfFoodsAvoid" type="text" placeholder="Optional - e.g. groundnut, milk"></label>
+<button type="button" id="pfSaveSettings" class="primary pf-bigBtn">Save settings</button>
+<p id="pfSavedMsg" class="pf-saved" hidden>Settings saved on this device. Your plan, meal targets and timer now follow these choices.</p>
+<h3 style="margin-top:24px">Your assessment photos</h3>
+<p class="note">Photos live only on this device in this file version. Retake them in the Photos section. Deleting here removes them from this device.</p>
+<button type="button" id="pfDeletePhotos" class="pf-bigBtn">Delete all my photos on this device</button>
+<h3 style="margin-top:24px">Install &amp; sign out</h3>
+<button type="button" class="primary pf-bigBtn pf-install-btn">Install POWA FORGE on this phone</button>
+<p class="note">To sign out in this file version, use "Sign out / back to sign-in" in the Account section below - that clears the sign-in kept on this device. Phone-clock alarms: this file cannot set your phone Clock alarm directly. Set your wake time in your phone's Clock app (Android: Clock, Alarm, plus; iPhone: Clock, Alarms, plus). General fitness guidance only - not medical advice.</p>
+<button type="button" id="pfPrivacyBtn2" class="pf-bigBtn">Privacy Policy</button>
+</section>
+
+<section class="card" id="weeksCard"></section>
+
+<section class="card">
+<div class="eyebrow" id="dayTag"></div>
+<h2 id="dayTitle"></h2>
+<p class="sub" id="daySub"></p>
+<button type="button" class="primary doneBtn" id="doneBtn">Mark done</button>
+
+<div class="card" style="margin-top:16px">
+<div class="eyebrow center" id="timerEyebrow">Workout timer</div>
+<div class="timerCanvasWrap"><canvas class="model" id="timerCanvas" aria-label="Animated 3D model. Drag to turn it round."></canvas></div>
+<p class="hint">Animated 3D model — drag to turn it round</p>
+<div class="timerTitle" id="timerTitle"></div>
+<p class="center sub" id="timerDetail"></p>
+<div class="clock" id="timerClock" hidden>0:00</div>
+<div class="bar" id="timerBarWrap" hidden><span id="timerBar"></span></div>
+<p class="center" id="timerMeta"></p>
+
+<div id="pfMotionPanel" class="pf-setupStep" style="margin-top:14px">
+<strong>Count reps with phone movement</strong>
+<p class="note">Turn this on and POWA FORGE counts your squats, push-ups and crunches from the phone's movement sensor, right on this device. Nothing is uploaded. It works best with the phone in your pocket for squats, in your hand for crunches, or face-down beside you for push-ups. It is a rough counter, not a judge - if it misses or double-counts, use the manual +1 / -1 buttons. If permission is denied or the sensor is unavailable, manual counting still works.</p>
+<button type="button" id="pfMotionBtn" class="primary pf-bigBtn">Turn on movement counting</button>
+<p id="pfMotionStatus" class="note" style="font-weight:800">Movement counting is off. Manual counting below always works.</p>
+<div class="pf-chipRow">
+<button type="button" id="pfRepMinus" class="pf-chip">-1 rep</button>
+<button type="button" id="pfRepPlus" class="pf-chip">+1 rep</button>
+<button type="button" id="pfRepReset" class="pf-chip">Reset</button>
+</div>
+<p style="font-size:22px;font-weight:900;margin:10px 0 2px">Reps counted: <span id="pfRepCount">0</span></p>
+</div>
+<p class="center" id="timerNext"><b></b></p>
+<div class="controls">
+<button type="button" class="primary" id="startBtn">▶ Start workout</button>
+<button type="button" id="pauseBtn" hidden>Pause</button>
+<button type="button" id="skipBtn" hidden>Skip ▸</button>
+<button type="button" id="endBtn" hidden>End</button>
+</div>
+</div>
+
+<ol class="ex" id="exList"></ol>
+<p class="note" id="easierTxt"></p>
+</section>
+
+
+<section class="card">
+<div class="eyebrow">Choose your goal</div>
+<h2>What are we building?</h2>
+<button type="button" class="goalBtn sel" id="gMine" data-goal="mine"><strong>My 4-week plan</strong><span>Your current plan, weekdays 7:00 AM — unchanged, with Done ticks (timer above).</span></button>
+<button type="button" class="goalBtn" id="gBulk" data-goal="bulk"><strong>Bulk up</strong><span>For a thinner person: progressive strength volume, longer rest, eating in a small surplus.</span></button>
+<button type="button" class="goalBtn" id="gTone" data-goal="tone"><strong>Tone down</strong><span>For a heavier person: full-body strength plus circuits — firm and muscular, not just lighter.</span></button>
+<p class="mealInput" style="border:0;background:transparent;padding:0" id="goalMotivation">Small days stack into a different body — today counts.</p>
+<div id="gTracks"></div>
+</section>
+
+<section class="card">
+<div class="eyebrow">Kitchen meal builder</div>
+<h2>What food do you already have?</h2>
+<p class="sub">Type foods from your kitchen — Nigerian or international — and how much you have. Estimates use rough standard per-100 g values (cooked weight where stated), not medical advice.</p>
+<div class="mealGrid">
+<label class="mealLabel">Age<input class="mealInput" id="mAge" type="number" inputMode="numeric" placeholder="e.g. 24"></label>
+<label class="mealLabel">Sex<select class="mealInput" id="mSex"><option value="male">Male</option><option value="female">Female</option></select></label>
+<label class="mealLabel">Height (cm)<input class="mealInput" id="mHeight" type="number" inputMode="decimal" placeholder="e.g. 175"></label>
+<label class="mealLabel">Weight (kg)<input class="mealInput" id="mWeight" type="number" inputMode="decimal" placeholder="e.g. 65"></label>
+</div>
+<label class="mealLabel">Your usual activity<select class="mealInput" id="mActivity"><option value="1.2">Mostly sitting</option><option value="1.375">Light moving around</option><option value="1.55" selected>Moderate (walks + workouts)</option><option value="1.725">Active most days</option><option value="1.9">Very active / physical work</option></select></label>
+<p id="mTargets" class="note" style="margin-top:12px">Fill age, height and weight to estimate your daily calorie and protein targets.</p>
+<div class="mealGrid">
+<label class="mealLabel">Food you have<input class="mealInput" id="mFood" type="text" list="mFoodList" placeholder="e.g. beans, rice, egg, chicken"><datalist id="mFoodList"></datalist></label>
+<label class="mealLabel">Amount<input class="mealInput" id="mAmount" type="number" inputMode="decimal" placeholder="e.g. 200 or 2"></label>
+</div>
+<div class="mealGrid">
+<label class="mealLabel">How do you want to add it?<select class="mealInput" id="mUnit"><option value="g">grams (g)</option><option value="servings">by serving - plate, cup, handful...</option><option value="pieces">pieces / servings</option><option value="photo">by photo of the meal</option></select></label>
+<label class="mealLabel" id="mServingWrap" hidden>Serving size<select class="mealInput" id="mServing"><option value="piece">1 piece / serving (the food's own piece size)</option><option value="plate">1 plate (about 250 g)</option><option value="cup">1 cup, cooked (about 200 g)</option><option value="wrap">1 wrap (about 150 g)</option><option value="handful">1 handful (about 30 g)</option><option value="spoon">1 spoon / tablespoon (about 15 g)</option></select></label>
+</div>
+<div id="mPhotoWrap" hidden>
+<p style="font-weight:800;margin:14px 0 6px">Add a photo of your meal</p>
+<p class="note">Honest limit first: this file version cannot look at a photo and name the food by itself. Add the photo here for your record, then type what the food is above, pick the serving, check it looks right, and press Add. If you got the food wrong, fix the name before adding - the estimate follows what you confirm. Numbers stay rough.</p>
+<img id="mPhotoImg" class="pf-photoPrev" alt="Meal photo you added" hidden>
+<input class="mealInput" type="file" id="mPhoto" accept="image/*">
+<p class="note" id="mPhotoNote">No meal photo added yet.</p>
+</div>
+<div class="mealGrid">
+<button type="button" class="primary" id="mAdd" style="margin-top:26px">Add food to meal</button>
+</div>
+<p id="mErr" style="color:#b3261e;font-weight:700"></p>
+<div id="mItems"></div>
+<div id="mVerdict"></div>
+<div id="mSuggest"></div>
+<p class="note" style="margin-top:14px">All numbers are rough general estimates (per-100 g standard values; mixed soups and fried foods vary a lot with oil and recipe). Not medical advice. For medical conditions, sharp pain, dizziness, or concerns about eating or body image, get professional help from a qualified doctor or dietitian.</p>
+</section>
+
+<section class="card">
+<div class="eyebrow">Downloaded version · Account</div>
+<h2 id="accountTitle">Offline on this phone</h2>
+<p class="sub" id="accountStatus">No sign-in. Done ticks are saved only in this browser on this phone.</p>
+<button type="button" id="remindBtn">Remind me at 6:30 AM while this page is open</button>
+<p class="note">That reminder only works while this page stays open in your browser — a downloaded file cannot set a phone alarm by itself. Your Wabi 6:30 AM wake ring and 7:00 AM calendar reminders are separate and stay in place.</p>
+<button type="button" id="signOutBtn">Sign out / back to sign-in</button>
+</section>
+
+<section>
+<h2>All 4 weeks</h2>
+<div id="allDays"></div>
+</section>
+</section>
+</main>
+<script>
+"use strict";
+/* ===== SUPABASE / GOOGLE SIGN-IN CONFIG =====
+   Fill these two in ONLY after creating a SEPARATE Supabase project for this
+   exercise app (not the AugurEdu project) and turning on the Google provider
+   there (Authentication > Providers > Google, with a Google OAuth client),
+   then host this file over https. Leave empty = sign-in stays in "setup needed"
+   mode and no password is ever sent or stored. */
+var SUPABASE_URL = (function(){try{return localStorage.getItem("pf-supa-url")||"https://brcoyzwhsnfhlktqshvk.supabase.co";}catch(e){return "";}})();
+var SUPABASE_ANON_KEY = (function(){try{return localStorage.getItem("pf-anon-key")||"sb_publishable_zl03_i6Ij8Q87iusSzZkfg_M03KZDbM";}catch(e){return "";}})();
+var AUTH_CONFIGURED = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+const BASE = {
+  head: [0, 1.62, 0], neck: [0, 1.46, 0.01], chest: [0, 1.27, 0.02], pelvis: [0, 0.98, 0],
+  shL: [-0.21, 1.4, 0], shR: [0.21, 1.4, 0],
+  elL: [-0.3, 1.14, 0.03], elR: [0.3, 1.14, 0.03],
+  wrL: [-0.26, 0.9, 0.07], wrR: [0.26, 0.9, 0.07],
+  hipL: [-0.11, 0.98, 0], hipR: [0.11, 0.98, 0],
+  kneeL: [-0.14, 0.52, 0.02], kneeR: [0.14, 0.52, 0.02],
+  ankL: [-0.15, 0.06, 0], ankR: [0.15, 0.06, 0],
+};
+function poseDef(overrides, yaw) {
+  return { joints: { ...BASE, ...overrides }, yaw };
+}
+const POSES = {
+  march: poseDef({
+    chest: [0, 1.27, 0.05], head: [0, 1.63, 0.07], neck: [0, 1.46, 0.05],
+    kneeR: [0.16, 0.98, 0.4], ankR: [0.17, 0.58, 0.46],
+    elL: [-0.32, 1.14, 0.24], wrL: [-0.25, 0.94, 0.38],
+    elR: [0.31, 1.2, -0.12], wrR: [0.27, 0.98, -0.2],
+  }, 0.6),
+  chairSquat: poseDef({
+    head: [0, 1.36, -0.02], neck: [0, 1.2, -0.08], chest: [0, 1.04, -0.14], pelvis: [0, 0.74, -0.3],
+    shL: [-0.21, 1.14, -0.12], shR: [0.21, 1.14, -0.12],
+    elL: [-0.27, 1.02, 0.22], elR: [0.27, 1.02, 0.22], wrL: [-0.23, 0.96, 0.5], wrR: [0.23, 0.96, 0.5],
+    hipL: [-0.11, 0.74, -0.3], hipR: [0.11, 0.74, -0.3],
+    kneeL: [-0.17, 0.5, 0.26], kneeR: [0.17, 0.5, 0.26], ankL: [-0.18, 0.05, 0.2], ankR: [0.18, 0.05, 0.2],
+  }, 0.65),
+  squat: poseDef({
+    head: [0, 1.3, 0.1], neck: [0, 1.14, 0.06], chest: [0, 0.96, 0], pelvis: [0, 0.66, -0.2],
+    shL: [-0.21, 1.06, 0.02], shR: [0.21, 1.06, 0.02],
+    elL: [-0.28, 0.98, 0.28], elR: [0.28, 0.98, 0.28], wrL: [-0.24, 0.92, 0.52], wrR: [0.24, 0.92, 0.52],
+    hipL: [-0.11, 0.66, -0.2], hipR: [0.11, 0.66, -0.2],
+    kneeL: [-0.17, 0.46, 0.34], kneeR: [0.17, 0.46, 0.34], ankL: [-0.18, 0.05, 0.16], ankR: [0.18, 0.05, 0.16],
+  }, 0.65),
+  wallPushup: poseDef({
+    head: [0, 1.56, 0.22], neck: [0, 1.42, 0.16], chest: [0, 1.28, 0.06], pelvis: [0, 0.97, -0.18],
+    shL: [-0.21, 1.34, 0.12], shR: [0.21, 1.34, 0.12],
+    elL: [-0.31, 1.24, 0.36], elR: [0.31, 1.24, 0.36], wrL: [-0.27, 1.2, 0.54], wrR: [0.27, 1.2, 0.54],
+    hipL: [-0.11, 0.97, -0.18], hipR: [0.11, 0.97, -0.18],
+    kneeL: [-0.14, 0.52, -0.3], kneeR: [0.14, 0.52, -0.3], ankL: [-0.15, 0.05, -0.44], ankR: [0.15, 0.05, -0.44],
+  }, 0.7),
+  gluteBridge: poseDef({
+    head: [0, 0.2, -0.72], neck: [0, 0.18, -0.52], chest: [0, 0.2, -0.28], pelvis: [0, 0.44, 0.02],
+    shL: [-0.2, 0.16, -0.38], shR: [0.2, 0.16, -0.38],
+    elL: [-0.3, 0.1, -0.12], elR: [0.3, 0.1, -0.12], wrL: [-0.27, 0.08, 0.18], wrR: [0.27, 0.08, 0.18],
+    hipL: [-0.11, 0.44, 0.02], hipR: [0.11, 0.44, 0.02],
+    kneeL: [-0.17, 0.52, 0.42], kneeR: [0.17, 0.52, 0.42], ankL: [-0.18, 0.05, 0.48], ankR: [0.18, 0.05, 0.48],
+  }, 0.8),
+  birdDog: poseDef({
+    head: [0, 1.02, 0.52], neck: [0, 0.96, 0.34], chest: [0, 0.94, 0.08], pelvis: [0, 0.96, -0.3],
+    shL: [-0.21, 0.92, 0.28], shR: [0.21, 0.92, 0.28],
+    elL: [-0.27, 0.48, 0.38], wrL: [-0.23, 0.06, 0.48],
+    elR: [0.28, 0.9, 0.62], wrR: [0.24, 0.88, 0.92],
+    hipL: [-0.11, 0.96, -0.3], hipR: [0.11, 0.96, -0.3],
+    kneeL: [-0.15, 0.94, -0.62], ankL: [-0.16, 0.92, -1.02],
+    kneeR: [0.15, 0.52, -0.34], ankR: [0.16, 0.1, -0.58],
+  }, 0.75),
+  deadBug: poseDef({
+    head: [0, 0.2, -0.72], neck: [0, 0.18, -0.52], chest: [0, 0.18, -0.28], pelvis: [0, 0.16, 0.02],
+    shL: [-0.2, 0.17, -0.36], shR: [0.2, 0.17, -0.36],
+    elL: [-0.27, 0.62, -0.3], elR: [0.27, 0.62, -0.3], wrL: [-0.24, 0.98, -0.18], wrR: [0.24, 0.98, -0.18],
+    hipL: [-0.11, 0.16, 0.02], hipR: [0.11, 0.16, 0.02],
+    kneeL: [-0.15, 0.58, 0.08], ankL: [-0.16, 0.58, -0.28],
+    kneeR: [0.15, 0.3, 0.38], ankR: [0.16, 0.16, 0.68],
+  }, 0.8),
+  stretch: poseDef({
+    head: [0.1, 1.62, 0], neck: [0.05, 1.46, 0], chest: [0.03, 1.27, 0.02],
+    elR: [0.32, 1.72, 0.02], wrR: [0.2, 1.97, -0.02],
+    elL: [-0.34, 1.16, 0], wrL: [-0.4, 0.94, 0.04],
+    kneeL: [-0.18, 0.52, 0.02], kneeR: [0.18, 0.52, 0.02], ankL: [-0.2, 0.05, 0], ankR: [0.2, 0.05, 0],
+  }, 0.55),
+  reverseLunge: poseDef({
+    head: [0, 1.48, -0.02], neck: [0, 1.32, -0.02], chest: [0, 1.14, -0.03], pelvis: [0, 0.82, -0.06],
+    shL: [-0.21, 1.26, -0.02], shR: [0.21, 1.26, -0.02],
+    elL: [-0.36, 1.1, -0.02], elR: [0.36, 1.1, -0.02], wrL: [-0.17, 0.96, -0.03], wrR: [0.17, 0.96, -0.03],
+    hipL: [-0.11, 0.82, -0.06], hipR: [0.11, 0.82, -0.06],
+    kneeR: [0.15, 0.46, 0.38], ankR: [0.16, 0.05, 0.42],
+    kneeL: [-0.14, 0.4, -0.46], ankL: [-0.15, 0.12, -0.78],
+  }, 0.6),
+  inclinePushup: poseDef({
+    head: [0, 1.2, 0.58], neck: [0, 1.12, 0.42], chest: [0, 1.02, 0.28], pelvis: [0, 0.68, -0.12],
+    shL: [-0.21, 1.06, 0.34], shR: [0.21, 1.06, 0.34],
+    elL: [-0.3, 0.9, 0.46], elR: [0.3, 0.9, 0.46], wrL: [-0.25, 0.76, 0.58], wrR: [0.25, 0.76, 0.58],
+    hipL: [-0.11, 0.68, -0.12], hipR: [0.11, 0.68, -0.12],
+    kneeL: [-0.14, 0.34, -0.38], kneeR: [0.14, 0.34, -0.38], ankL: [-0.15, 0.06, -0.62], ankR: [0.15, 0.06, -0.62],
+  }, 0.8),
+  kneePlank: poseDef({
+    head: [0, 0.6, 0.62], neck: [0, 0.56, 0.48], chest: [0, 0.52, 0.3], pelvis: [0, 0.54, -0.18],
+    shL: [-0.21, 0.5, 0.34], shR: [0.21, 0.5, 0.34],
+    elL: [-0.26, 0.1, 0.48], elR: [0.26, 0.1, 0.48], wrL: [-0.22, 0.06, 0.7], wrR: [0.22, 0.06, 0.7],
+    hipL: [-0.11, 0.54, -0.18], hipR: [0.11, 0.54, -0.18],
+    kneeL: [-0.14, 0.08, -0.52], kneeR: [0.14, 0.08, -0.52], ankL: [-0.15, 0.07, -0.82], ankR: [0.15, 0.07, -0.82],
+  }, 0.8),
+  pushup: poseDef({
+    head: [0, 0.54, 0.66], neck: [0, 0.5, 0.5], chest: [0, 0.46, 0.32], pelvis: [0, 0.48, -0.2],
+    shL: [-0.21, 0.48, 0.36], shR: [0.21, 0.48, 0.36],
+    elL: [-0.3, 0.26, 0.46], elR: [0.3, 0.26, 0.46], wrL: [-0.25, 0.07, 0.55], wrR: [0.25, 0.07, 0.55],
+    hipL: [-0.11, 0.48, -0.2], hipR: [0.11, 0.48, -0.2],
+    kneeL: [-0.14, 0.27, -0.48], kneeR: [0.14, 0.27, -0.48], ankL: [-0.15, 0.07, -0.78], ankR: [0.15, 0.07, -0.78],
+  }, 0.8),
+  splitSquat: poseDef({
+    head: [0, 1.42, -0.02], neck: [0, 1.26, -0.02], chest: [0, 1.08, -0.03], pelvis: [0, 0.72, -0.04],
+    shL: [-0.21, 1.2, -0.02], shR: [0.21, 1.2, -0.02],
+    elL: [-0.29, 0.98, 0.02], elR: [0.29, 0.98, 0.02], wrL: [-0.26, 0.78, 0.04], wrR: [0.26, 0.78, 0.04],
+    hipL: [-0.11, 0.72, -0.04], hipR: [0.11, 0.72, -0.04],
+    kneeR: [0.15, 0.42, 0.36], ankR: [0.16, 0.05, 0.34],
+    kneeL: [-0.14, 0.34, -0.4], ankL: [-0.15, 0.16, -0.7],
+  }, 0.6),
+  plank: poseDef({
+    head: [0, 0.58, 0.64], neck: [0, 0.54, 0.48], chest: [0, 0.5, 0.3], pelvis: [0, 0.52, -0.18],
+    shL: [-0.21, 0.52, 0.34], shR: [0.21, 0.52, 0.34],
+    elL: [-0.26, 0.1, 0.48], elR: [0.26, 0.1, 0.48], wrL: [-0.22, 0.06, 0.7], wrR: [0.22, 0.06, 0.7],
+    hipL: [-0.11, 0.52, -0.18], hipR: [0.11, 0.52, -0.18],
+    kneeL: [-0.14, 0.29, -0.48], kneeR: [0.14, 0.29, -0.48], ankL: [-0.15, 0.08, -0.8], ankR: [0.15, 0.08, -0.8],
+  }, 0.8),
+  walkout: poseDef({
+    head: [0, 0.86, 0.52], neck: [0, 0.82, 0.4], chest: [0, 0.8, 0.22], pelvis: [0, 1.04, -0.28],
+    shL: [-0.21, 0.66, 0.4], shR: [0.21, 0.66, 0.4],
+    elL: [-0.27, 0.34, 0.48], elR: [0.27, 0.34, 0.48], wrL: [-0.24, 0.06, 0.56], wrR: [0.24, 0.06, 0.56],
+    hipL: [-0.11, 1.04, -0.28], hipR: [0.11, 1.04, -0.28],
+    kneeL: [-0.14, 0.56, -0.56], kneeR: [0.14, 0.56, -0.56], ankL: [-0.15, 0.06, -0.78], ankR: [0.15, 0.06, -0.78],
+  }, 0.75),
+  mountainClimber: poseDef({
+    head: [0, 0.56, 0.64], neck: [0, 0.52, 0.48], chest: [0, 0.48, 0.3], pelvis: [0, 0.5, -0.18],
+    shL: [-0.21, 0.5, 0.34], shR: [0.21, 0.5, 0.34],
+    elL: [-0.29, 0.28, 0.44], elR: [0.29, 0.28, 0.44], wrL: [-0.24, 0.07, 0.54], wrR: [0.24, 0.07, 0.54],
+    hipL: [-0.11, 0.5, -0.18], hipR: [0.11, 0.5, -0.18],
+    kneeL: [-0.14, 0.28, -0.48], ankL: [-0.15, 0.08, -0.82],
+    kneeR: [0.16, 0.3, 0.26], ankR: [0.17, 0.1, -0.02],
+  }, 0.8),
+};
+const LOOP_MS = {
+  march: 1500, chairSquat: 2400, squat: 2800, wallPushup: 2200, gluteBridge: 2600,
+  birdDog: 4400, deadBug: 3600, stretch: 3600, reverseLunge: 3600, inclinePushup: 2200,
+  kneePlank: 2800, pushup: 2200, splitSquat: 2600, plank: 2800, walkout: 4200, mountainClimber: 1300,
+};
+function J(visual) { return (POSES[visual] ?? POSES.march).joints; }
+function withOverrides(base, overrides) { return { ...base, ...overrides }; }
+function swappedName(name) {
+  if (name.endsWith('L')) return `${name.slice(0, -1)}R`;
+  if (name.endsWith('R')) return `${name.slice(0, -1)}L`;
+  return name;
+}
+function mirrorJoints(joints) {
+  const out = {};
+  Object.entries(joints).forEach(([name, p]) => { out[swappedName(name)] = [-p[0], p[1], p[2]]; });
+  return out;
+}
+function shiftJoints(joints, names, dy) {
+  const out = { ...joints };
+  names.forEach((name) => { const p = out[name]; if (p) out[name] = [p[0], p[1] + dy, p[2]]; });
+  return out;
+}
+function mixSets(a, b, s) {
+  const out = {};
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  keys.forEach((name) => {
+    const pa = a[name] ?? b[name]; const pb = b[name] ?? a[name];
+    if (!pa || !pb) return;
+    out[name] = [pa[0] + (pb[0] - pa[0]) * s, pa[1] + (pb[1] - pa[1]) * s, pa[2] + (pb[2] - pa[2]) * s];
+  });
+  return out;
+}
+function smooth(t) { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); }
+function cycleSets(sets, phase) {
+  const n = sets.length; if (n === 0) return BASE;
+  const pos = (((phase % 1) + 1) % 1) * n;
+  const idx = Math.floor(pos) % n;
+  return mixSets(sets[idx], sets[(idx + 1) % n], smooth(pos - Math.floor(pos)));
+}
+function upDown(phase) { return (1 - Math.cos(phase * Math.PI * 2)) / 2; }
+
+function animatedJoints(visual, phase) {
+  const pose = J(visual);
+  switch (visual) {
+    case 'march': return cycleSets([pose, BASE, mirrorJoints(pose), BASE], phase);
+    case 'chairSquat': case 'squat': return mixSets(BASE, pose, upDown(phase));
+    case 'wallPushup': {
+      const extended = withOverrides(pose, {
+        head: [0, 1.6, 0.18], neck: [0, 1.46, 0.12], chest: [0, 1.32, 0.02], pelvis: [0, 1.0, -0.24],
+        shL: [-0.21, 1.38, 0.08], shR: [0.21, 1.38, 0.08],
+        elL: [-0.28, 1.3, 0.36], elR: [0.28, 1.3, 0.36], wrL: [-0.27, 1.26, 0.54], wrR: [0.27, 1.26, 0.54],
+        hipL: [-0.11, 1.0, -0.24], hipR: [0.11, 1.0, -0.24],
+        kneeL: [-0.14, 0.54, -0.36], kneeR: [0.14, 0.54, -0.36], ankL: [-0.15, 0.05, -0.5], ankR: [0.15, 0.05, -0.5],
+      });
+      return cycleSets([extended, pose], phase);
+    }
+    case 'gluteBridge': {
+      const low = withOverrides(pose, {
+        chest: [0, 0.16, -0.3], pelvis: [0, 0.15, 0.0], hipL: [-0.11, 0.15, 0.0], hipR: [0.11, 0.15, 0.0],
+        kneeL: [-0.17, 0.46, 0.32], kneeR: [0.17, 0.46, 0.32],
+      });
+      return cycleSets([low, pose], phase);
+    }
+    case 'birdDog': {
+      const table = withOverrides(pose, {
+        head: [0, 0.98, 0.55], neck: [0, 0.95, 0.36],
+        elR: [0.27, 0.48, 0.38], wrR: [0.23, 0.06, 0.48],
+        kneeL: [-0.15, 0.5, -0.32], ankL: [-0.16, 0.08, -0.62],
+      });
+      return cycleSets([table, pose, table, mirrorJoints(pose)], phase);
+    }
+    case 'deadBug': {
+      const mid = withOverrides(pose, {
+        kneeL: [-0.15, 0.58, 0.05], ankL: [-0.16, 0.58, -0.32], kneeR: [0.15, 0.58, 0.05], ankR: [0.16, 0.58, -0.32],
+      });
+      return cycleSets([mid, pose, mid, mirrorJoints(pose)], phase);
+    }
+    case 'stretch': return cycleSets([pose, BASE, mirrorJoints(pose), BASE], phase);
+    case 'reverseLunge': return cycleSets([BASE, pose, BASE, mirrorJoints(pose)], phase);
+    case 'inclinePushup': {
+      const extended = withOverrides(pose, { elL: [-0.28, 0.91, 0.46], elR: [0.28, 0.91, 0.46] });
+      const bent = withOverrides(extended, {
+        head: [0, 1.06, 0.54], neck: [0, 0.99, 0.4], chest: [0, 0.9, 0.26], pelvis: [0, 0.57, -0.14],
+        shL: [-0.21, 0.94, 0.32], shR: [0.21, 0.94, 0.32],
+        elL: [-0.33, 0.82, 0.44], elR: [0.33, 0.82, 0.44], hipL: [-0.11, 0.57, -0.14], hipR: [0.11, 0.57, -0.14],
+      });
+      return cycleSets([extended, bent], phase);
+    }
+    case 'pushup': {
+      const extended = withOverrides(pose, { elL: [-0.26, 0.28, 0.46], elR: [0.26, 0.28, 0.46] });
+      const bent = withOverrides(extended, {
+        head: [0, 0.38, 0.62], neck: [0, 0.34, 0.46], chest: [0, 0.31, 0.3], pelvis: [0, 0.34, -0.2],
+        shL: [-0.21, 0.32, 0.34], shR: [0.21, 0.32, 0.34], elL: [-0.34, 0.16, 0.4], elR: [0.34, 0.16, 0.4],
+        hipL: [-0.11, 0.34, -0.2], hipR: [0.11, 0.34, -0.2],
+      });
+      return cycleSets([extended, bent], phase);
+    }
+    case 'splitSquat': {
+      const up = withOverrides(pose, {
+        head: [0, 1.56, -0.02], neck: [0, 1.4, -0.02], chest: [0, 1.22, -0.03], pelvis: [0, 0.88, -0.04],
+        shL: [-0.21, 1.34, -0.02], shR: [0.21, 1.34, -0.02],
+        elL: [-0.29, 1.12, 0.02], elR: [0.29, 1.12, 0.02], wrL: [-0.26, 0.92, 0.04], wrR: [0.26, 0.92, 0.04],
+        hipL: [-0.11, 0.88, -0.04], hipR: [0.11, 0.88, -0.04],
+        kneeR: [0.15, 0.5, 0.3], kneeL: [-0.14, 0.48, -0.36], ankL: [-0.15, 0.08, -0.62],
+      });
+      return cycleSets([up, pose], phase);
+    }
+    case 'kneePlank': case 'plank': {
+      const breathed = shiftJoints(pose, ['head', 'neck', 'chest', 'pelvis', 'shL', 'shR'], 0.02);
+      return mixSets(pose, breathed, upDown(phase));
+    }
+    case 'walkout': {
+      const bentOver = withOverrides(pose, {
+        head: [0, 1.02, 0.28], neck: [0, 1.08, 0.18], chest: [0, 1.1, 0.02], pelvis: [0, 1.16, -0.24],
+        shL: [-0.21, 1.18, 0.04], shR: [0.21, 1.18, 0.04],
+        elL: [-0.27, 0.72, 0.14], elR: [0.27, 0.72, 0.14], wrL: [-0.24, 0.1, 0.3], wrR: [0.24, 0.1, 0.3],
+        hipL: [-0.11, 1.16, -0.24], hipR: [0.11, 1.16, -0.24],
+        kneeL: [-0.15, 0.62, -0.3], kneeR: [0.15, 0.62, -0.3], ankL: [-0.16, 0.06, -0.42], ankR: [0.16, 0.06, -0.42],
+      });
+      return cycleSets([bentOver, pose, J('pushup'), pose], phase);
+    }
+    case 'mountainClimber': {
+      const plankJ = J('plank');
+      const mid = withOverrides(pose, { kneeL: plankJ.kneeL, ankL: plankJ.ankL, kneeR: plankJ.kneeR, ankR: plankJ.ankR });
+      return cycleSets([pose, mid, mirrorJoints(pose), mid], phase);
+    }
+    default: return mixSets(BASE, pose, upDown(phase));
+  }
+}
+function addToes(joints, visual) {
+  const out = { ...joints };
+  (['L', 'R']).forEach((side) => {
+    const ank = joints[`ank${side}`]; const knee = joints[`knee${side}`];
+    if (!ank) return;
+    let toe;
+    if (visual === 'deadBug') toe = [ank[0], ank[1] + 0.1, ank[2] + 0.12];
+    else if (knee && ank[2] < knee[2] - 0.2) toe = [ank[0], ank[1] - 0.04, ank[2] - 0.16];
+    else if (joints.pelvis && joints.pelvis[1] < 0.7 && joints.chest && joints.chest[1] < 0.7) toe = [ank[0], ank[1] - 0.05, ank[2] - 0.16];
+    else toe = [ank[0], ank[1] - 0.03, ank[2] + 0.18];
+    out[`toe${side}`] = toe;
+  });
+  return out;
+}
+const SEGMENTS = [
+  { a: 'neck', b: 'head', r: 0.062, role: 'skin' },
+  { a: 'neck', b: 'chest', r: 0.152, role: 'shirt' },
+  { a: 'chest', b: 'pelvis', r: 0.168, role: 'shirt' },
+  { a: 'shL', b: 'shR', r: 0.096, role: 'shirt' },
+  { a: 'hipL', b: 'hipR', r: 0.126, role: 'shorts' },
+  { a: 'shL', b: 'elL', r: 0.068, role: 'shirt' },
+  { a: 'elL', b: 'wrL', r: 0.053, role: 'skin' },
+  { a: 'shR', b: 'elR', r: 0.068, role: 'shirt' },
+  { a: 'elR', b: 'wrR', r: 0.053, role: 'skin' },
+  { a: 'hipL', b: 'kneeL', r: 0.083, role: 'leggings' },
+  { a: 'kneeL', b: 'ankL', r: 0.061, role: 'leggings' },
+  { a: 'hipR', b: 'kneeR', r: 0.083, role: 'leggings' },
+  { a: 'kneeR', b: 'ankR', r: 0.061, role: 'leggings' },
+  { a: 'ankL', b: 'toeL', r: 0.058, role: 'shoe' },
+  { a: 'ankR', b: 'toeR', r: 0.058, role: 'shoe' },
+];
+const LIGHT = {
+  shirt: '#2373ae', skin: '#a0663a', shorts: '#31424f', leggings: '#263238', shoe: '#e4572e',
+  hair: '#1b140f', wood: '#a0714a', woodDark: '#7d5734', bench: '#75828e', benchDark: '#59656f',
+  wall: 'rgba(120,140,160,0.16)', wallLine: 'rgba(90,110,130,0.45)', floor: 'rgba(70,90,110,0.13)', floorLine: 'rgba(70,90,110,0.4)',
+};
+const DARK = {
+  shirt: '#4b9fd8', skin: '#b57e4e', shorts: '#43586a', leggings: '#9fb2c4', shoe: '#ff7a52',
+  hair: '#120d0a', wood: '#b08154', woodDark: '#8a6640', bench: '#8b99a6', benchDark: '#6d7a87',
+  wall: 'rgba(170,195,220,0.14)', wallLine: 'rgba(170,195,220,0.4)', floor: 'rgba(180,200,220,0.12)', floorLine: 'rgba(180,200,220,0.4)',
+};
+function hexRgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function shade(hex, f) {
+  const [r, g, b] = hexRgb(hex);
+  const c = (v) => Math.max(0, Math.min(255, Math.round(v * f)));
+  return `rgb(${c(r)},${c(g)},${c(b)})`;
+}
+function rotate(p, yaw, pitch) {
+  const cy = Math.cos(yaw); const sy = Math.sin(yaw);
+  const x1 = p[0] * cy + p[2] * sy; const z1 = -p[0] * sy + p[2] * cy;
+  const cp = Math.cos(pitch); const sp = Math.sin(pitch);
+  return [x1, p[1] * cp - z1 * sp, p[1] * sp + z1 * cp];
+}
+function propPoints(visual) {
+  if (visual === 'chairSquat') return [[-0.32, 0, -0.72], [0.32, 1.05, -0.72], [-0.32, 0.48, -0.28], [0.32, 0.48, -0.28]];
+  if (visual === 'inclinePushup') return [[-0.38, 0, 0.34], [0.38, 0.74, 0.76]];
+  if (visual === 'wallPushup') return [[-0.8, 0, 0.58], [0.8, 1.88, 0.58]];
+  return [];
+}
+function drawModel(ctx, w, h, visual, jointsIn, yaw, pitch, pal) {
+  ctx.clearRect(0, 0, w, h);
+  const joints = addToes(jointsIn, visual);
+  const headJ = joints.head ?? BASE.head;
+  const allPts = [...Object.values(joints), [headJ[0], headJ[1] + 0.15, headJ[2]], ...propPoints(visual)];
+  let cx = 0; let cz = 0;
+  Object.values(jointsIn).forEach((p) => { cx += p[0]; cz += p[2]; });
+  const nJ = Math.max(1, Object.values(jointsIn).length); cx /= nJ; cz /= nJ;
+  let spanX = 0.45; let spanZ = 0.45;
+  Object.values(jointsIn).forEach((p) => { spanX = Math.max(spanX, Math.abs(p[0] - cx)); spanZ = Math.max(spanZ, Math.abs(p[2] - cz)); });
+  const discR = Math.max(0.6, Math.hypot(spanX, spanZ) * 0.6);
+  const discPts = [];
+  for (let i = 0; i < 28; i += 1) { const t = (i / 28) * Math.PI * 2; discPts.push([cx + Math.cos(t) * discR, 0, cz + Math.sin(t) * discR]); }
+  discPts.forEach((p) => allPts.push(p));
+  const rotated = allPts.map((p) => rotate(p, yaw, pitch));
+  let minX = Infinity; let maxX = -Infinity; let minY = Infinity; let maxY = -Infinity;
+  rotated.forEach((p) => { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); });
+  const rangeX = Math.max(0.25, maxX - minX); const rangeY = Math.max(0.25, maxY - minY);
+  const scale = Math.min(w / ((rangeX + 0.3) * 1.04), h / ((rangeY + 0.3) * 1.04));
+  const ox = w / 2 - ((minX + maxX) / 2) * scale; const oy = h / 2 + ((minY + maxY) / 2) * scale;
+  const proj = (p) => { const r = rotate(p, yaw, pitch); return [ox + r[0] * scale, oy - r[1] * scale, r[2]]; };
+  const addV = (p, v) => [p[0] + v[0], p[1] + v[1], p[2] + v[2]];
+  ctx.beginPath();
+  discPts.forEach((p, i) => { const [x, y] = proj(p); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+  ctx.closePath(); ctx.fillStyle = pal.floor; ctx.fill();
+  ctx.strokeStyle = pal.floorLine; ctx.lineWidth = Math.max(1, scale * 0.014); ctx.stroke();
+  if (visual === 'wallPushup') {
+    const wall = [[-0.8, 0, 0.58], [0.8, 0, 0.58], [0.8, 1.88, 0.58], [-0.8, 1.88, 0.58]];
+    ctx.beginPath();
+    wall.forEach((p, i) => { const [x, y] = proj(p); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+    ctx.closePath(); ctx.fillStyle = pal.wall; ctx.fill();
+    ctx.strokeStyle = pal.wallLine; ctx.lineWidth = Math.max(1, scale * 0.012);
+    [0.47, 0.94, 1.41].forEach((yy) => {
+      const [x1, y1] = proj([-0.8, yy, 0.58]); const [x2, y2] = proj([0.8, yy, 0.58]);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    });
+    ctx.strokeRect(Math.min(proj(wall[0])[0], proj(wall[2])[0]), Math.min(proj(wall[0])[1], proj(wall[2])[1]), Math.abs(proj(wall[2])[0] - proj(wall[0])[0]), Math.abs(proj(wall[2])[1] - proj(wall[0])[1]));
+  }
+  const items = [];
+  const roleColor = (role) => {
+    if (role === 'skin') return pal.skin; if (role === 'shirt') return pal.shirt;
+    if (role === 'shorts') return pal.shorts; if (role === 'shoe') return pal.shoe; return pal.leggings;
+  };
+  const capsule = (a, b, r, color) => {
+    const [x1, y1] = proj(a); const [x2, y2] = proj(b);
+    const rPx = r * scale; const midX = (x1 + x2) / 2; const midY = (y1 + y2) / 2;
+    let dx = x2 - x1; let dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+    let nx = -dy; let ny = dx;
+    if (nx * -0.55 + ny * -0.83 > 0) { nx = -nx; ny = -ny; }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = shade(color, 0.55); ctx.lineWidth = rPx * 2 + Math.max(1.4, scale * 0.016);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const grad = ctx.createLinearGradient(midX - nx * rPx, midY - ny * rPx, midX + nx * rPx, midY + ny * rPx);
+    grad.addColorStop(0, shade(color, 0.6)); grad.addColorStop(0.38, shade(color, 0.94));
+    grad.addColorStop(0.56, shade(color, 1.2)); grad.addColorStop(1, shade(color, 0.62));
+    ctx.strokeStyle = grad; ctx.lineWidth = rPx * 2;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  };
+  const ball = (p, r, color) => {
+    const [x, y] = proj(p); const rPx = r * scale;
+    ctx.strokeStyle = shade(color, 0.55); ctx.lineWidth = Math.max(1, scale * 0.014);
+    const grad = ctx.createRadialGradient(x - rPx * 0.35, y - rPx * 0.4, rPx * 0.15, x, y, rPx * 1.05);
+    grad.addColorStop(0, shade(color, 1.22)); grad.addColorStop(0.55, shade(color, 0.96)); grad.addColorStop(1, shade(color, 0.6));
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(x, y, rPx, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  };
+  const cuboid = (center, size, colorA, colorB) => {
+    const [sx, sy, sz] = size; const corners = [];
+    for (let i = 0; i < 8; i += 1) corners.push([center[0] + (i & 1 ? sx / 2 : -sx / 2), center[1] + (i & 2 ? sy / 2 : -sy / 2), center[2] + (i & 4 ? sz / 2 : -sz / 2)]);
+    const faces = [
+      [[0, 1, 3, 2], [0, -1, 0]], [[4, 6, 7, 5], [0, 1, 0]], [[0, 4, 5, 1], [0, 0, -1]],
+      [[2, 3, 7, 6], [0, 0, 1]], [[0, 2, 6, 4], [-1, 0, 0]], [[1, 5, 7, 3], [1, 0, 0]],
+    ];
+    faces.forEach(([idx, normal]) => {
+      const pts = idx.map((i) => corners[i]);
+      const depth = pts.reduce((sum, p) => sum + proj(p)[2], 0) / pts.length;
+      const light = Math.max(0, -normal[0] * 0.45 + normal[1] * 0.75 + normal[2] * 0.4);
+      const col = shade(light > 0.55 ? colorA : colorB, 0.72 + light * 0.5);
+      items.push({ depth, draw: () => {
+        ctx.beginPath();
+        pts.forEach((p, i) => { const [x, y] = proj(p); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+        ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+        ctx.strokeStyle = shade(colorB, 0.6); ctx.lineWidth = Math.max(0.8, scale * 0.01); ctx.stroke();
+      }});
+    });
+  };
+  if (visual === 'chairSquat') {
+    cuboid([0, 0.452, -0.5], [0.62, 0.055, 0.42], pal.wood, pal.woodDark);
+    cuboid([0, 0.75, -0.69], [0.62, 0.56, 0.05], pal.wood, pal.woodDark);
+    ([-0.27, 0.27]).forEach((xx) => { ([-0.34, -0.66]).forEach((zz) => cuboid([xx, 0.225, zz], [0.055, 0.45, 0.055], pal.woodDark, pal.wood)); });
+  }
+  if (visual === 'inclinePushup') {
+    cuboid([0, 0.705, 0.55], [0.74, 0.07, 0.42], pal.bench, pal.benchDark);
+    ([-0.31, 0.31]).forEach((xx) => { ([0.39, 0.71]).forEach((zz) => cuboid([xx, 0.35, zz], [0.06, 0.7, 0.06], pal.benchDark, pal.bench)); });
+    cuboid([0, 0.18, 0.71], [0.62, 0.05, 0.05], pal.benchDark, pal.bench);
+  }
+  SEGMENTS.forEach((seg) => {
+    const a = joints[seg.a]; const b = joints[seg.b]; if (!a || !b) return;
+    const depth = (proj(a)[2] + proj(b)[2]) / 2; const color = roleColor(seg.role);
+    items.push({ depth, draw: () => capsule(a, b, seg.r, color) });
+  });
+  const jointBalls = [
+    ['shL', 0.086, 'shirt'], ['shR', 0.086, 'shirt'], ['elL', 0.057, 'skin'], ['elR', 0.057, 'skin'],
+    ['hipL', 0.102, 'shorts'], ['hipR', 0.102, 'shorts'], ['kneeL', 0.072, 'leggings'], ['kneeR', 0.072, 'leggings'],
+  ];
+  jointBalls.forEach(([name, r, role]) => {
+    const p = joints[name]; if (!p) return; const color = roleColor(role);
+    items.push({ depth: proj(p)[2], draw: () => ball(p, r, color) });
+  });
+  (['L', 'R']).forEach((side) => {
+    const wr = joints[`wr${side}`]; const el = joints[`el${side}`]; if (!wr || !el) return;
+    const color = pal.skin;
+    items.push({ depth: proj(wr)[2], draw: () => {
+      const [x, y] = proj(wr); const [ex, ey] = proj(el);
+      const ang = Math.atan2(y - ey, x - ex);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+      const grad = ctx.createRadialGradient(-0.02 * scale, -0.02 * scale, 0.01 * scale, 0, 0, 0.075 * scale);
+      grad.addColorStop(0, shade(color, 1.18)); grad.addColorStop(1, shade(color, 0.68));
+      ctx.fillStyle = grad; ctx.strokeStyle = shade(color, 0.55); ctx.lineWidth = Math.max(1, scale * 0.012);
+      ctx.beginPath(); ctx.ellipse(0, 0, 0.075 * scale, 0.052 * scale, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+    }});
+  });
+  items.sort((p, q) => p.depth - q.depth);
+  items.forEach((item) => item.draw());
+  const hairC = addV(headJ, [0, 0.045, -0.028]); const faceC = addV(headJ, [0, -0.018, 0.018]);
+  const [hx, hy] = proj(hairC); const hrx = 0.112 * scale; const hry = 0.122 * scale;
+  ctx.fillStyle = pal.hair; ctx.beginPath(); ctx.ellipse(hx, hy, hrx, hry, 0, 0, Math.PI * 2); ctx.fill();
+  const [fx, fy] = proj(faceC); const frx = 0.104 * scale; const fry = 0.118 * scale;
+  const fgrad = ctx.createRadialGradient(fx - frx * 0.35, fy - fry * 0.42, frx * 0.2, fx, fy, frx * 1.25);
+  fgrad.addColorStop(0, shade(pal.skin, 1.2)); fgrad.addColorStop(0.55, shade(pal.skin, 0.98)); fgrad.addColorStop(1, shade(pal.skin, 0.66));
+  ctx.fillStyle = fgrad; ctx.beginPath(); ctx.ellipse(fx, fy, frx, fry, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = pal.hair; ctx.beginPath(); ctx.ellipse(fx, fy - fry * 0.86, frx * 0.98, fry * 0.34, 0, Math.PI, Math.PI * 2); ctx.fill();
+  const fwdRot = rotate([0, 0, 1], yaw, pitch);
+  if (fwdRot[2] > -0.12) {
+    const eyeAt = (bounce) => proj(addV(addV(faceC, bounce), [0, 0.012, 0.1]));
+    const [lx, ly] = eyeAt([-0.04, 0, 0]); const [rx, ry] = eyeAt([0.04, 0, 0]);
+    ctx.fillStyle = '#241a12'; const er = Math.max(1.3, scale * 0.013);
+    ctx.beginPath(); ctx.arc(lx, ly, er, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(rx, ry, er, 0, Math.PI * 2); ctx.fill();
+    if (fwdRot[2] > 0.3) {
+      const [mx, my] = proj(addV(addV(faceC, [0, -0.055, 0]), [0, 0, 0.105]));
+      ctx.strokeStyle = shade(pal.skin, 0.5); ctx.lineWidth = Math.max(1, scale * 0.011); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(mx, my, Math.max(1.6, scale * 0.03), Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+    }
+  }
+}
+
+var WEEK_PLANS = [
+{title:"Easy start",minutes:"About 16 minutes",easier:"Easier: do fewer reps and smaller movements. Rest whenever you need.",exercises:[
+{name:"March in place",dose:"2 minutes, easy pace",visual:"march",seconds:120,restSeconds:30},
+{name:"Chair squats",dose:"10 reps \u00d7 2 rounds",visual:"chairSquat",seconds:90,restSeconds:30},
+{name:"Wall push-ups",dose:"10 reps \u00d7 2 rounds",visual:"wallPushup",seconds:90,restSeconds:30},
+{name:"Glute bridges",dose:"12 reps \u00d7 2 rounds",visual:"gluteBridge",seconds:90,restSeconds:30},
+{name:"Bird dogs",dose:"6 each side \u00d7 2 rounds",visual:"birdDog",seconds:90,restSeconds:30},
+{name:"Dead bugs",dose:"8 reps \u00d7 2 rounds",visual:"deadBug",seconds:90,restSeconds:30},
+{name:"Easy stretching",dose:"3 minutes",visual:"stretch",seconds:180,restSeconds:0}]},
+{title:"A bit more",minutes:"About 20 minutes",easier:"Easier: keep a hand on the chair for lunges and drop to knee plank.",exercises:[
+{name:"March in place",dose:"2 minutes, easy pace",visual:"march",seconds:120,restSeconds:60},
+{name:"Chair squats",dose:"12 reps \u00d7 3 rounds",visual:"chairSquat",seconds:120,restSeconds:60},
+{name:"Assisted reverse lunges",dose:"6 each leg \u00d7 2 rounds",visual:"reverseLunge",seconds:120,restSeconds:60},
+{name:"Incline push-ups",dose:"10 reps \u00d7 3 rounds",visual:"inclinePushup",seconds:120,restSeconds:60},
+{name:"Glute bridges",dose:"15 reps \u00d7 2 rounds",visual:"gluteBridge",seconds:90,restSeconds:60},
+{name:"Knee plank",dose:"20 seconds \u00d7 3 rounds",visual:"kneePlank",seconds:90,restSeconds:60},
+{name:"Easy stretching",dose:"3 minutes",visual:"stretch",seconds:180,restSeconds:0}]},
+{title:"Stronger",minutes:"About 23 minutes",easier:"Easier: use incline push-ups and hold the chair during split squats.",exercises:[
+{name:"March in place",dose:"2 minutes, easy pace",visual:"march",seconds:120,restSeconds:60},
+{name:"Slow squats",dose:"12 reps \u00d7 3 rounds, 3 seconds down",visual:"squat",seconds:180,restSeconds:60},
+{name:"Push-ups",dose:"8\u201312 reps \u00d7 3 rounds, floor or incline",visual:"pushup",seconds:150,restSeconds:60},
+{name:"Split squats",dose:"8 each leg \u00d7 2 rounds",visual:"splitSquat",seconds:150,restSeconds:60},
+{name:"Dead bugs",dose:"10 reps \u00d7 2 rounds",visual:"deadBug",seconds:120,restSeconds:60},
+{name:"Plank",dose:"30\u201340 seconds \u00d7 3 rounds",visual:"plank",seconds:120,restSeconds:60},
+{name:"Easy stretching",dose:"3 minutes",visual:"stretch",seconds:180,restSeconds:0}]},
+{title:"Circuit week",minutes:"About 26 minutes",easier:"Easier: rest 60\u201390 seconds between rounds and slow each movement down.",exercises:[
+{name:"March in place",dose:"2 minutes, easy pace",visual:"march",seconds:120,restSeconds:60},
+{name:"Walkout burpees, no jumping",dose:"6 reps per round",visual:"walkout",seconds:300,restSeconds:60},
+{name:"Chair squats",dose:"12 reps per round",visual:"chairSquat",seconds:210,restSeconds:60},
+{name:"Push-ups",dose:"10 reps per round, floor or incline",visual:"pushup",seconds:180,restSeconds:60},
+{name:"Mountain climbers",dose:"20 seconds per round",visual:"mountainClimber",seconds:120,restSeconds:60},
+{name:"Plank finisher",dose:"30 seconds at the end",visual:"plank",seconds:60,restSeconds:60},
+{name:"Easy stretching",dose:"3 minutes",visual:"stretch",seconds:180,restSeconds:0}]}
+];
+var WEEKDAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday"];
+function isoAdd(iso, days){ var d = new Date(iso+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10); }
+function todayLocal(){ var d=new Date(); var p=function(n){return String(n).padStart(2,"0")}; return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function fmtDate(iso){ try{ return new Date(iso+"T12:00:00Z").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}); }catch(e){ return iso; } }
+function fmtWords(sec){ sec=Math.max(0,Math.round(sec)); if(sec<60) return sec+" sec"; var m=Math.floor(sec/60), r=sec%60; return r===0? m+" min" : m+" min "+r+" sec"; }
+function fmtClock(sec){ sec=Math.max(0,Math.floor(sec)); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
+var WORKOUTS = [];
+WEEK_PLANS.forEach(function(plan, wi){ WEEKDAYS.forEach(function(day, di){ var date = isoAdd("2026-12-28", wi*7+di); WORKOUTS.push({id:date,date:date,weekday:day,week:wi+1,title:plan.title,minutes:plan.minutes,exercises:plan.exercises,easier:plan.easier}); }); });
+
+var DONE_KEY = "exercise-routine-done-v1";
+var completed = new Set();
+try{ completed = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]")); }catch(e){}
+function saveDone(){ try{ localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(completed))); }catch(e){} }
+var selectedDate = null;
+
+/* ---- animated solid 3D models ---- */
+var REDUCED = false;
+try{ REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){} try{ var _pfR=JSON.parse(localStorage.getItem("powa-forge-settings-v1")||"{}"); if(_pfR.reducedMotion) REDUCED=true; }catch(e){}
+var models = [];
+function palNow(){ var dark=false; try{ dark = window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){} return dark? DARK : LIGHT; }
+function registerModel(canvas, visual){
+  var m = {canvas:canvas, visual:visual, yaw:(POSES[visual]||POSES.march).yaw, pitch:0.32, visible:true, drag:null, phase:null};
+  canvas.addEventListener("pointerdown", function(ev){ m.drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY}; try{canvas.setPointerCapture(ev.pointerId);}catch(e){} });
+  canvas.addEventListener("pointermove", function(ev){ if(!m.drag||m.drag.id!==ev.pointerId) return; var dx=ev.clientX-m.drag.x, dy=ev.clientY-m.drag.y; m.drag.x=ev.clientX; m.drag.y=ev.clientY; m.yaw+=dx*0.012; m.pitch=Math.min(1.05,Math.max(-0.15,m.pitch+dy*0.007)); drawOne(m, m.phase); });
+  function end(ev){ if(m.drag&&m.drag.id===ev.pointerId) m.drag=null; }
+  canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+  if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ es.forEach(function(en){ m.visible=en.isIntersecting; }); },{threshold:0.08}).observe(canvas); }
+  models.push(m); drawOne(m, null); return m;
+}
+function drawOne(m, phase){
+  var canvas=m.canvas; if(!canvas.isConnected) return;
+  var w=canvas.clientWidth, h=canvas.clientHeight; if(!w||!h) return;
+  var dpr=Math.min(1.75, window.devicePixelRatio||1);
+  var tw=Math.round(w*dpr), th=Math.round(h*dpr);
+  if(canvas.width!==tw||canvas.height!==th){ canvas.width=tw; canvas.height=th; }
+  var ctx=canvas.getContext("2d"); if(!ctx) return;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  var def=POSES[m.visual]||POSES.march;
+  var joints = phase==null? def.joints : animatedJoints(m.visual, phase);
+  drawModel(ctx, w, h, m.visual, joints, m.yaw, m.pitch, palNow());
+}
+var lastDraw = 0;
+function loop(now){
+  requestAnimationFrame(loop);
+  if(REDUCED) return;
+  if(now-lastDraw < 33) return;
+  lastDraw = now;
+  models = models.filter(function(m){ return m.canvas.isConnected; });
+  models.forEach(function(m){ if(!m.visible) return; var ms=LOOP_MS[m.visual]||2400; m.phase=(now/ms)%1; drawOne(m, m.phase); });
+}
+requestAnimationFrame(loop);
+var timerModel = registerModel(document.getElementById("timerCanvas"), "march");
+
+/* ---- guided timer ---- */
+function buildSteps(w){ var steps=[]; w.exercises.forEach(function(ex, i){ steps.push({kind:"work",title:ex.name,detail:ex.dose,visual:ex.visual,seconds:ex.seconds}); if(i<w.exercises.length-1){ var nx=w.exercises[i+1]; steps.push({kind:"rest",title:"Rest",detail:"Breathe \u2014 next up: "+nx.name,visual:nx.visual,seconds:ex.restSeconds||30}); } }); return steps; }
+var T = {steps:[], status:"idle", idx:0, endsAt:null, pausedLeft:null, timerId:null};
+function $(id){ return document.getElementById(id); }
+function pfPrefs(){ try{ return JSON.parse(localStorage.getItem("powa-forge-settings-v1")||"null"); }catch(e){ return null; } }
+function buzz(){ try{ var s=pfPrefs(); if(s && s.timerVibrate===false) return; if(navigator.vibrate) navigator.vibrate(200); }catch(e){} }
+function pfBeep(){ try{ var s=pfPrefs(); if(s && s.timerSound===false) return; var C=window.AudioContext||window.webkitAudioContext; if(!C) return; var ctx=new C(); var o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=880; g.gain.value=0.08; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.18);}catch(e){} }
+function curWorkout(){ var t=todayLocal(); var w = WORKOUTS.find(function(x){return x.date===selectedDate;}) || WORKOUTS.find(function(x){return x.date>=t && !completed.has(x.date);}) || WORKOUTS.find(function(x){return !completed.has(x.date);}) || WORKOUTS[WORKOUTS.length-1]; selectedDate=w.date; return w; }
+function resetTimer(){
+  var w=curWorkout(); T.goal=false; T.steps=buildSteps(w); T.status="idle"; T.idx=0; T.endsAt=null; T.pausedLeft=null;
+  if(T.timerId){ clearInterval(T.timerId); T.timerId=null; }
+  var s=T.steps[0];
+  timerModel.visual=s.visual; timerModel.yaw=(POSES[s.visual]||POSES.march).yaw; timerModel.pitch=0.32; timerModel.phase=null;
+  $("timerEyebrow").textContent="Workout timer";
+  $("timerTitle").textContent="First up: "+s.title;
+  $("timerDetail").textContent=s.detail+" \u00b7 ~"+fmtWords(s.seconds);
+  var total=T.steps.reduce(function(a,x){return a+x.seconds;},0);
+  var finish=new Date(Date.now()+total*1000);
+  $("timerMeta").textContent=fmtWords(total)+" in total \u00b7 "+fmtWords(w.exercises[0].restSeconds||30)+" rest between moves \u00b7 Easy stretching at the end. Start now and you finish at about "+finish.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+  $("timerNext").innerHTML="";
+  $("timerClock").hidden=true; $("timerBarWrap").hidden=true;
+  $("startBtn").hidden=false; $("pauseBtn").hidden=true; $("skipBtn").hidden=true; $("endBtn").hidden=true;
+  drawOne(timerModel, REDUCED? null : 0);
+}
+function tickTimer(){
+  if(T.status!=="running"||!T.endsAt) return;
+  var left=Math.max(0,T.endsAt-Date.now());
+  if(left<=0){
+    buzz(); pfBeep();
+    if(T.idx>=T.steps.length-1){ finishTimer(); return; }
+    T.idx++; T.endsAt=Date.now()+T.steps[T.idx].seconds*1000; showStep();
+  } else { showStep(left); }
+}
+function showStep(leftMs){
+  var s=T.steps[T.idx]; if(!s) return;
+  var left = leftMs!=null? leftMs : (T.status==="paused"&&T.pausedLeft!=null? T.pausedLeft : (T.endsAt? Math.max(0,T.endsAt-Date.now()) : s.seconds*1000));
+  timerModel.visual=s.visual;
+  $("timerEyebrow").textContent = T.status==="paused"? "Paused" : (s.kind==="rest"? "Rest" : "Now");
+  $("timerTitle").textContent=s.title;
+  var tc5=$("timerEyebrow").closest(".card"); if(tc5){ tc5.classList.remove("phaseWork","phaseRest","finishCelebrate"); tc5.classList.add(s.kind==="rest"?"phaseRest":"phaseWork"); } var frOld5=document.querySelector(".finishRing"); if(frOld5) frOld5.remove();
+  $("timerDetail").textContent=s.detail;
+  $("timerClock").hidden=false; $("timerBarWrap").hidden=false;
+  $("timerClock").textContent=fmtClock(Math.ceil(left/1000));
+  var pct=Math.min(100,Math.max(0,(s.seconds*1000-left)/(s.seconds*1000)*100));
+  $("timerBar").style.width=pct+"%";
+  var future=T.steps.slice(T.idx+1).reduce(function(a,x){return a+x.seconds;},0);
+  var totalLeft=Math.ceil(left/1000)+future;
+  var finish=new Date(Date.now()+totalLeft*1000);
+  $("timerMeta").textContent="Step "+(T.idx+1)+" of "+T.steps.length+" \u00b7 "+fmtWords(totalLeft)+" left \u00b7 Ends ~"+finish.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+  var nx=T.steps[T.idx+1];
+  $("timerNext").innerHTML = nx? ("Next: "+nx.title+" \u00b7 "+fmtWords(nx.seconds)) : "Last stretch \u2014 then done";
+  $("startBtn").hidden=true; $("skipBtn").hidden=false; $("endBtn").hidden=false;
+  $("pauseBtn").hidden = T.status!=="running";
+  $("pauseBtn").textContent = T.status==="paused"? "Resume" : "Pause";
+  if(T.status==="paused") $("pauseBtn").hidden=false;
+}
+function startTimer(){ T.goal=false; var w=curWorkout(); T.steps=buildSteps(w); T.idx=0; T.status="running"; T.pausedLeft=null; T.endsAt=Date.now()+T.steps[0].seconds*1000; if(T.timerId) clearInterval(T.timerId); T.timerId=setInterval(tickTimer,200); showStep(); }
+function finishTimer(){
+  T.status="finished"; if(T.timerId){clearInterval(T.timerId);T.timerId=null;}
+  if(!T.goal){ var w=curWorkout(); if(!completed.has(w.date)){ completed.add(w.date); saveDone(); } } var gm=document.getElementById("goalMotivation"); if(gm){ gm.textContent = MOTIVATION2[(completed.size + T.steps.length) % MOTIVATION2.length] + " Keep pushing — finished sessions add up."; }
+  $("timerEyebrow").textContent="Finished";
+  var fc5=$("timerEyebrow").closest(".card"); if(fc5){ fc5.classList.remove("phaseWork","phaseRest"); fc5.classList.add("finishCelebrate"); var fr5=document.createElement("div"); fr5.className="finishRing"; fr5.textContent="\u2713"; fr5.setAttribute("aria-hidden","true"); var td5=$("timerDetail"); if(td5&&!document.querySelector(".finishRing")){ td5.parentElement.insertBefore(fr5,td5); } } $("timerTitle").textContent="Workout done \u2014 well done";
+  $("timerDetail").textContent="Marked done. Nice work.";
+  $("timerClock").hidden=true; $("timerBarWrap").hidden=true; $("timerMeta").textContent=""; $("timerNext").innerHTML="";
+  $("startBtn").hidden=false; $("startBtn").textContent="Start again"; $("pauseBtn").hidden=true; $("skipBtn").hidden=true; $("endBtn").hidden=true;
+  renderAll(false);
+}
+$("startBtn").addEventListener("click", function(){ $("startBtn").textContent="\u25b6 Start workout"; startTimer(); });
+$("pauseBtn").addEventListener("click", function(){
+  if(T.status==="running"){ T.pausedLeft=Math.max(0,(T.endsAt||Date.now())-Date.now()); T.status="paused"; showStep(T.pausedLeft); }
+  else if(T.status==="paused"){ T.endsAt=Date.now()+(T.pausedLeft||0); T.status="running"; showStep(); }
+});
+$("skipBtn").addEventListener("click", function(){
+  buzz(); if(T.idx>=T.steps.length-1){ finishTimer(); return; }
+  T.idx++; var s=T.steps[T.idx];
+  if(T.status==="running"){ T.endsAt=Date.now()+s.seconds*1000; } else { T.pausedLeft=s.seconds*1000; }
+  showStep();
+});
+$("endBtn").addEventListener("click", function(){ resetTimer(); });
+
+/* ---- render ---- */
+function renderAll(rebuildTimer){
+  var w=curWorkout(); var t=todayLocal();
+  var next = WORKOUTS.find(function(x){return x.date>=t && !completed.has(x.date);}) || WORKOUTS.find(function(x){return !completed.has(x.date);});
+  $("nextTitle").textContent = next? "Your next workout" : "All 20 workouts done";
+  $("nextSub").textContent = next? (next.weekday+", "+fmtDate(next.date)+" \u2014 "+next.title) : "You finished the full 4-week routine.";
+  $("countBadge").textContent = completed.size+" of "+WORKOUTS.length+" done";
+  var weeksHtml="";
+  [1,2,3,4].forEach(function(wk){
+    var tot=WORKOUTS.filter(function(x){return x.week===wk;}).length;
+    var dn=WORKOUTS.filter(function(x){return x.week===wk && completed.has(x.date);}).length;
+    weeksHtml+="<div class=\"weekRow\"><span>Week "+wk+" \u00b7 "+WEEK_PLANS[wk-1].title+"</span><span>"+dn+"/"+tot+"</span></div><div class=\"bar\"><span style=\"width:"+(tot? Math.round(dn/tot*100):0)+"%\"></span></div>";
+  });
+  $("weeksCard").innerHTML=weeksHtml;
+  $("dayTag").textContent=(w.date===t? "Today" : (next&&w.date===next.date? "Next up" : "Week "+w.week))+" \u00b7 "+w.minutes;
+  $("dayTitle").textContent=w.weekday+", "+fmtDate(w.date);
+  $("daySub").textContent=w.title+" \u00b7 at home, no equipment \u00b7 7:00 AM";
+  var done=completed.has(w.date);
+  $("doneBtn").textContent=done? "Done \u2713" : "Mark done";
+  $("doneBtn").classList.toggle("on", done);
+  $("easierTxt").textContent=w.easier;
+  var list=$("exList"); list.innerHTML="";
+  models = models.filter(function(m){ return m.canvas===timerModel.canvas; });
+  w.exercises.forEach(function(ex){
+    var li=document.createElement("li");
+    var th=document.createElement("span"); th.className="thumb";
+    var wrap=document.createElement("span"); wrap.className="modelWrap"; wrap.style.display="block";
+    var cv=document.createElement("canvas"); cv.className="model"; cv.setAttribute("aria-label","Animated 3D model of "+ex.name+". Drag to turn it round.");
+    wrap.appendChild(cv); th.appendChild(wrap);
+    var copy=document.createElement("span");
+    copy.innerHTML="<div class=\"exName\"></div><div class=\"exDose\"></div><div class=\"exTime\"></div>";
+    copy.children[0].textContent=ex.name; copy.children[1].textContent=ex.dose; copy.children[2].textContent="~"+fmtWords(ex.seconds);
+    li.appendChild(th); li.appendChild(copy); list.appendChild(li);
+    registerModel(cv, ex.visual);
+  });
+  var days=$("allDays"); days.innerHTML="";
+  WORKOUTS.forEach(function(x){
+    var b=document.createElement("button"); b.type="button"; b.className="dayRow"+(x.date===w.date? " sel":"");
+    b.innerHTML="<span><b></b><br><span class=\"note dayDate\"></span></span><span class=\"dayStatus\"></span>";
+    b.querySelector("b").textContent=x.weekday+" \u00b7 Week "+x.week;
+    b.querySelector(".dayDate").textContent=fmtDate(x.date)+" \u00b7 "+x.exercises.length+" moves";
+    b.querySelector(".dayStatus").textContent=completed.has(x.date)? "Done \u2713" : "Not yet";
+    b.addEventListener("click", function(){ selectedDate=x.date; renderAll(true); window.scrollTo({top:0,behavior:"smooth"}); });
+    days.appendChild(b);
+  });
+  if(rebuildTimer) resetTimer();
+}
+$("doneBtn").addEventListener("click", function(){
+  var w=curWorkout();
+  if(completed.has(w.date)) completed.delete(w.date); else completed.add(w.date);
+  saveDone(); renderAll(false);
+});
+
+/* ---- sign-in (Supabase Auth REST; Google via Supabase OAuth) ---- */
+var authMode="signin";
+function authMsg(t){ $("authMsg").textContent=t||""; }
+function setMode(m){ authMode=m; $("tabSignin").classList.toggle("on", m==="signin"); $("tabSignup").classList.toggle("on", m==="signup"); $("authSubmit").textContent = m==="signin"? "Sign in" : "Create account"; $("password").setAttribute("autocomplete", m==="signin"? "current-password" : "new-password"); authMsg(""); }
+$("tabSignin").addEventListener("click", function(){ setMode("signin"); });
+$("tabSignup").addEventListener("click", function(){ setMode("signup"); });
+function enterApp(label){
+  $("authView").hidden=true; $("appView").hidden=false;
+  $("accountTitle").textContent=label||"Offline on this phone";
+  $("accountStatus").textContent = AUTH_CONFIGURED? ("Signed in through Supabase. Done ticks are still saved on this phone in this downloaded version.") : "No sign-in connected yet. Done ticks are saved only in this browser on this phone \u2014 no password was sent or saved.";
+  renderAll(true); window.scrollTo(0,0);
+}
+function setupNeededMsg(){
+  authMsg("Sign-in is not connected yet. Do the one Supabase Google setup step first (see note below). Your password was not sent or saved.");
+  $("password").value="";
+}
+$("authForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if(!AUTH_CONFIGURED){ setupNeededMsg(); return; }
+  var email=$("email").value.trim(), pw=$("password").value;
+  var url = SUPABASE_URL.replace(/\/+$/,"") + (authMode==="signin"? "/auth/v1/token?grant_type=password" : "/auth/v1/signup");
+  authMsg("Signing in\u2026");
+  fetch(url, {method:"POST", headers:{"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json"}, body:JSON.stringify(authMode==="signin"? {email:email,password:pw} : {email:email,password:pw})})
+  .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+  .then(function(res){
+    $("password").value="";
+    if(!res.ok){ authMsg((res.j && (res.j.msg || res.j.message || res.j.error_description)) || "Sign-in failed. Check your email and password."); return; }
+    if(res.j && res.j.access_token){ try{ sessionStorage.setItem("exercise-session", res.j.access_token); }catch(e){} }
+    enterApp(email);
+  })
+  .catch(function(){ $("password").value=""; authMsg("Could not reach sign-in. Check your connection and try again."); });
+});
+$("googleBtn").addEventListener("click", function(){
+  if(!AUTH_CONFIGURED){ setupNeededMsg(); return; }
+  if(!/^https?:$/.test(location.protocol)){ authMsg("Google sign-in needs this file hosted over https (a downloaded file:// page cannot finish Google sign-in). Your password was not sent or saved."); return; }
+  var base=SUPABASE_URL.replace(/\/+$/,"");
+  location.href = base+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.href);
+});
+$("guestBtn").addEventListener("click", function(){ enterApp("Offline on this phone"); });
+$("signOutBtn").addEventListener("click", function(){ try{sessionStorage.removeItem("exercise-session");}catch(e){} $("appView").hidden=true; $("authView").hidden=false; $("password").value=""; authMsg(""); });
+$("remindBtn").addEventListener("click", function(){
+  var btn=$("remindBtn");
+  function arm(){
+    btn.textContent="Reminder on while this page is open (6:30 AM)";
+    setInterval(function(){
+      var d=new Date(); var day=d.getDay(); var mins=d.getHours()*60+d.getMinutes();
+      var key="exercise-reminded-"+todayLocal();
+      var already=false; try{ already=sessionStorage.getItem(key)==="1"; }catch(e){}
+      if(day>=1&&day<=5&&mins>=390&&mins<420&&!already){
+        try{ sessionStorage.setItem(key,"1"); }catch(e){}
+        if(window.Notification && Notification.permission==="granted"){ new Notification("Exercise routine",{body:"Workout today at 7:00 AM \u2014 open your routine and start when ready."}); }
+        try{ if(navigator.vibrate) navigator.vibrate([200,100,200]); }catch(e){}
+      }
+    }, 30000);
+  }
+  if(window.Notification && Notification.requestPermission){ Notification.requestPermission().then(function(p){ if(p==="granted") arm(); else btn.textContent="Notifications not allowed in browser settings"; }); }
+  else { arm(); }
+});
+(function initAuth(){
+  if(/[?&]guest=1/.test(location.search)){ enterApp("Offline on this phone"); return; }
+  var hash=location.hash||"";
+  var m=hash.match(/access_token=([^&]+)/);
+  if(m){ try{ sessionStorage.setItem("exercise-session", decodeURIComponent(m[1])); }catch(e){} history.replaceState(null,"",location.pathname+location.search); enterApp("Signed in with Google"); return; }
+  var saved=null; try{ saved=sessionStorage.getItem("exercise-session"); }catch(e){}
+  if(saved && AUTH_CONFIGURED){ enterApp("Welcome back"); return; }
+  renderAll(true);
+})();
+</script>
+
+<script>
+"use strict";
+/* POWA FORGE additions: splash, Google-first honesty, goal tracks, meal builder */
+var MOTIVATION2 = [
+"Small days stack into a different body \u2014 today counts.",
+"You do not need a perfect workout. You need a finished one.",
+"Muscle is built on the days you show up and still start.",
+"Firm and strong is built one finished session at a time. Keep going.",
+"Rest is part of training too \u2014 recover, eat, sleep, then come back.",
+"Nobody sees today\u2019s effort, but your body keeps the receipt.",
+"Show up again tomorrow and the streak does the talking.",
+"Hard days still count. Especially hard days."
+];
+(function splashInit(){
+  var sp = document.getElementById("splash");
+  var reduced = false;
+  try{ reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  if(reduced){
+    var btn = document.getElementById("splashEnter");
+    var ld = document.getElementById("splashLoading");
+    if(ld) ld.hidden = true;
+    if(btn){ btn.hidden = false; btn.addEventListener("click", function(){ sp.style.display = "none"; }); }
+  } else {
+    setTimeout(function(){ sp.style.display = "none"; }, 1500);
+  }
+})();
+(function googleHonesty(){
+  var gb = document.getElementById("googleBtn");
+  var guest = document.getElementById("guestBtn");
+  if(!AUTH_CONFIGURED && gb){ gb.textContent = "Continue with Google \u2014 setup needed"; }
+  if(AUTH_CONFIGURED && guest){ guest.hidden = true; }
+})();
+
+var currentGoal = "mine";
+var goalDayId2 = "bulk-a1";
+function ex2(name,dose,visual,seconds,restSeconds){ return {name:name,dose:dose,visual:visual,seconds:seconds,restSeconds:restSeconds}; }
+var GOAL_TRACKS2 = {
+bulk: [
+{id:"bulk-a1",title:"Bulk Day 1 \u2014 Squat & push",focus:"Legs + chest/shoulders. Heavier effort, longer rest, eat in a small surplus.",minutes:"About 26 minutes",easier:"Easier: smaller squat depth, hands higher for push-ups, rest an extra 30 seconds.",exercises:[ex2("March in place","2 minutes, easy pace","march",120,45),ex2("Slow squats","8 reps \u00d7 4 sets, 3 seconds down","squat",180,90),ex2("Incline push-ups","10 reps \u00d7 4 sets","inclinePushup",180,90),ex2("Glute bridges","12 reps \u00d7 4 sets","gluteBridge",150,90),ex2("Dead bugs","10 reps \u00d7 3 sets","deadBug",120,60),ex2("Easy stretching","2 minutes","stretch",120,0)]},
+{id:"bulk-b1",title:"Bulk Day 2 \u2014 Split squat & volume",focus:"Single-leg strength + more pushing volume. Rest well between sets.",minutes:"About 25 minutes",easier:"Easier: hold a chair for balance on split squats and shorten the plank.",exercises:[ex2("March in place","2 minutes, easy pace","march",120,45),ex2("Split squats","8 each leg \u00d7 3 sets","splitSquat",180,90),ex2("Wall push-ups","12 reps \u00d7 3 sets","wallPushup",150,75),ex2("Bird dogs","8 each side \u00d7 3 sets","birdDog",150,75),ex2("Knee plank","30 seconds \u00d7 3 sets","kneePlank",120,60),ex2("Easy stretching","2 minutes","stretch",120,0)]},
+{id:"bulk-a2",title:"Bulk Day 3 \u2014 Squat & push, progress",focus:"Same pattern as Day 1 with a little more volume. This is progressive overload.",minutes:"About 27 minutes",easier:"Easier: stay with incline push-ups and Day 1 reps. Progress only one thing at a time.",exercises:[ex2("March in place","2 minutes, easy pace","march",120,45),ex2("Slow squats","10 reps \u00d7 4 sets, 3 seconds down","squat",180,90),ex2("Push-ups","8\u201312 reps \u00d7 4 sets, floor or incline","pushup",180,90),ex2("Glute bridges","15 reps \u00d7 4 sets","gluteBridge",150,90),ex2("Dead bugs","10 reps \u00d7 3 sets","deadBug",120,60),ex2("Easy stretching","2 minutes","stretch",120,0)]},
+{id:"bulk-b2",title:"Bulk Day 4 \u2014 Lunges & volume, progress",focus:"Lunges plus pressing volume, then core. Keep rest long and form clean.",minutes:"About 26 minutes",easier:"Easier: keep a hand on the chair for lunges and drop to knee plank.",exercises:[ex2("March in place","2 minutes, easy pace","march",120,45),ex2("Assisted reverse lunges","8 each leg \u00d7 3 sets","reverseLunge",180,90),ex2("Incline push-ups","12 reps \u00d7 3 sets","inclinePushup",150,75),ex2("Chair squats","15 reps \u00d7 3 sets","chairSquat",150,75),ex2("Plank","40 seconds \u00d7 3 sets","plank",150,60),ex2("Easy stretching","2 minutes","stretch",120,0)]}
+],
+tone: [
+{id:"tone-1",title:"Tone Day 1 \u2014 Full-body circuit",focus:"Strength circuit, 3 rounds, short rest \u2014 firm muscle, not just weight loss.",minutes:"About 24 minutes",easier:"Easier: 2 rounds, slower pace, rest 60 seconds between rounds.",exercises:[ex2("March in place","2 minutes, easy pace","march",120,30),ex2("Chair squats","12 reps \u00d7 3 rounds","chairSquat",120,30),ex2("Incline push-ups","10 reps \u00d7 3 rounds","inclinePushup",120,30),ex2("Glute bridges","15 reps \u00d7 3 rounds","gluteBridge",120,30),ex2("Dead bugs","10 reps \u00d7 3 rounds","deadBug",120,30),ex2("Easy stretching","3 minutes","stretch",180,0)]},
+{id:"tone-2",title:"Tone Day 2 \u2014 Conditioning & core",focus:"Conditioning plus core. Keep movements controlled, stop if dizzy.",minutes:"About 22 minutes",easier:"Easier: slower mountain climbers and shorter planks.",exercises:[ex2("March in place","2 minutes, easy pace","march",120,30),ex2("Walkout burpees, no jumping","6 reps \u00d7 3 rounds","walkout",240,45),ex2("Mountain climbers","20 seconds \u00d7 3 rounds","mountainClimber",90,45),ex2("Bird dogs","8 each side \u00d7 3 rounds","birdDog",120,45),ex2("Knee plank","30 seconds \u00d7 3 rounds","kneePlank",120,45),ex2("Easy stretching","3 minutes","stretch",180,0)]},
+{id:"tone-3",title:"Tone Day 3 \u2014 Full-body strength",focus:"Heavier-feeling strength sets with proper rest, so muscle stays while you tone down.",minutes:"About 24 minutes",easier:"Easier: incline push-ups, chair-supported lunges, knee plank.",exercises:[ex2("March in place","2 minutes, easy pace","march",120,45),ex2("Slow squats","10 reps \u00d7 3 sets","squat",150,60),ex2("Push-ups","8\u201312 reps \u00d7 3 sets, floor or incline","pushup",150,60),ex2("Assisted reverse lunges","6 each leg \u00d7 3 sets","reverseLunge",150,60),ex2("Plank","30\u201340 seconds \u00d7 3 sets","plank",120,60),ex2("Easy stretching","3 minutes","stretch",180,0)]},
+{id:"tone-4",title:"Tone Day 4 \u2014 Circuit finisher",focus:"Short-rest circuit finisher to finish the week strong.",minutes:"About 23 minutes",easier:"Easier: 2 rounds and rest 60 seconds between rounds.",exercises:[ex2("March in place","2 minutes, easy pace","march",120,30),ex2("Chair squats","15 reps \u00d7 3 rounds","chairSquat",120,30),ex2("Walkout burpees, no jumping","6 reps \u00d7 3 rounds","walkout",240,30),ex2("Mountain climbers","20 seconds \u00d7 3 rounds","mountainClimber",90,30),ex2("Plank finisher","30 seconds \u00d7 2 rounds","plank",90,30),ex2("Easy stretching","3 minutes","stretch",180,0)]}
+]};
+
+function renderGoalTracks(){
+  var box = document.getElementById("gTracks");
+  if(!box) return;
+  ["gMine","gBulk","gTone"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.classList.toggle("sel", (id==="gMine"&&currentGoal==="mine")||(id==="gBulk"&&currentGoal==="bulk")||(id==="gTone"&&currentGoal==="tone"));
+  });
+  box.innerHTML = "";
+  if(currentGoal === "mine"){
+    var note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "Your own 4-week plan is the workout above, with its timer and Done ticks. Pick Bulk up or Tone down to open those home tracks here.";
+    box.appendChild(note);
+    return;
+  }
+  var days = GOAL_TRACKS2[currentGoal];
+  var day = days.find(function(d){ return d.id === goalDayId2; }) || days[0];
+  goalDayId2 = day.id;
+  days.forEach(function(d){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "goalBtn" + (d.id===day.id ? " sel" : "");
+    b.innerHTML = "<strong></strong><span></span>";
+    b.children[0].textContent = d.title;
+    b.children[1].textContent = d.minutes + " \u00b7 tap to open";
+    b.addEventListener("click", function(){ goalDayId2 = d.id; renderGoalTracks(); });
+    box.appendChild(b);
+  });
+  var h = document.createElement("h2");
+  h.textContent = day.title;
+  box.appendChild(h);
+  var f = document.createElement("p");
+  f.className = "sub";
+  f.textContent = day.focus + " At home, no equipment.";
+  box.appendChild(f);
+  var start = document.createElement("button");
+  start.type = "button";
+  start.className = "primary";
+  start.textContent = "\u25b6 Start this day in the timer above";
+  start.addEventListener("click", function(){ goalStart(day); });
+  box.appendChild(start);
+  var list = document.createElement("ol");
+  list.className = "ex";
+  day.exercises.forEach(function(ex){
+    var li = document.createElement("li");
+    var th = document.createElement("span"); th.className = "thumb";
+    var wrap = document.createElement("span"); wrap.className = "modelWrap"; wrap.style.display = "block";
+    var cv = document.createElement("canvas"); cv.className = "model";
+    cv.setAttribute("aria-label", "Animated 3D model of " + ex.name + ". Drag to turn it round.");
+    wrap.appendChild(cv); th.appendChild(wrap);
+    var copy = document.createElement("span");
+    copy.innerHTML = "<div class=\"exName\"></div><div class=\"exDose\"></div><div class=\"exTime\"></div>";
+    copy.children[0].textContent = ex.name;
+    copy.children[1].textContent = ex.dose;
+    copy.children[2].textContent = "~" + fmtWords(ex.seconds);
+    li.appendChild(th); li.appendChild(copy); list.appendChild(li);
+    box.appendChild(list);
+    registerModel(cv, ex.visual);
+  });
+  var e2 = document.createElement("p");
+  e2.className = "note";
+  e2.textContent = day.easier + " Stop and get urgent help for sharp pain, chest pain or dizziness. For medical conditions, get professional advice before training hard.";
+  box.appendChild(e2);
+}
+function goalStart(day){
+  T.goal = true;
+  T.steps = buildSteps(day);
+  T.idx = 0; T.status = "running"; T.pausedLeft = null;
+  T.endsAt = Date.now() + T.steps[0].seconds * 1000;
+  if(T.timerId) clearInterval(T.timerId);
+  T.timerId = setInterval(tickTimer, 200);
+  timerModel.visual = T.steps[0].visual;
+  timerModel.yaw = (POSES[T.steps[0].visual] || POSES.march).yaw;
+  showStep();
+  var tc = document.getElementById("timerCanvas");
+  if(tc) tc.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function setOpeningMotivation(){
+  var gm = document.getElementById("goalMotivation");
+  if(!gm) return;
+  var t = todayLocal();
+  var streak = 0;
+  for(var i = WORKOUTS.length - 1; i >= 0; i--){
+    if(!completed.has(WORKOUTS[i].date)) break;
+    streak++;
+  }
+  if(completed.size === 0){ gm.textContent = MOTIVATION2[0]; }
+  else if(streak >= 2){ gm.textContent = streak + " workouts in a row on your main plan \u2014 that streak is real. Protect it today."; }
+  else { gm.textContent = MOTIVATION2[completed.size % MOTIVATION2.length]; }
+}
+["gMine","gBulk","gTone"].forEach(function(id){
+  var el = document.getElementById(id);
+  if(el) el.addEventListener("click", function(){
+    currentGoal = el.getAttribute("data-goal") || "mine";
+    if(currentGoal === "bulk") goalDayId2 = GOAL_TRACKS2.bulk[0].id;
+    if(currentGoal === "tone") goalDayId2 = GOAL_TRACKS2.tone[0].id;
+    renderGoalTracks();
+    renderMeal();
+  });
+});
+
+/* kitchen meal builder (rough standard per-100 g values, cooked weight where stated) */
+var FOODS2 = [
+{k:"jollof-rice",l:"Jollof rice",a:["jollof rice","jollof"],c:150,p:3.5,pc:375,pp:8.8},
+{k:"white-rice",l:"White rice (cooked)",a:["white rice","rice","boiled rice"],c:130,p:2.7,pc:260,pp:5.4},
+{k:"yam",l:"Yam (boiled)",a:["yam","boiled yam"],c:118,p:1.5,pc:177,pp:2.3},
+{k:"beans",l:"Beans (cooked)",a:["beans","ewa","boiled beans"],c:132,p:8.9,pc:264,pp:17.8},
+{k:"moimoi",l:"Moi-moi",a:["moi-moi","moimoi","moin moin"],c:140,p:7,pc:210,pp:10.5},
+{k:"garri",l:"Garri (dry)",a:["garri","gari"],c:360,p:0.9,pc:180,pp:0.5},
+{k:"plantain-fried",l:"Fried plantain (dodo)",a:["fried plantain","dodo","fried ripe plantain"],c:190,p:1.2,pc:114,pp:0.7},
+{k:"plantain",l:"Plantain (boiled)",a:["plantain","boiled plantain","ripe plantain"],c:122,p:1.3,pc:146,pp:1.6},
+{k:"egg",l:"Egg",a:["egg","eggs","boiled egg","fried egg"],c:155,p:13,pc:72,pp:6.3},
+{k:"chicken",l:"Chicken (cooked)",a:["chicken","chicken breast","chicken stew"],c:190,p:27,pc:285,pp:40},
+{k:"mackerel",l:"Mackerel / Titus (cooked)",a:["mackerel","titus","titus fish"],c:205,p:19,pc:246,pp:23},
+{k:"fish",l:"Fish (cooked, general)",a:["fish","tilapia","croaker","hake"],c:150,p:24,pc:180,pp:29},
+{k:"egusi",l:"Egusi soup",a:["egusi","egusi soup","melon soup"],c:180,p:9,pc:360,pp:18},
+{k:"ogbono",l:"Ogbono soup",a:["ogbono","ogbono soup"],c:150,p:6,pc:300,pp:12},
+{k:"pasta",l:"Pasta / spaghetti (cooked)",a:["pasta","spaghetti","macaroni"],c:158,p:5.8,pc:316,pp:11.6},
+{k:"noodles",l:"Instant noodles (cooked)",a:["indomie","instant noodles","noodles"],c:138,p:4.7,pc:345,pp:12},
+{k:"oats",l:"Oats (dry)",a:["oats","oatmeal","oat"],c:389,p:16.9,pc:156,pp:6.8},
+{k:"bread",l:"Bread",a:["bread"],c:265,p:9,pc:80,pp:2.7},
+{k:"beef",l:"Beef (cooked)",a:["beef","meat","steak"],c:250,p:26,pc:300,pp:31},
+{k:"turkey",l:"Turkey (cooked)",a:["turkey"],c:170,p:29,pc:204,pp:35},
+{k:"tuna",l:"Tuna (canned in water)",a:["tuna","canned tuna"],c:132,p:28,pc:132,pp:28},
+{k:"milk",l:"Whole milk",a:["milk","whole milk"],c:61,p:3.3,pc:153,pp:8.3},
+{k:"yogurt",l:"Yogurt (plain)",a:["yogurt","yoghurt"],c:61,p:3.5,pc:104,pp:6},
+{k:"groundnut",l:"Groundnut / peanut (roasted)",a:["groundnut","peanut","peanuts"],c:571,p:26,pc:171,pp:7.8},
+{k:"avocado",l:"Avocado",a:["avocado","pear"],c:160,p:2,pc:120,pp:1.5},
+{k:"sweet-potato",l:"Sweet potato (cooked)",a:["sweet potato"],c:90,p:2,pc:135,pp:3},
+{k:"potato",l:"Potato (boiled)",a:["potato","irish potato"],c:87,p:1.9,pc:131,pp:2.9},
+{k:"corn",l:"Corn on the cob",a:["corn","maize","sweet corn"],c:96,p:3.4,pc:96,pp:3.4},
+{k:"banana",l:"Banana",a:["banana"],c:89,p:1.1,pc:105,pp:1.3},
+{k:"oil",l:"Cooking / palm oil",a:["palm oil","cooking oil","vegetable oil","oil"],c:884,p:0,pc:124,pp:0}
+];
+function norm2(s){ return String(s||"").toLowerCase().replace(/[-_]/g," ").replace(/\s+/g," ").trim(); }
+function findFood2(raw){
+  var q = norm2(raw); if(!q) return null;
+  var best = null, bestScore = -1;
+  FOODS2.forEach(function(f){
+    [f.l].concat(f.a).forEach(function(name0){
+      var name = norm2(name0), score = -1;
+      if(name === q) score = 1000 + name.length;
+      else if(q.indexOf(name) >= 0) score = 500 + name.length;
+      else if(q.length >= 4 && name.indexOf(q) >= 0) score = 200 + q.length;
+      if(score > bestScore){ bestScore = score; best = f; }
+    });
+  });
+  return bestScore > 0 ? best : null;
+}
+var mealItems2 = [];
+function mealTargets2(){
+  var a = parseFloat(document.getElementById("mAge").value);
+  var hh = parseFloat(document.getElementById("mHeight").value);
+  var w = parseFloat(document.getElementById("mWeight").value);
+  if(!(a > 0 && hh > 0 && w > 0)) return null;
+  var sex = document.getElementById("mSex").value;
+  var act = parseFloat(document.getElementById("mActivity").value) || 1.55;
+  var bmr = sex === "female" ? 10*w + 6.25*hh - 5*a - 161 : 10*w + 6.25*hh - 5*a + 5;
+  var tdee = bmr * act;
+  return {tdee:Math.round(tdee), bulkKcal:Math.round(tdee+300), bulkProtein:Math.round(w*1.8), toneKcal:Math.round(tdee-400), toneProtein:Math.round(w*1.6)};
+}
+function renderMeal(){
+  var tEl = document.getElementById("mTargets");
+  var itemsEl = document.getElementById("mItems");
+  var vEl = document.getElementById("mVerdict");
+  var sEl = document.getElementById("mSuggest");
+  if(!tEl || !itemsEl) return;
+  var tg = mealTargets2();
+  if(tg){ tEl.textContent = "Rough daily estimates for you: maintenance about " + tg.tdee + " kcal. Bulk up (small surplus): about " + tg.bulkKcal + " kcal and " + tg.bulkProtein + " g protein. Tone down (small deficit): about " + tg.toneKcal + " kcal and " + tg.toneProtein + " g protein."; }
+  else { tEl.textContent = "Fill age, height and weight to estimate your daily calorie and protein targets."; }
+  itemsEl.innerHTML = "";
+  var totK = 0, totP = 0;
+  mealItems2.forEach(function(it, idx){
+    totK += it.kcal; totP += it.protein;
+    var row = document.createElement("div"); row.className = "mealItem";
+    var info = document.createElement("span");
+    info.innerHTML = "<strong></strong> \u2014 <span class=\"amt\"></span><br><span class=\"vals\" style=\"color:var(--muted)\"></span>";
+    info.querySelector("strong").textContent = it.label;
+    info.querySelector(".amt").textContent = it.amount + " " + it.unit;
+    info.querySelector(".vals").textContent = "about " + Math.round(it.kcal) + " kcal \u00b7 " + Math.round(it.protein) + " g protein";
+    var rm = document.createElement("button");
+    rm.type = "button"; rm.className = "mealRemove"; rm.textContent = "Remove";
+    rm.setAttribute("aria-label", "Remove " + it.label);
+    rm.addEventListener("click", function(){ mealItems2.splice(idx,1); renderMeal(); });
+    row.appendChild(info); row.appendChild(rm);
+    itemsEl.appendChild(row);
+  });
+  vEl.innerHTML = ""; sEl.innerHTML = "";
+  if(!mealItems2.length){
+    var p0 = document.createElement("p"); p0.className = "note";
+    p0.textContent = "No foods added yet. Add what is in your kitchen and this meal\u2019s calories, protein and fit will appear here.";
+    itemsEl.appendChild(p0);
+    return;
+  }
+  var tot = document.createElement("p");
+  tot.innerHTML = "Meal total: about <strong>" + Math.round(totK) + " kcal</strong> \u00b7 <strong>" + Math.round(totP) + " g protein</strong>";
+  itemsEl.appendChild(tot);
+  if(!tg){
+    var pv = document.createElement("p"); pv.className = "note";
+    pv.textContent = "Fill your body details above to see whether this meal fits bulking up or toning down.";
+    vEl.appendChild(pv);
+    return;
+  }
+  var bulkMeal = Math.round(tg.bulkKcal/3), toneMeal = Math.round(tg.toneKcal/3);
+  var lines = [];
+  if(currentGoal === "bulk" || currentGoal === "mine"){
+    lines.push(totK >= bulkMeal*0.85 ? "For bulking up: this meal fits well \u2014 about " + Math.round(totK) + " kcal against a rough one-meal share of " + bulkMeal + " kcal (small surplus day target " + tg.bulkKcal + " kcal)." : "For bulking up: this meal is on the light side \u2014 about " + Math.round(totK) + " kcal against a rough one-meal share of " + bulkMeal + " kcal. Add a starchy portion or a protein food.");
+  }
+  if(currentGoal === "tone" || currentGoal === "mine"){
+    lines.push(totK <= toneMeal*1.1 ? "For toning down: this meal fits \u2014 about " + Math.round(totK) + " kcal against a rough one-meal share of " + toneMeal + " kcal (deficit day target " + tg.toneKcal + " kcal), so it helps you stay firm without blowing the day." : "For toning down: this meal is heavy \u2014 about " + Math.round(totK) + " kcal against a rough one-meal share of " + toneMeal + " kcal. Use the swap ideas below.");
+  }
+  lines.forEach(function(L){
+    var pp = document.createElement("p"); pp.className = "note"; pp.textContent = L; vEl.appendChild(pp);
+  });
+  var activeK = currentGoal === "tone" ? tg.toneKcal : tg.bulkKcal;
+  var activeP = currentGoal === "tone" ? tg.toneProtein : tg.bulkProtein;
+  var budget = Math.round(activeK/3), pBudget = Math.round(activeP/3);
+  var sugg = [];
+  if(totK > 0){
+    var factor = budget/totK;
+    if(factor < 0.85) sugg.push("To hit roughly one-third of your daily target in this meal, eat about " + factor.toFixed(1) + "\u00d7 of this same meal (a smaller plate), or keep the protein foods and trim the starchy/oily parts.");
+    else if(factor > 1.15) sugg.push("This meal is light for your goal. About " + factor.toFixed(1) + "\u00d7 this meal \u2014 or adding roughly " + Math.round(budget-totK) + " kcal more \u2014 gets near one-third of your day.");
+    else sugg.push("This meal is already close to one-third of your rough daily target. Good size for one meal.");
+  }
+  if(totP < pBudget*0.8){ sugg.push("Protein is short by roughly " + Math.round(pBudget-totP) + " g for this meal. Easy add-ons from a normal kitchen: 1 egg (about 6 g), 100 g chicken (about 27 g), a cup of cooked beans (about 18 g), or 250 ml milk (about 8 g)."); }
+  var keys = {};
+  mealItems2.forEach(function(it){ keys[it.k] = true; });
+  if(currentGoal === "bulk" && totK < budget*0.8){ sugg.push("For bulking up, add energy without forcing volume: a little more rice or yam, groundnut as a snack, milk, or an extra tablespoon of oil in cooking when you can."); }
+  if(currentGoal === "tone" && totK > budget*1.15){
+    if(keys["plantain-fried"]) sugg.push("Swap idea: boiled or air-fried plantain instead of deep-fried dodo keeps the sweetness with less oil.");
+    if(keys["white-rice"] || keys["jollof-rice"]) sugg.push("Swap idea: keep the rice but shrink its share and grow the protein and vegetable share on the plate.");
+    if(keys["garri"]) sugg.push("Swap idea: use a smaller dry measure of garri and add a real protein food beside it, so the meal fills you without only starch.");
+    if(keys["noodles"]) sugg.push("Swap idea: half the noodle pack plus an egg and vegetables holds the meal together with more protein for fewer calories.");
+    if(keys["egg"]) sugg.push("Swap idea: boiled egg instead of fried egg saves the cooking oil calories.");
+    if(!sugg.some(function(s){ return s.indexOf("Swap idea") === 0; })) sugg.push("Swap idea: trim oil and starchy portions first, and protect the protein food on the plate \u2014 that keeps you full while the total comes down.");
+  }
+  sugg.forEach(function(L){
+    var pp = document.createElement("p"); pp.className = "note"; pp.textContent = L; sEl.appendChild(pp);
+  });
+}
+document.getElementById("mAdd").addEventListener("click", function(){
+  var err = document.getElementById("mErr");
+  err.textContent = "";
+  var food = findFood2(document.getElementById("mFood").value);
+  var unit = document.getElementById("mUnit").value;
+  if(!food){ err.textContent = "That food is not in the built-in list yet. Try: rice, jollof rice, yam, beans, moi-moi, garri, plantain, dodo, egg, chicken, fish, egusi, ogbono, pasta, oats, bread."; return; }
+  if(unit === "photo" && !window.__pfMealPhoto){ err.textContent = "Add a photo of the meal first, then tell us what food it is and confirm the serving below."; return; }
+  var amt = parseFloat(document.getElementById("mAmount").value);
+  if(unit === "photo" && !(amt > 0)) amt = 1;
+  if(!(amt > 0)){ err.textContent = "Enter an amount first, like 200 (grams), 2 (pieces) or 1 (plate)."; return; }
+  var kcal, protein, unitLabel, itemLabel = food.l;
+  var SERV_G = {plate:250, cup:200, wrap:150, handful:30, spoon:15};
+  if(unit === "g"){ kcal = (food.c/100)*amt; protein = (food.p/100)*amt; unitLabel = amt + " g"; }
+  else {
+    var sk = document.getElementById("mServing").value;
+    if((sk === "piece" || unit === "pieces") && food.pc != null){ kcal = food.pc*amt; protein = food.pp*amt; unitLabel = amt + " x piece/serving"; }
+    else { var grams = ((SERV_G[sk] != null ? SERV_G[sk] : 150) * amt); kcal = (food.c/100)*grams; protein = (food.p/100)*grams; unitLabel = amt + " x serving (about " + Math.round(grams) + " g)"; }
+    if(unit === "photo") itemLabel = food.l + " (from photo, rough)";
+  }
+  mealItems2.push({k:food.k,label:itemLabel,amount:amt,unit:unitLabel,kcal:kcal,protein:protein});
+  document.getElementById("mFood").value = "";
+  document.getElementById("mAmount").value = "";
+  if(unit === "photo"){ window.__pfMealPhoto = null; var mpi = document.getElementById("mPhotoImg"); if(mpi){ mpi.hidden = true; mpi.removeAttribute("src"); } var mpn = document.getElementById("mPhotoNote"); if(mpn) mpn.textContent = "No meal photo added yet."; var mpf = document.getElementById("mPhoto"); if(mpf) mpf.value = ""; }
+  renderMeal();
+});
+["mAge","mSex","mHeight","mWeight","mActivity"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", renderMeal);
+  document.getElementById(id).addEventListener("change", renderMeal);
+});
+(function fillFoodList(){
+  var dl = document.getElementById("mFoodList");
+  FOODS2.forEach(function(f){
+    var o = document.createElement("option");
+    o.value = f.l;
+    dl.appendChild(o);
+  });
+})();
+
+var _enterApp2 = enterApp;
+enterApp = function(label){
+  _enterApp2(label);
+  setOpeningMotivation();
+  renderGoalTracks();
+  renderMeal();
+};
+renderGoalTracks();
+renderMeal();
+</script>
+
+
+<script>
+"use strict";
+/* POWA FORGE onboarding: fit-check + private assessment photos (device-local only) */
+var STOP3 = "Stop for sharp pain, chest pain or dizziness, and get urgent help for chest pain or severe breathlessness.";
+var GENTLE3 = "shallow chair squats, wall push-ups, glute bridges, bird dogs, dead bugs and easy stretching";
+function fcVal(id){ var el = document.getElementById(id); return el ? el.value : ""; }
+function fcChecked(id){ var el = document.getElementById(id); return !!(el && el.checked); }
+function fcRedFlag(){ return fcChecked("fcHeart") || fcChecked("fcDizzy"); }
+function showAdvice3(boxId, lines){
+  var box = document.getElementById(boxId);
+  if(!box) return;
+  box.innerHTML = "";
+  lines.forEach(function(L){
+    var pp = document.createElement("p"); pp.className = "note"; pp.textContent = L; box.appendChild(pp);
+  });
+}
+document.getElementById("fcBtn").addEventListener("click", function(){
+  var lines = [];
+  var age = fcVal("fcAge"), activity = fcVal("fcActivity"), goal = fcVal("fcGoal");
+  var injuries = fcVal("fcInjuries").trim(), other = fcVal("fcOther").trim();
+  var jointPain = fcChecked("fcPain"), heart = fcChecked("fcHeart"), dizzy = fcChecked("fcDizzy");
+  var hasAny = age || fcVal("fcHeight") || fcVal("fcWeight") || activity || goal || injuries || other || jointPain || heart || dizzy;
+  if(!hasAny) lines.push("No answers entered \u2014 that is fine. Start with Week 1 easy (or the gentlest day on your chosen track), keep rounds short, and build up gradually.");
+  if(heart) lines.push("Health flag first: you ticked breathing or heart trouble. Get medical advice before harder exercise, and only do gentle movement that feels safe until you have it.");
+  if(dizzy) lines.push("Health flag first: you ticked dizziness. Do not push through dizzy spells \u2014 sit down, stop the session, and get medical advice before harder exercise.");
+  if(heart || dizzy) lines.push("Gentler options while you wait for advice: easy marching in place, " + GENTLE3 + " \u2014 short, slow, with plenty of rest.");
+  if(jointPain) lines.push("Joint or back pain flagged, so intensity drops: swap deep squats, lunges, mountain climbers and walkout burpees for shallower, supported versions, add extra rest between moves, and keep every movement pain-free.");
+  if(injuries) lines.push("You mentioned: \u201c" + injuries + "\u201d \u2014 avoid moves that load, twist or stretch that spot until it has settled, and pick the gentler supported options instead.");
+  if(other) lines.push("Other limit you noted: \u201c" + other + "\u201d \u2014 plan around it with the gentler options and extra rest. If it is a medical limit, professional advice comes first.");
+  var ageNum = parseFloat(age);
+  if(ageNum >= 55) lines.push("Age entered is " + Math.round(ageNum) + ", so start at Week 1 easy / gentler rounds for the first week, then build up as it feels solid.");
+  if(activity === "sedentary") lines.push("Mostly sitting at the moment, so Day 1 stays easy: shorter rounds, smaller movements, more rest. Consistency first, intensity later.");
+  if(fcVal("fcHeight") && fcVal("fcWeight")) lines.push("Height " + fcVal("fcHeight") + " cm and weight " + fcVal("fcWeight") + " kg noted for context \u2014 no label attached to those numbers here. Your goal choice decides the starting track.");
+  if(goal === "bulk") lines.push("Starting point for bulking up: the Bulk up track, Day 1, at the easier depth while you learn the moves.");
+  else if(goal === "tone") lines.push("Starting point for toning down: Tone Day 1 at 2 rounds first if circuits feel hard, then build to 3.");
+  else if(goal === "mine") lines.push("Starting point: your 4-week plan, Week 1 easy days first.");
+  else if(hasAny) lines.push("Starting point: Week 1 easy days from the 4-week plan, then move to your goal track when the moves feel familiar.");
+  lines.push(STOP3);
+  lines.push("This check-in is general fitness guidance, not medical advice, and it does not access your medical records.");
+  showAdvice3("fcAdvice", lines);
+});
+
+/* photos: resized, stored only in this browser on this phone */
+var PH_KEY = "powa-assessment-photos-v1";
+var phPhotos = [];
+try{ phPhotos = JSON.parse(localStorage.getItem(PH_KEY) || "[]"); }catch(e){ phPhotos = []; }
+function phSave(){
+  try{ localStorage.setItem(PH_KEY, JSON.stringify(phPhotos)); return true; }
+  catch(e){ return false; }
+}
+function phMsg(t){ var el = document.getElementById("phMsg"); if(el) el.textContent = t || ""; }
+function fileToDataUrl3(file, cb){
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    var max = 720;
+    var sc = Math.min(1, max / Math.max(img.width, img.height));
+    var cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(img.width * sc));
+    cv.height = Math.max(1, Math.round(img.height * sc));
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url);
+    cb(cv.toDataURL("image/jpeg", 0.82));
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); cb(null); };
+  img.src = url;
+}
+function phRender(){
+  ["front","side"].forEach(function(kind){
+    var im = document.getElementById(kind === "front" ? "phFrontImg" : "phSideImg");
+    var found = null;
+    phPhotos.forEach(function(ph){ if(ph.kind === kind) found = ph; });
+    if(im){
+      if(found){ im.src = found.dataUrl; im.hidden = false; }
+      else { im.hidden = true; im.removeAttribute("src"); }
+    }
+  });
+  var list = document.getElementById("phList");
+  list.innerHTML = "";
+  phPhotos.forEach(function(ph, idx){
+    var row = document.createElement("div"); row.className = "mealItem";
+    var sp = document.createElement("span");
+    sp.textContent = (ph.kind === "front" ? "Front" : "Side") + " photo \u2014 saved " + ph.date + " (this phone only)";
+    var rm = document.createElement("button");
+    rm.type = "button"; rm.className = "mealRemove"; rm.textContent = "Delete";
+    rm.setAttribute("aria-label", "Delete " + ph.kind + " photo");
+    rm.addEventListener("click", function(){ phPhotos.splice(idx,1); var ok = phSave(); phRender(); if(!ok) phMsg("Photo removed here, but this browser storage could not be updated."); });
+    row.appendChild(sp); row.appendChild(rm);
+    list.appendChild(row);
+  });
+  var wrap = document.getElementById("phDeleteWrap");
+  if(wrap) wrap.hidden = phPhotos.length === 0;
+  var all = document.getElementById("phDeleteAll");
+  if(all) all.textContent = "Delete all my photos";
+}
+function phHandleFile(kind, input){
+  phMsg("");
+  if(!document.getElementById("phConsent").checked){
+    phMsg("Tick the consent box first, then choose the photo. Nothing was taken or saved.");
+    input.value = "";
+    return;
+  }
+  var file = input.files && input.files[0];
+  if(!file) return;
+  fileToDataUrl3(file, function(dataUrl){
+    input.value = "";
+    if(!dataUrl){ phMsg("Could not read that image. Try a smaller JPEG or PNG."); return; }
+    phPhotos = phPhotos.filter(function(ph){ return ph.kind !== kind; });
+    var d = new Date();
+    var p2 = function(n){ return String(n).padStart(2,"0"); };
+    var date = d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate());
+    phPhotos.push({kind:kind, dataUrl:dataUrl, date:date});
+    var ok = phSave();
+    phRender();
+    if(!ok) phMsg("Photo shows for now, but this browser could not store it (storage may be full). Use Delete all after backing up anything you need.");
+  });
+}
+document.getElementById("phFront").addEventListener("change", function(){ phHandleFile("front", this); });
+document.getElementById("phSide").addEventListener("change", function(){ phHandleFile("side", this); });
+
+var phConfirmClear = false;
+document.getElementById("phDeleteAll").addEventListener("click", function(){
+  var btn = this;
+  if(!phConfirmClear){ phConfirmClear = true; btn.textContent = "Tap again to delete all my photos"; return; }
+  phConfirmClear = false;
+  phPhotos = [];
+  phSave();
+  try{ localStorage.removeItem(PH_KEY); }catch(e){}
+  phRender();
+  document.getElementById("phAdvice").innerHTML = "";
+  phMsg("All assessment photos deleted from this phone/browser.");
+});
+
+var PH_CUES = [
+["rounded-shoulders","Shoulders look rounded forward (front photo)"],
+["head-forward","Head sits forward of the shoulders (side photo)"],
+["shoulder-height","One shoulder looks higher than the other (front)"],
+["belly","Belly sits forward more than the chest (side)"],
+["low-back","Lower-back curve looks strong (side)"],
+["knees","Knees look like they cave in when standing (front)"],
+["straight","Posture looks straight and even overall"]
+];
+(function phBuildCues(){
+  var box = document.getElementById("phCues");
+  PH_CUES.forEach(function(c){
+    var lab = document.createElement("label");
+    lab.className = "mealLabel";
+    lab.style.fontWeight = "400";
+    lab.innerHTML = "<input type=\"checkbox\" class=\"phCue\" data-cue=\"" + c[0] + "\" style=\"width:22px;height:22px;vertical-align:middle;margin-right:8px\">" + c[1];
+    box.appendChild(lab);
+  });
+})();
+function phCueOn(k){
+  var els = document.querySelectorAll(".phCue");
+  var found = false;
+  els.forEach(function(el){ if(el.getAttribute("data-cue") === k) found = el.checked; });
+  return found;
+}
+document.getElementById("phBtn").addEventListener("click", function(){
+  var lines = [];
+  if(fcRedFlag()){
+    lines.push("Health answers override the photos: because you flagged heart/breathing trouble or dizziness in the fit-check above, get medical advice before harder exercise and use only the gentler options for now, whatever the photos suggest.");
+  }
+  var build = fcVal("phBuild"), goal = fcVal("phGoal");
+  if(build === "slim") lines.push("Slimmer build impression from your photos: start on the Bulk up track \u2014 legs and arms volume (slow squats, split squats, incline push-ups) with longer rest, eating in a small surplus.");
+  else if(build === "larger") lines.push("Larger build impression from your photos: start on the Tone down track \u2014 full-body strength plus circuits to build firm, visible muscle while you tone down.");
+  else if(goal === "bulk") lines.push("Your goal is bulking up: Bulk up track first \u2014 legs and arms have the most room to grow, with progressive volume.");
+  else if(goal === "tone") lines.push("Your goal is toning down: Tone down track first \u2014 full-body strength plus circuits for a firm, muscular look.");
+  else lines.push("No clear build or goal pick, so start with the 4-week plan Week 1 and let the first week show where you feel weakest.");
+  if(phCueOn("rounded-shoulders") || phCueOn("head-forward") || phCueOn("shoulder-height")) lines.push("Back & shoulders emphasis: posture cues around the shoulders/head suggest extra bird dogs, wall push-ups and glute bridges, plus easy stretching. Slow, neat reps \u2014 not heavier, messier ones.");
+  if(phCueOn("belly") || phCueOn("low-back")) lines.push("Core emphasis: side-photo cues suggest dead bugs and bird dogs first, then short gentle plank holds only if your back feels fine.");
+  if(phCueOn("knees")) lines.push("Legs emphasis with form first: glute bridges and shallow chair squats teach knees-out control before deeper or lunging work.");
+  if(phCueOn("straight")) lines.push("Posture looks even overall: keep the balanced mix in your track and progress volume gradually.");
+  var anyCue = PH_CUES.some(function(c){ return phCueOn(c[0]); });
+  if(!anyCue) lines.push("No posture cues ticked: use the balanced emphasis in your chosen track \u2014 legs, core, arms/pushing and back (bird dogs, bridges) all get a share.");
+  if(fcVal("phHeight") && fcVal("phWeight")) lines.push("Height " + fcVal("phHeight") + " cm and weight " + fcVal("phWeight") + " kg noted alongside the photos \u2014 used only as context, with no label attached.");
+  if(!phPhotos.length) lines.push("No photos added yet: this guide is from your answers only. Photos are optional and the app works the same without them.");
+  lines.push("Rough guide only: results depend on photo quality, pose, lighting and clothing, and on how you read your own photos here. This is not a medical diagnosis, not a precise body-fat or muscle measurement, and it does not use real medical records.");
+  lines.push(STOP3);
+  showAdvice3("phAdvice", lines);
+});
+
+function wireSkip3(bodyId, noteId, skipId, reopenId, btnId){
+  var body = document.getElementById(bodyId), note = document.getElementById(noteId);
+  var skip = document.getElementById(skipId), reopen = document.getElementById(reopenId), btn = document.getElementById(btnId);
+  if(skip) skip.addEventListener("click", function(){ body.hidden = true; note.hidden = false; skip.hidden = true; if(btn) btn.hidden = true; });
+  if(reopen) reopen.addEventListener("click", function(){ body.hidden = false; note.hidden = true; skip.hidden = false; if(btn) btn.hidden = false; });
+}
+wireSkip3("fcBody","fcSkippedNote","fcSkip","fcReopen","fcBtn");
+wireSkip3("phBody","phSkippedNote","phSkip","phReopen","phBtn");
+phRender();
+</script>
+
+
+<script>
+"use strict";
+/* POWA FORGE questionnaire plan + sleep/wake reminders (opt-in, honest fallbacks) */
+var PQ_DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+var PQ_CODES = ["MO","TU","WE","TH","FR","SA","SU"];
+var PQ_GENTLE = "shallow chair squats, wall push-ups, glute bridges, bird dogs, dead bugs and easy stretching";
+var PQ_STOP = "Stop for sharp pain, chest pain or dizziness, and get urgent help for chest pain or severe breathlessness.";
+function pqVal(id){ var el = document.getElementById(id); return el ? el.value : ""; }
+function pqChecked(id){ var el = document.getElementById(id); return !!(el && el.checked); }
+function pqPad(n){ return String(n).padStart(2,"0"); }
+function pqToMin(t){ var p = String(t||"").split(":"); return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0); }
+function pqWindDown(sleep){
+  var mins = pqToMin(sleep) - 30;
+  if(mins < 0) mins += 1440;
+  return pqPad(Math.floor(mins/60)) + ":" + pqPad(mins%60);
+}
+function pqInsideSleep(workout, sleep, wake){
+  if(!workout || !sleep || !wake) return false;
+  var w = pqToMin(workout), s = pqToMin(sleep), u = pqToMin(wake);
+  if(s <= u) return w >= s && w < u;
+  return w >= s || w < u;
+}
+function pqSelectedDays(){
+  var out = [];
+  document.querySelectorAll(".pqDay.on").forEach(function(b){ out.push(b.getAttribute("data-day")); });
+  return PQ_DAYS.filter(function(d){ return out.indexOf(d) >= 0; });
+}
+document.querySelectorAll(".pqDay").forEach(function(b){
+  b.addEventListener("click", function(){ b.classList.toggle("on"); pqRenderBanner(); pqSavePlan(false); });
+});
+(function pqBuildFocus(){
+  var wrap = document.getElementById("pqFocusWrap");
+  [["legs","Legs"],["core","Core"],["arms","Arms & pushing"],["back","Back & shoulders"]].forEach(function(pair){
+    var lab = document.createElement("label");
+    lab.className = "mealLabel";
+    lab.style.fontWeight = "400";
+    lab.innerHTML = "<input type=\"checkbox\" class=\"pqFocus\" data-focus=\"" + pair[0] + "\" style=\"width:22px;height:22px;vertical-align:middle;margin-right:8px\">" + pair[1];
+    wrap.appendChild(lab);
+  });
+})();
+function pqFocusOn(k){
+  var found = false;
+  document.querySelectorAll(".pqFocus").forEach(function(el){ if(el.getAttribute("data-focus") === k) found = el.checked; });
+  return found;
+}
+var pqTimer2 = null;
+var pqEnabled = false;
+function pqStreak2(){
+  var n = 0;
+  for(var i = WORKOUTS.length - 1; i >= 0; i--){
+    if(!completed.has(WORKOUTS[i].date)) break;
+    n++;
+  }
+  return n;
+}
+function pqSavePlan(enableFlag){
+  var data = {
+    goal: pqVal("pqGoal"), age: pqVal("pqAge"), sex: pqVal("pqSex"), height: pqVal("pqHeight"), weight: pqVal("pqWeight"),
+    activity: pqVal("pqActivity"), days: pqSelectedDays(), workout: pqVal("pqWorkout"), equip: pqVal("pqEquip"),
+    injuries: pqVal("pqInjuries"), pain: pqChecked("pqPain"), heart: pqChecked("pqHeart"), dizzy: pqChecked("pqDizzy"),
+    foods: pqVal("pqFoods"), sleep: pqVal("pqSleep"), wake: pqVal("pqWake"),
+    optWorkout: pqChecked("pqOptWorkout"), optWindDown: pqChecked("pqOptWindDown"), optWake: pqChecked("pqOptWake"), optStreak: pqChecked("pqOptStreak"),
+    enabled: !!enableFlag
+  };
+  try{ localStorage.setItem("powa-plan-v1", JSON.stringify(data)); }catch(e){}
+  return data;
+}
+function pqRestore(){
+  var data = null;
+  try{ data = JSON.parse(localStorage.getItem("powa-plan-v1") || "null"); }catch(e){}
+  if(!data) return;
+  function setV(id, v){ var el = document.getElementById(id); if(el && v != null && v !== "") el.value = v; }
+  function setC(id, v){ var el = document.getElementById(id); if(el) el.checked = !!v; }
+  setV("pqGoal", data.goal); setV("pqAge", data.age); setV("pqSex", data.sex); setV("pqHeight", data.height);
+  setV("pqWeight", data.weight); setV("pqActivity", data.activity); setV("pqWorkout", data.workout);
+  setV("pqEquip", data.equip); setV("pqInjuries", data.injuries); setV("pqFoods", data.foods);
+  setV("pqSleep", data.sleep); setV("pqWake", data.wake);
+  setC("pqPain", data.pain); setC("pqHeart", data.heart); setC("pqDizzy", data.dizzy);
+  setC("pqOptWorkout", data.optWorkout); setC("pqOptWindDown", data.optWindDown); setC("pqOptWake", data.optWake); setC("pqOptStreak", data.optStreak);
+  if(Array.isArray(data.days) && data.days.length){
+    document.querySelectorAll(".pqDay").forEach(function(b){
+      b.classList.toggle("on", data.days.indexOf(b.getAttribute("data-day")) >= 0);
+    });
+  }
+}
+function pqRenderBanner(){
+  var wake = pqVal("pqWake") || "06:30";
+  var workout = pqVal("pqWorkout") || "07:00";
+  var sleep = pqVal("pqSleep") || "22:30";
+  var we = document.getElementById("pqWakeEcho");
+  var wo = document.getElementById("pqWorkoutEcho");
+  if(we) we.textContent = wake;
+  if(wo) wo.textContent = workout;
+  var banner = document.getElementById("pqBanner");
+  if(banner){
+    var parts = [];
+    if(pqChecked("pqOptWake")) parts.push("wake " + wake);
+    if(pqChecked("pqOptWorkout")) parts.push("workout " + workout + " on " + (pqSelectedDays().join(", ") || "Mon\u2013Fri"));
+    if(pqChecked("pqOptWindDown")) parts.push("wind-down " + pqWindDown(sleep) + " (30 min before sleep " + sleep + ")");
+    if(pqChecked("pqOptStreak")) parts.push("streak motivation at workout time (now " + pqStreak2() + " done in a row)");
+    banner.textContent = (pqEnabled ? "In-app reminders on: " : "In-app schedule: ") + (parts.join(" \u00b7 ") || "nothing picked") + ". Quiet hours " + sleep + " \u2013 " + wake + " stay silent except your wake-up." +
+      (pqInsideSleep(workout, sleep, wake) ? " Your workout time falls inside sleep hours, so its reminder will be skipped." : "");
+  }
+}
+function pqNotify(title, body){
+  try{
+    if(window.Notification && Notification.permission === "granted"){
+      new Notification(title, {body: body});
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+function pqFired(key){
+  var k = "pq-fired-" + key;
+  try{
+    if(sessionStorage.getItem(k) === "1") return true;
+    sessionStorage.setItem(k, "1");
+  }catch(e){}
+  return false;
+}
+function pqCheckNow(){
+  if(!pqEnabled) return;
+  var now = new Date();
+  var hhmm = pqPad(now.getHours()) + ":" + pqPad(now.getMinutes());
+  var dateKey = now.getFullYear() + "-" + pqPad(now.getMonth()+1) + "-" + pqPad(now.getDate());
+  var wake = pqVal("pqWake"), workout = pqVal("pqWorkout"), sleep = pqVal("pqSleep");
+  var wd = pqWindDown(sleep);
+  var JSDAY = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][now.getDay()];
+  var trainDays = pqSelectedDays();
+  if(pqChecked("pqOptWake") && hhmm === wake && !pqFired(dateKey + "-wake")){
+    if(pqNotify("POWA FORGE wake-up", "Wake-up time " + wake + ". Workout at " + workout + " when you are ready.")){ try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){} }
+  }
+  if(pqChecked("pqOptWindDown") && hhmm === wd && !pqFired(dateKey + "-wind")){
+    pqNotify("POWA FORGE wind-down", "Wind down now \u2014 sleep time " + sleep + ". Screens down, lights low.");
+  }
+  if(pqChecked("pqOptWorkout") && hhmm === workout && trainDays.indexOf(JSDAY) >= 0 && !pqInsideSleep(workout, sleep, wake) && !pqFired(dateKey + "-workout")){
+    var body = "Workout time " + workout + ". Open POWA FORGE and press Start.";
+    var st = pqStreak2();
+    if(pqChecked("pqOptStreak") && st >= 2) body += " Streak: " + st + " workouts in a row \u2014 protect it today.";
+    else if(pqChecked("pqOptStreak")) body += " " + MOTIVATION2[completed.size % MOTIVATION2.length];
+    pqNotify("POWA FORGE workout", body);
+    try{ navigator.vibrate && navigator.vibrate(200); }catch(e){}
+  }
+}
+function pqArm(){
+  if(pqTimer2) clearInterval(pqTimer2);
+  pqTimer2 = setInterval(pqCheckNow, 20000);
+  pqCheckNow();
+}
+document.getElementById("pqEnable").addEventListener("click", function(){
+  pqSavePlan(true);
+  pqEnabled = true;
+  pqRenderBanner();
+  var status = document.getElementById("pqRemindStatus");
+  if(!("Notification" in window)){
+    status.textContent = "Browser notifications are not supported here, so reminders stay in-app only: the banner above shows your wake, workout and wind-down schedule while this page is open. For a phone-clock wake alarm, set the same time in your Clock app (steps below).";
+    return;
+  }
+  if(Notification.permission === "granted"){
+    status.textContent = "Notifications allowed. While this page stays open, POWA FORGE will notify at your wake, workout and wind-down times (never during sleep quiet hours, except your wake-up). A downloaded file cannot push in the background when the page is closed \u2014 for a real wake alarm sound, also set your phone Clock (steps below).";
+    pqArm();
+  } else if(Notification.permission === "denied"){
+    status.textContent = "Browser notifications are denied, so reminders stay in-app only: the banner above shows your schedule while this page is open. Re-allow notifications in browser settings any time, and set your phone Clock for a real wake alarm (steps below).";
+  } else {
+    Notification.requestPermission().then(function(p){
+      if(p === "granted"){
+        status.textContent = "Notifications allowed. While this page stays open, POWA FORGE will notify at your wake, workout and wind-down times (never during sleep quiet hours, except your wake-up). A downloaded file cannot push in the background when the page is closed \u2014 for a real wake alarm sound, also set your phone Clock (steps below).";
+        pqArm();
+      } else {
+        status.textContent = "Notifications were not allowed, so reminders stay in-app only: the banner above shows your schedule while this page is open. For a real wake alarm sound, set your phone Clock (steps below).";
+      }
+      pqRenderBanner();
+    });
+  }
+});
+["pqSleep","pqWake","pqWorkout","pqOptWorkout","pqOptWindDown","pqOptWake","pqOptStreak"].forEach(function(id){
+  var el = document.getElementById(id);
+  if(el){ el.addEventListener("input", function(){ pqRenderBanner(); }); el.addEventListener("change", function(){ pqRenderBanner(); pqSavePlan(pqEnabled); }); }
+});
+
+document.getElementById("pqCompose").addEventListener("click", function(){
+  var goal = pqVal("pqGoal"), age = pqVal("pqAge");
+  var heart = pqChecked("pqHeart"), dizzy = pqChecked("pqDizzy"), pain = pqChecked("pqPain");
+  var redFlag = heart || dizzy;
+  var injuries = pqVal("pqInjuries").trim();
+  var injLow = injuries.toLowerCase();
+  var ageNum = parseFloat(age);
+  var gentleStart = redFlag || pain || ageNum >= 55 || pqVal("pqActivity") === "sedentary";
+  var train = pqSelectedDays();
+  var rest = PQ_DAYS.filter(function(d){ return train.indexOf(d) < 0; });
+  var track = "Your 4-week plan (Week 1 easy first)";
+  var minutes = "About 16\u201326 minutes depending on the week";
+  if(goal === "bulk"){ track = "Bulk up track"; minutes = "About 25\u201327 minutes"; }
+  if(goal === "tone"){ track = "Tone down track"; minutes = "About 22\u201324 minutes"; }
+  if(goal === "other"){ track = "4-week plan as the base, adjusted below"; }
+  var lines = [];
+  if(redFlag){
+    track = "Gentle starter first (medical advice before harder exercise)";
+    minutes = "About 15\u201316 minutes, easy pace";
+    lines.push("Health flags override the goal and photos: get medical advice before harder exercise. Until then use only gentle movement that feels safe.");
+  }
+  var difficulty = gentleStart ? "Easy start \u2014 shorter rounds, more rest, build up slowly" : "Moderate progressive \u2014 full sessions, add reps when sets feel strong";
+  lines.push("Track: " + track + ". Difficulty: " + difficulty + ". Timer length: " + minutes + " including easy stretching at the end.");
+  lines.push(train.length ? ("Training days: " + train.join(", ") + ". Rest days: " + (rest.length ? rest.join(", ") : "none picked \u2014 add at least one rest day") + ".") : "No training days picked, so the default is Monday\u2013Friday with the weekend for rest.");
+  lines.push("Workout time: " + (pqVal("pqWorkout") || "07:00") + " (your pick). The guided timer above runs each move for its set minutes with timed rest and a final stretch.");
+  var emph = [];
+  if(pqFocusOn("legs")) emph.push("legs \u2014 squats, split squats/chair squats, glute bridges");
+  if(pqFocusOn("core")) emph.push("core \u2014 dead bugs, bird dogs, gentle plank if pain-free");
+  if(pqFocusOn("arms")) emph.push("arms & pushing \u2014 wall/incline push-ups, floor push-ups when ready");
+  if(pqFocusOn("back")) emph.push("back & shoulders \u2014 bird dogs, glute bridges, wall push-ups, stretching for posture");
+  var photoFocus = [];
+  if(typeof phCueOn === "function"){
+    if(phCueOn("rounded-shoulders") || phCueOn("head-forward") || phCueOn("shoulder-height")) photoFocus.push("back & shoulders (photo cues)");
+    if(phCueOn("belly") || phCueOn("low-back")) photoFocus.push("core (photo cues)");
+    if(phCueOn("knees")) photoFocus.push("legs form (photo cues)");
+  }
+  var AREA_MOVES = {"chest-arms":"chest & arms - wall and incline push-ups, then floor push-ups when ready","legs":"legs & glutes - chair squats, slow squats, split squats, glute bridges","core":"core - dead bugs, bird dogs, gentle plank if pain-free","back":"back & posture - bird dogs, glute bridges, wall push-ups, stretching for posture","full":"full body - a balanced mix of everything, no single focus"};
+  var pqPicked = [];
+  document.querySelectorAll("#pqAreas .pf-chip.on").forEach(function(b){ pqPicked.push(b.getAttribute("data-pq-area")); });
+  if(pqPicked.length){
+    lines.push("Body areas YOU picked (these win over photo hints): " + pqPicked.map(function(k){ return AREA_MOVES[k] || k; }).join("; ") + ". Weekly focus shifts to your picks first.");
+    var extraFocus = emph.slice();
+    if(photoFocus.length) extraFocus = extraFocus.concat(photoFocus);
+    if(extraFocus.length) lines.push("Photo hints (extra only - your picks above win): " + extraFocus.join("; ") + ".");
+  } else {
+    if(photoFocus.length) emph.push.apply(emph, photoFocus);
+    if(emph.length) lines.push("Photo/questionnaire focus areas built in: " + emph.join("; ") + ".");
+    else lines.push("Focus: balanced whole-body mix from your track (legs, pushing, core and back all get a share).");
+  }
+  if(pain || injLow.indexOf("knee") >= 0 || injLow.indexOf("back") >= 0 || injLow.indexOf("shoulder") >= 0 || injLow.indexOf("ankle") >= 0){
+    lines.push("Gentler swaps for pain/limits: " + PQ_GENTLE + " instead of deep squats, lunges, mountain climbers and walkout burpees. Extra rest between moves.");
+  }
+  var equip = pqVal("pqEquip");
+  if(equip.indexOf("floor") >= 0) lines.push("No floor exercises: standing march, chair squats, wall push-ups, glute bridges on a bed/sofa edge if comfortable, and standing stretches.");
+  else if(equip.indexOf("chair") >= 0) lines.push("Chair available: use it for balance on split squats/lunges and for chair squats.");
+  if(injuries) lines.push("Limits noted: \u201c" + injuries + "\u201d \u2014 avoid loading that spot until it settles.");
+  var bits = [];
+  if(age) bits.push("age " + age);
+  if(pqVal("pqSex")) bits.push(pqVal("pqSex"));
+  if(pqVal("pqHeight")) bits.push(pqVal("pqHeight") + " cm");
+  if(pqVal("pqWeight")) bits.push(pqVal("pqWeight") + " kg");
+  if(pqVal("pqActivity")) bits.push("activity: " + pqVal("pqActivity"));
+  if(bits.length) lines.push("Your details for this plan: " + bits.join(" \u00b7 ") + ". No label attached to height/weight.");
+  if(pqVal("pqFoods").trim()) lines.push("Foods to avoid in the meal builder: " + pqVal("pqFoods").trim() + " \u2014 skip those when you build meals, and pick the protein/starch options that fit your goal instead.");
+  lines.push(PQ_STOP);
+  lines.push("General fitness guidance only \u2014 not medical advice. This plan does not use real medical records, and photo results stay a rough, quality-dependent guide.");
+  showAdvice3("pqPlan", lines);
+  pqSavePlan(pqEnabled);
+  pqRenderBanner();
+});
+
+wireSkip3("pqBody","pqSkippedNote","pqSkip","pqReopen","pqCompose");
+pqRestore();
+pqRenderBanner();
+</script>
+
+
+<script>
+"use strict";
+/* POWA FORGE workout-player hero + bottom navigation */
+var heroModel5 = null;
+try{ heroModel5 = registerModel(document.getElementById("heroCanvas"), "march"); }catch(e){}
+var WEEK_INTENSITY5 = ["Easy start","Moderate","Harder","Circuit week"];
+function heroStreak5(){
+  var t = todayLocal(); var n = 0;
+  for(var i = WORKOUTS.length - 1; i >= 0; i--){
+    var w = WORKOUTS[i];
+    if(w.date > t) continue;
+    if(!completed.has(w.date)) break;
+    n++;
+  }
+  return n;
+}
+function heroFocus5(w){
+  var text = w.exercises.map(function(e){ return e.name.toLowerCase(); }).join(" ");
+  var chips = [];
+  if(/squat|march|bridge/.test(text)) chips.push("Legs & glutes");
+  if(/push/.test(text)) chips.push("Arms & chest");
+  if(/plank|dead bug|bird dog|core/.test(text)) chips.push("Core");
+  if(/bridge|bird dog|walkout/.test(text)) chips.push("Back & posture");
+  if(/mountain|burpee/.test(text)) chips.push("Conditioning");
+  return chips.slice(0,3);
+}
+function renderHero5(){
+  try{
+    var w = curWorkout(); var t = todayLocal();
+    var st = heroStreak5();
+    $("heroEyebrow").textContent = (w.date === t ? "Today" : "Next workout") + " \u00b7 Week " + w.week;
+    $("heroStreak").textContent = st > 0 ? (st + " in a row") : "Day 1 \u2014 start strong";
+    $("heroTitle").textContent = w.title;
+    $("heroSub").textContent = w.weekday + ", " + fmtDate(w.date) + " \u00b7 " + w.minutes + " \u00b7 at home, no equipment";
+    var first = w.exercises[0];
+    if(first && heroModel5){ heroModel5.visual = first.visual; heroModel5.yaw = (POSES[first.visual] || POSES.march).yaw; heroModel5.pitch = 0.32; }
+    var chips = [w.minutes, WEEK_INTENSITY5[w.week - 1] || "Build up"].concat(heroFocus5(w)).concat(["7:00 AM"]);
+    $("heroChips").innerHTML = chips.map(function(c){ return "<span class=\"chip\">" + c + "</span>"; }).join("");
+    var wk = WORKOUTS.filter(function(x){ return x.week === w.week; });
+    var dn = wk.filter(function(x){ return completed.has(x.date); }).length;
+    $("heroDots").innerHTML = wk.map(function(x){ var cl = completed.has(x.date) ? "wdot done" : (x.date === w.date ? "wdot today" : "wdot"); return "<span class=\"" + cl + "\"></span>"; }).join("");
+    $("heroDots").setAttribute("aria-label", "Week " + w.week + ": " + dn + " of " + wk.length + " done");
+    $("heroWeekText").textContent = "Week " + w.week + ": " + dn + "/" + wk.length;
+    $("heroBarFill").style.width = Math.round((completed.size / WORKOUTS.length) * 100) + "%";
+    $("heroProgressText").textContent = completed.size + " of " + WORKOUTS.length + " done overall";
+    $("heroPush").textContent = st >= 2 ? (st + " workouts in a row \u2014 that streak is real. Protect it today.") : (completed.size === 0 ? MOTIVATION2[0] : MOTIVATION2[completed.size % MOTIVATION2.length]);
+    var tc = $("timerEyebrow") ? $("timerEyebrow").closest(".card") : null;
+    if(tc && !tc.classList.contains("finishCelebrate")) tc.classList.add("phaseWork");
+  }catch(e){}
+}
+document.getElementById("heroStart").addEventListener("click", function(){
+  try{ startTimer(); }catch(e){}
+  var te = document.getElementById("timerEyebrow");
+  if(te) te.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+});
+document.querySelectorAll("[data-nav5]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var k = b.getAttribute("data-nav5"); var el = null;
+    if(k === "today") el = document.getElementById("heroSection");
+    if(k === "timer") el = document.getElementById("timerEyebrow");
+    if(k === "meals"){ el = document.getElementById("mAdd"); if(el) el = el.closest("section") || el; }
+    if(k === "photos") el = document.getElementById("phSection");
+    if(k === "plan") el = document.getElementById("pqSection");
+    if(k === "settings") el = document.getElementById("pfSettingsSection");
+    if(el) el.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+  });
+});
+if(typeof renderAll === "function"){
+  var _renderAll5 = renderAll;
+  renderAll = function(){ var r = _renderAll5.apply(this, arguments); renderHero5(); return r; };
+}
+renderHero5();
+</script>
+
+
+<script>
+"use strict";
+(function(){
+function $(id){ return document.getElementById(id); }
+var LS_KEY = "powa-forge-settings-v1";
+var DEFAULTS = {goal:"mine",age:"",sex:"",heightCm:"",weightKg:"",activity:"",trainingDays:["Monday","Tuesday","Wednesday","Thursday","Friday"],workoutTime:"07:00",sleepTime:"22:30",wakeTime:"06:30",notifyWorkout:true,notifyWindDown:true,notifyWake:true,notifyStreak:false,timerSound:true,timerVibrate:true,reducedMotion:false,mealUnit:"servings",foodsAvoid:"",bodyAreas:[]};
+function loadS(){ try{ var s=JSON.parse(localStorage.getItem(LS_KEY)||"null"); if(!s||typeof s!=="object") return Object.assign({},DEFAULTS); var m=Object.assign({},DEFAULTS,s); if(!Array.isArray(m.trainingDays)) m.trainingDays=DEFAULTS.trainingDays.slice(); if(!Array.isArray(m.bodyAreas)) m.bodyAreas=[]; return m; }catch(e){ return Object.assign({},DEFAULTS); } }
+function saveS(s){ try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch(e){} }
+var S = loadS();
+function setIfEmpty(id, v){ var el=$(id); if(el && v && !el.value) el.value=v; }
+function applySettings(s, fillForm){
+  setIfEmpty("mAge", s.age); setIfEmpty("mSex", s.sex); setIfEmpty("mHeight", s.heightCm); setIfEmpty("mWeight", s.weightKg);
+  if(s.activity && $("mActivity")) $("mActivity").value = s.activity;
+  if(s.mealUnit && $("mUnit")) $("mUnit").value = s.mealUnit;
+  setIfEmpty("pqWorkout", s.workoutTime); setIfEmpty("pqSleep", s.sleepTime); setIfEmpty("pqWake", s.wakeTime); setIfEmpty("pqFoods", s.foodsAvoid);
+  document.querySelectorAll("[data-pq-area]").forEach(function(b){ b.classList.toggle("on", (s.bodyAreas||[]).indexOf(b.getAttribute("data-pq-area"))>=0); });
+  document.querySelectorAll("[data-pf-area]").forEach(function(b){ b.classList.toggle("on", (s.bodyAreas||[]).indexOf(b.getAttribute("data-pf-area"))>=0); });
+  document.querySelectorAll("[data-pf-day]").forEach(function(b){ b.classList.toggle("on", (s.trainingDays||[]).indexOf(b.getAttribute("data-pf-day"))>=0); });
+  if(fillForm){
+    if($("pfGoal")) $("pfGoal").value = s.goal || "mine";
+    if($("pfAge")) $("pfAge").value = s.age || "";
+    if($("pfSex")) $("pfSex").value = s.sex || "";
+    if($("pfHeight")) $("pfHeight").value = s.heightCm || "";
+    if($("pfWeight")) $("pfWeight").value = s.weightKg || "";
+    if($("pfActivity")) $("pfActivity").value = s.activity || "";
+    if($("pfWorkoutTime")) $("pfWorkoutTime").value = s.workoutTime || "07:00";
+    if($("pfSleepTime")) $("pfSleepTime").value = s.sleepTime || "22:30";
+    if($("pfWakeTime")) $("pfWakeTime").value = s.wakeTime || "06:30";
+    if($("pfMealUnit")) $("pfMealUnit").value = s.mealUnit || "servings";
+    if($("pfFoodsAvoid")) $("pfFoodsAvoid").value = s.foodsAvoid || "";
+    if($("pfNotifyWorkout")) $("pfNotifyWorkout").checked = !!s.notifyWorkout;
+    if($("pfNotifyWindDown")) $("pfNotifyWindDown").checked = !!s.notifyWindDown;
+    if($("pfNotifyWake")) $("pfNotifyWake").checked = !!s.notifyWake;
+    if($("pfNotifyStreak")) $("pfNotifyStreak").checked = !!s.notifyStreak;
+    if($("pfTimerSound")) $("pfTimerSound").checked = s.timerSound !== false;
+    if($("pfTimerVibrate")) $("pfTimerVibrate").checked = s.timerVibrate !== false;
+    if($("pfReducedMotion")) $("pfReducedMotion").checked = !!s.reducedMotion;
+  }
+  var note = $("pfAreasNote");
+  if(note){ var picked=(s.bodyAreas||[]).map(function(k){ return {"chest-arms":"Chest & arms","legs":"Legs & glutes","core":"Core","back":"Back & posture","full":"Full body"}[k]||k; });
+    note.textContent = picked.length ? ("Weekly focus shifts first to: " + picked.join(", ") + ". Photo hints only add extras after your picks.") : "No body areas picked yet - your plan keeps its balanced mix. Photo hints still show as extras."; }
+  mealUnitUI();
+}
+function gatherAreas(sel){ var out=[]; document.querySelectorAll(sel).forEach(function(b){ if(b.classList.contains("on")) out.push(b.getAttribute("data-pf-area")||b.getAttribute("data-pq-area")); }); return out; }
+function gatherDays(){ var out=[]; document.querySelectorAll("[data-pf-day].on").forEach(function(b){ out.push(b.getAttribute("data-pf-day")); }); return out; }
+function readForm(){
+  return {goal: $("pfGoal")?$("pfGoal").value:"mine", age: $("pfAge")?$("pfAge").value:"", sex: $("pfSex")?$("pfSex").value:"", heightCm: $("pfHeight")?$("pfHeight").value:"", weightKg: $("pfWeight")?$("pfWeight").value:"", activity: $("pfActivity")?$("pfActivity").value:"", trainingDays: gatherDays(), workoutTime: $("pfWorkoutTime")?$("pfWorkoutTime").value:"07:00", sleepTime: $("pfSleepTime")?$("pfSleepTime").value:"22:30", wakeTime: $("pfWakeTime")?$("pfWakeTime").value:"06:30", notifyWorkout: $("pfNotifyWorkout")?$("pfNotifyWorkout").checked:true, notifyWindDown: $("pfNotifyWindDown")?$("pfNotifyWindDown").checked:true, notifyWake: $("pfNotifyWake")?$("pfNotifyWake").checked:true, notifyStreak: $("pfNotifyStreak")?$("pfNotifyStreak").checked:false, timerSound: $("pfTimerSound")?$("pfTimerSound").checked:true, timerVibrate: $("pfTimerVibrate")?$("pfTimerVibrate").checked:true, reducedMotion: $("pfReducedMotion")?$("pfReducedMotion").checked:false, mealUnit: $("pfMealUnit")?$("pfMealUnit").value:"servings", foodsAvoid: $("pfFoodsAvoid")?$("pfFoodsAvoid").value:"", bodyAreas: gatherAreas("[data-pf-area]")};
+}
+function applyGoal(goal){ try{ var id = goal==="bulk" ? "gBulk" : goal==="tone" ? "gTone" : "gMine"; var b=$(id); if(b) b.click(); }catch(e){} }
+function doSave(fromKeep){
+  var s = fromKeep ? Object.assign({}, S, {goal:"mine"}) : readForm();
+  if(fromKeep){ var pfG=$("pfGoal"); if(pfG) pfG.value="mine"; }
+  S = s; saveS(S); applySettings(S, false); applyGoal(S.goal);
+  try{ if(typeof REDUCED !== "undefined") REDUCED = REDUCED || !!S.reducedMotion; }catch(e){}
+  var msg=$("pfSavedMsg"); if(msg) msg.hidden=false;
+}
+document.querySelectorAll("[data-pf-area],[data-pq-area],[data-pf-day]").forEach(function(b){ b.addEventListener("click", function(){ b.classList.toggle("on"); var a=gatherAreas("[data-pf-area]"); if(!a.length) a=gatherAreas("[data-pq-area]"); S.bodyAreas=a; var note=$("pfAreasNote"); if(note && b.getAttribute("data-pf-area")){ var tmp=Object.assign({},S); applySettings(tmp,false); } }); });
+if($("pfSaveSettings")) $("pfSaveSettings").addEventListener("click", function(){ doSave(false); });
+if($("pfKeepPlan")) $("pfKeepPlan").addEventListener("click", function(){ doSave(true); });
+if($("pqKeep")) $("pqKeep").addEventListener("click", function(){
+  var lines = ["Kept, in one tap: your existing 4-week plan stays exactly as it is, with its Done ticks, guided timer and calendar reminders.", "No new plan replaces it. You can still change goal, body areas and times in Settings any time.", "General fitness guidance only - not medical advice."];
+  try{ if(typeof showAdvice3 === "function") showAdvice3("pqPlan", lines); }catch(e){}
+  var p=$("pqPlan"); if(p) p.scrollIntoView({behavior:"smooth", block:"start"});
+});
+if($("pfDeletePhotos")) $("pfDeletePhotos").addEventListener("click", function(){
+  var btn=$("pfDeletePhotos");
+  if(btn.getAttribute("data-confirm")==="1"){ try{ localStorage.removeItem("powa-assessment-photos-v1"); }catch(e){} location.reload(); return; }
+  btn.setAttribute("data-confirm","1"); btn.textContent="Tap again to delete all my photos on this device";
+});
+// meal unit UI + photo
+function mealUnitUI(){
+  var u = $("mUnit"); if(!u) return;
+  var v = u.value;
+  var sw = $("mServingWrap"); if(sw) sw.hidden = !(v==="servings" || v==="photo");
+  var pw = $("mPhotoWrap"); if(pw) pw.hidden = v!=="photo";
+  var add = $("mAdd"); if(add) add.textContent = v==="photo" ? "Confirm photo food and add to meal" : "Add food to meal";
+}
+if($("mUnit")) $("mUnit").addEventListener("change", mealUnitUI);
+if($("mPhoto")) $("mPhoto").addEventListener("change", function(ev){
+  var f = ev.target.files && ev.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){ window.__pfMealPhoto = String(r.result||""); var img=$("mPhotoImg"); if(img){ img.src=window.__pfMealPhoto; img.hidden=false; } var n=$("mPhotoNote"); if(n) n.textContent="Photo added. Now confirm: is the food above right, and is the serving right? Press Add when it looks correct. The estimate follows what you confirm and stays rough."; };
+  r.readAsDataURL(f);
+});
+// --- Google setup public fields ---
+function refreshGoogleBtn(){
+  var btn = $("pfGoogleTest"); if(!btn) return;
+  var url = ""; var key = "";
+  try{ url = (typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : "") || localStorage.getItem("pf-supa-url") || ""; }catch(e){}
+  try{ key = (typeof SUPABASE_ANON_KEY !== "undefined" ? SUPABASE_ANON_KEY : "") || localStorage.getItem("pf-anon-key") || ""; }catch(e){}
+  if(url && key){
+    btn.disabled = false; btn.textContent = "Continue with Google";
+    btn.onclick = function(){ try{ location.href = url.replace(/\/+$/,"") + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname); }catch(e){} };
+  } else {
+    btn.disabled = true; btn.textContent = "Continue with Google - not configured yet"; btn.onclick = null;
+  }
+}
+if($("pfSupaUrl")){ try{ $("pfSupaUrl").value = localStorage.getItem("pf-supa-url") || ""; }catch(e){} }
+if($("pfAnonKey")){ try{ $("pfAnonKey").value = localStorage.getItem("pf-anon-key") || ""; }catch(e){} }
+if($("pfSetupSave")) $("pfSetupSave").addEventListener("click", function(){
+  try{ localStorage.setItem("pf-supa-url", ($("pfSupaUrl").value||"").trim()); localStorage.setItem("pf-anon-key", ($("pfAnonKey").value||"").trim()); }catch(e){}
+  var m=$("pfSetupSaved"); if(m) m.hidden=false;
+  refreshGoogleBtn();
+});
+// --- Privacy scroll buttons ---
+["pfPrivacyBtn","pfPrivacyBtn2"].forEach(function(id){ var b=$(id); if(b) b.addEventListener("click", function(){ var el=$("pfPrivacySection"); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }); });
+// --- Install (PWA) ---
+var deferredInstall = null;
+window.addEventListener("beforeinstallprompt", function(ev){ ev.preventDefault(); deferredInstall = ev; document.querySelectorAll(".pf-install-btn").forEach(function(b){ b.textContent = "Install POWA FORGE"; }); });
+function installClick(){
+  if(deferredInstall){ deferredInstall.prompt(); deferredInstall.userChoice.then(function(res){ if(res && res.outcome==="accepted"){} deferredInstall=null; }).catch(function(){}); return; }
+  var g=$("pfInstallGuide");
+  if(g){ g.hidden = !g.hidden; if(!g.hidden) g.scrollIntoView({behavior:"smooth", block:"center"}); }
+}
+document.querySelectorAll(".pf-install-btn").forEach(function(b){ b.addEventListener("click", installClick); });
+window.addEventListener("appinstalled", function(){ document.querySelectorAll(".pf-install-btn").forEach(function(b){ b.textContent = "POWA FORGE installed - you are a legend"; }); });
+// --- Offline banner ---
+function offlineUI(){ var el=$("pfOffline"); if(el) el.hidden = navigator.onLine !== false; }
+window.addEventListener("online", offlineUI); window.addEventListener("offline", offlineUI); offlineUI();
+// --- Service worker (hosted https only; a lone downloaded file cannot run one) ---
+if(location.protocol.indexOf("http")===0 && "serviceWorker" in navigator){ navigator.serviceWorker.register("service-worker.js").catch(function(){}); }
+// --- Boot ---
+applySettings(S, true);
+refreshGoogleBtn();
+})();
+</script>
+
+<script>
+"use strict";
+(function(){
+function $(id){ return document.getElementById(id); }
+var count = 0, listening = false, baseline = null, lastPeak = 0, lastFlip = 0, lastDir = 0;
+function showCount(){ var el=$("pfRepCount"); if(el) el.textContent = String(count); }
+function setStatus(t){ var el=$("pfMotionStatus"); if(el) el.textContent=t; }
+function bump(d){ count = Math.max(0, count + d); showCount(); }
+if($("pfRepPlus")) $("pfRepPlus").addEventListener("click", function(){ bump(1); });
+if($("pfRepMinus")) $("pfRepMinus").addEventListener("click", function(){ bump(-1); });
+if($("pfRepReset")) $("pfRepReset").addEventListener("click", function(){ count=0; showCount(); setStatus("Rep count reset. Manual counting still works, or turn movement counting back on."); });
+function onMotion(ev){
+  var a = ev.accelerationIncludingGravity || ev.acceleration;
+  if(!a || a.x==null) return;
+  var mag = Math.sqrt(a.x*a.x + a.y*a.y + a.z*a.z);
+  if(baseline == null){ baseline = mag; return; }
+  var now = Date.now();
+  var dev = mag - baseline;
+  if(dev > 3.2 && now - lastPeak > 450){ count++; lastPeak = now; showCount(); setStatus("Listening - movement detected, reps counting on this device only. Keep moving!"); }
+  else if(Math.abs(dev) <= 1.2){ baseline = baseline*0.97 + mag*0.03; }
+}
+function startListening(){
+  if(listening) return;
+  if(!window.DeviceMotionEvent){ setStatus("Movement sensor is not available on this device/browser, so automatic counting is unavailable here. No problem - count manually with +1 / -1 below."); return; }
+  window.addEventListener("devicemotion", onMotion);
+  listening = true;
+  var b=$("pfMotionBtn"); if(b) b.textContent = "Movement counting on";
+  setStatus("Listening on this device only - nothing is uploaded. Start your squats, push-ups or crunches and watch the count. Use +1 / -1 to correct it.");
+}
+if($("pfMotionBtn")) $("pfMotionBtn").addEventListener("click", function(){
+  if(typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function"){
+    DeviceMotionEvent.requestPermission().then(function(res){
+      if(res === "granted") startListening();
+      else setStatus("Permission was not granted, so automatic counting is off. Manual counting with +1 / -1 below works the same - no sensor needed.");
+    }).catch(function(){ setStatus("Permission could not be asked for here, so automatic counting is off. Manual counting with +1 / -1 below works the same."); });
+  } else {
+    startListening();
+  }
+  showCount();
+});
+showCount();
+})();
+</script>
+</body>
+</html>
