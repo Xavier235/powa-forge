@@ -538,9 +538,12 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 </main>
 <script>
 "use strict";
-/* ===== SIGN-IN CONFIG ===== */
-var SUPABASE_URL = (function(){try{return localStorage.getItem("pf-supa-url")||"https://brcoyzwhsnfhlktqshvk.supabase.co";}catch(e){return "";}})();
-var SUPABASE_ANON_KEY = (function(){try{return localStorage.getItem("pf-anon-key")||"sb_publishable_zl03_i6Ij8Q87iusSzZkfg_M03KZDbM";}catch(e){return "";}})();
+/* ===== SIGN-IN CONFIG =====
+   Separate POWA FORGE Supabase project only (public values, never secrets):
+   fill SUPABASE_URL + SUPABASE_ANON_KEY with the new project's URL and
+   anon/publishable key, or set localStorage pf-supa-url / pf-anon-key. */
+var SUPABASE_URL = (function(){try{return localStorage.getItem("pf-supa-url")||"";}catch(e){return "";}})();
+var SUPABASE_ANON_KEY = (function(){try{return localStorage.getItem("pf-anon-key")||"";}catch(e){return "";}})();
 var AUTH_CONFIGURED = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 
 const BASE = {
