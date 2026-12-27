@@ -19,7 +19,7 @@ main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
 h1{font-size:28px;margin:8px 0}h2{font-size:22px;margin:6px 0}.sub{color:var(--muted);font-size:16px;line-height:1.45}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px;margin:16px 0}
-.cardStrong{background:var(--strong) same}
+.cardStrong{background:var(--strong)}
 button{font:inherit;min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--strong);color:var(--text);padding:12px 16px;cursor:pointer;width:100%;margin-top:10px}
 button.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent);font-weight:800;font-size:17px}
 button:disabled{opacity:.55}
@@ -118,13 +118,13 @@ h1{font-size:34px}
 .card.finishCelebrate #timerDetail,.card.finishCelebrate #timerMeta,.card.finishCelebrate #timerNext{color:#fff}
 .finishRing{width:98px;height:98px;border-radius:50%;background:#fff;color:#c2410c;font-size:56px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;margin:6px auto 14px;animation:finishPop5 .65s cubic-bezier(.2,1.7,.4,1) both;box-shadow:0 10px 22px rgba(0,0,0,.25)}
 @keyframes finishPop5{from{transform:scale(.5) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-.bottomNav5{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:6px;background:light-dark(#ffffff,#141a21);border-top:1px solid #8a97a3;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px))}
-.bottomNav5 button{flex:1 1 0;min-height:56px;border:1px solid #8a97a3;border-radius:14px;background:light-dark(#f4f7fa,#1a2129);color:light-dark(#16202a,#f2f6fa);font-size:15px;font-weight:900;width:auto;margin-top:0}
-.bottomNav5 button:first-child{background:#2f7fb8;color:#fff;border-color:#2f7fb8}
+.bottomNav5{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:2px;background:light-dark(rgba(255,255,255,.96),rgba(20,26,33,.96));border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px rgba(16,24,40,.18);padding:5px;box-sizing:border-box}
+.bottomNav5 button{flex:1 1 0;min-width:0;min-height:52px;border:1px solid transparent;border-radius:15px;background:transparent;color:var(--muted);font-size:14px;font-weight:850;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto;margin-top:0;padding:10px 2px}
+.bottomNav5 button.isActive{background:#2f7fb8;color:#fff;border-color:#2f7fb8;box-shadow:0 6px 16px rgba(47,127,184,.35)}
 #appView{padding-bottom:92px}
 @media(prefers-reduced-motion:reduce){.finishRing{animation:none}.heroProgress span{transition:none}}
 .bottomNav5{width:100%;box-sizing:border-box}
-.bottomNav5 button{min-width:0;padding:8px 2px;font-size:14px}
+.bottomNav5 button{min-width:0;padding:10px 2px;font-size:14px}
 .card.finishCelebrate .hint{color:#fff}
 
 .pf-chipRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -174,6 +174,26 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
  .heroVisual{transform:none;transition:none}
  button{transition:none}
 }
+
+/* Professional finish: card checkbox rows, consistent form rhythm, small-phone tab bar. */
+.checkRow{display:flex;align-items:flex-start;gap:12px;margin-top:10px;min-height:54px;padding:12px 14px;background:var(--strong);border:1px solid var(--line);border-radius:16px;font-size:16px;line-height:1.45;font-weight:650;color:var(--text);cursor:pointer}
+.checkRow:has(input[type=checkbox]:checked){border-color:#2f7fb8;box-shadow:inset 0 0 0 1.5px #2f7fb8;background:light-dark(#eaf3fb,#172635)}
+.checkRow input[type=checkbox]{appearance:none;-webkit-appearance:none;width:26px;height:26px;min-height:26px;flex:none;margin:1px 0 0;border:2px solid #8a97a3;border-radius:8px;background:var(--strong);color:#fff;display:grid;place-content:center;cursor:pointer;padding:0}
+.checkRow input[type=checkbox]::after{content:'\2713';font-size:18px;font-weight:900;line-height:1;opacity:0;transform:scale(.6);transition:opacity .16s ease,transform .16s ease}
+.checkRow input[type=checkbox]:checked{background:#2f7fb8;border-color:#2f7fb8}
+.checkRow input[type=checkbox]:checked::after{opacity:1;transform:scale(1)}
+.checkRow span{flex:1;min-width:0}
+.mealLabel{font-size:15px;letter-spacing:.01em}
+.mealInput{line-height:1.35}
+select.mealInput{padding-right:34px}
+@media (max-width:430px){
+ .bottomNav5 button{font-size:12px;padding:10px 1px;letter-spacing:-.02em}
+ .brandName{font-size:25px}
+ .brandTag{font-size:12px;line-height:1.35}
+ .checkRow{padding:12px;gap:10px}
+}
+@media (max-width:360px){.bottomNav5 button{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.checkRow input[type=checkbox]::after{transition:none}}
 </style>
 </head>
 <body>
@@ -220,7 +240,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 
 <section id="appView" hidden>
 <nav class="bottomNav5" aria-label="App sections">
-<button type="button" data-nav5="today">Today</button>
+<button type="button" class="isActive" aria-current="page" data-nav5="today">Today</button>
 <button type="button" data-nav5="timer">Timer</button>
 <button type="button" data-nav5="meals">Meals</button>
 <button type="button" data-nav5="photos">Photos</button>
@@ -257,9 +277,9 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 </div>
 <label class="mealLabel">Your goal<select class="mealInput" id="fcGoal"><option value="">Choose (optional)</option><option value="bulk">Bulk up — gain muscle</option><option value="tone">Tone down — firm and muscular</option><option value="mine">Follow the 4-week plan</option></select></label>
 <label class="mealLabel">Any injuries?<input class="mealInput" id="fcInjuries" type="text" placeholder="Optional — e.g. left knee last year"></label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="fcPain" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Joint or back pain at the moment</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="fcHeart" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Breathing or heart trouble</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="fcDizzy" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Dizziness during exercise</label>
+<label class="checkRow"><input type="checkbox" id="fcPain"><span>Joint or back pain at the moment</span></label>
+<label class="checkRow"><input type="checkbox" id="fcHeart"><span>Breathing or heart trouble</span></label>
+<label class="checkRow"><input type="checkbox" id="fcDizzy"><span>Dizziness during exercise</span></label>
 <label class="mealLabel">Anything else that limits you?<input class="mealInput" id="fcOther" type="text" placeholder="Optional"></label>
 <button type="button" class="primary" id="fcBtn">Show my adjustments</button>
 <div id="fcAdvice"></div>
@@ -274,7 +294,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <div id="phBody">
 <h2>Onboarding photos — front &amp; side</h2>
 <p class="sub">Optional and skippable without losing anything. Clear full-body shots help you notice posture and build honestly: whole body in frame, good light, plain background, camera level. If a shot is blurry, cropped or dark, retake it — the guide below is only as good as the photos.</p>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="phConsent" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">I consent to storing these assessment photos privately on this phone/browser only, for my own planning. I can delete them any time below.</label>
+<label class="checkRow"><input type="checkbox" id="phConsent"><span>I consent to storing these assessment photos privately on this phone/browser only, for my own planning. I can delete them any time below.</span></label>
 <div class="mealGrid">
 <div>
 <p style="font-weight:800;margin:14px 0 6px">Front photo</p>
@@ -333,9 +353,9 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <label class="mealLabel">Home / equipment limits<select class="mealInput" id="pqEquip"><option value="">Bodyweight at home (default)</option><option value="chair">Chair available</option><option value="floor">No floor exercises</option><option value="small">Small space only</option></select></label>
 </div>
 <label class="mealLabel">Injuries, pain or limits<input class="mealInput" id="pqInjuries" type="text" placeholder="Optional — e.g. sore left knee"></label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqPain" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Joint or back pain at the moment</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqHeart" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Breathing or heart trouble</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqDizzy" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Dizziness during exercise</label>
+<label class="checkRow"><input type="checkbox" id="pqPain"><span>Joint or back pain at the moment</span></label>
+<label class="checkRow"><input type="checkbox" id="pqHeart"><span>Breathing or heart trouble</span></label>
+<label class="checkRow"><input type="checkbox" id="pqDizzy"><span>Dizziness during exercise</span></label>
 <p class="mealLabel" style="margin-bottom:0">Body areas you want to work on (pick any - yours win over photo hints)</p>
 <div class="pf-chipRow" id="pqAreas">
 <button type="button" class="pf-chip" data-pq-area="chest-arms">Chest &amp; arms</button>
@@ -356,10 +376,10 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <label class="mealLabel">Usual sleep time<input class="mealInput" type="time" id="pqSleep" value="22:30"></label>
 <label class="mealLabel">Wake-up alarm time<input class="mealInput" type="time" id="pqWake" value="06:30"></label>
 </div>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqOptWorkout" checked style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Remind me at workout time</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqOptWindDown" checked style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Wind-down reminder 30 minutes before sleep</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqOptWake" checked style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Wake-up reminder at my wake time</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pqOptStreak" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Streak motivation at workout time</label>
+<label class="checkRow"><input type="checkbox" id="pqOptWorkout" checked><span>Remind me at workout time</span></label>
+<label class="checkRow"><input type="checkbox" id="pqOptWindDown" checked><span>Wind-down reminder 30 minutes before sleep</span></label>
+<label class="checkRow"><input type="checkbox" id="pqOptWake" checked><span>Wake-up reminder at my wake time</span></label>
+<label class="checkRow"><input type="checkbox" id="pqOptStreak"><span>Streak motivation at workout time</span></label>
 <button type="button" class="primary" id="pqEnable">Turn on reminders</button>
 <div class="pqBanner" id="pqBanner">In-app reminders: wake <span id="pqWakeEcho">06:30</span> · workout <span id="pqWorkoutEcho">07:00</span> · wind-down 30 min before sleep. Quiet hours stay silent except your wake-up.</div>
 <p class="note" id="pqRemindStatus">Notifications are off until you turn them on above. If browser permission is denied or background notifications are unsupported on this phone, the banner above is the fallback and shows while this page is open — nothing here is a silent background push.</p>
@@ -410,14 +430,14 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <label class="mealLabel">Wake-up time<input class="mealInput" id="pfWakeTime" type="time"></label>
 </div>
 <p class="mealLabel" style="margin-bottom:0">Reminders (quiet during sleep hours, except your wake-up)</p>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfNotifyWorkout" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Remind me at workout time</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfNotifyWindDown" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Wind-down reminder before sleep</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfNotifyWake" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Wake-up reminder at my wake time</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfNotifyStreak" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Streak motivation at workout time</label>
+<label class="checkRow"><input type="checkbox" id="pfNotifyWorkout"><span>Remind me at workout time</span></label>
+<label class="checkRow"><input type="checkbox" id="pfNotifyWindDown"><span>Wind-down reminder before sleep</span></label>
+<label class="checkRow"><input type="checkbox" id="pfNotifyWake"><span>Wake-up reminder at my wake time</span></label>
+<label class="checkRow"><input type="checkbox" id="pfNotifyStreak"><span>Streak motivation at workout time</span></label>
 <p class="mealLabel" style="margin-bottom:0">Workout timer</p>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfTimerSound" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Sound when a move changes or finishes</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfTimerVibrate" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Vibrate when a move changes</label>
-<label class="mealLabel" style="font-weight:400"><input type="checkbox" id="pfReducedMotion" style="width:22px;height:22px;vertical-align:middle;margin-right:8px">Still pictures (no moving 3D figures)</label>
+<label class="checkRow"><input type="checkbox" id="pfTimerSound"><span>Sound when a move changes or finishes</span></label>
+<label class="checkRow"><input type="checkbox" id="pfTimerVibrate"><span>Vibrate when a move changes</span></label>
+<label class="checkRow"><input type="checkbox" id="pfReducedMotion"><span>Still pictures (no moving 3D figures)</span></label>
 <label class="mealLabel">Foods to avoid<input class="mealInput" id="pfFoodsAvoid" type="text" placeholder="Optional - e.g. groundnut, milk"></label>
 <button type="button" id="pfSaveSettings" class="primary pf-bigBtn">Save settings</button>
 <p id="pfSavedMsg" class="pf-saved" hidden>Settings saved on this device. Your plan, meal targets and timer now follow these choices.</p>
@@ -1795,9 +1815,8 @@ var PH_CUES = [
   var box = document.getElementById("phCues");
   PH_CUES.forEach(function(c){
     var lab = document.createElement("label");
-    lab.className = "mealLabel";
-    lab.style.fontWeight = "400";
-    lab.innerHTML = "<input type=\"checkbox\" class=\"phCue\" data-cue=\"" + c[0] + "\" style=\"width:22px;height:22px;vertical-align:middle;margin-right:8px\">" + c[1];
+    lab.className = "checkRow";
+    lab.innerHTML = "<input type=\"checkbox\" class=\"phCue\" data-cue=\"" + c[0] + "\"><span>" + c[1] + "</span>";
     box.appendChild(lab);
   });
 })();
@@ -1877,9 +1896,8 @@ document.querySelectorAll(".pqDay").forEach(function(b){
   var wrap = document.getElementById("pqFocusWrap");
   [["legs","Legs"],["core","Core"],["arms","Arms & pushing"],["back","Back & shoulders"]].forEach(function(pair){
     var lab = document.createElement("label");
-    lab.className = "mealLabel";
-    lab.style.fontWeight = "400";
-    lab.innerHTML = "<input type=\"checkbox\" class=\"pqFocus\" data-focus=\"" + pair[0] + "\" style=\"width:22px;height:22px;vertical-align:middle;margin-right:8px\">" + pair[1];
+    lab.className = "checkRow";
+    lab.innerHTML = "<input type=\"checkbox\" class=\"pqFocus\" data-focus=\"" + pair[0] + "\"><span>" + pair[1] + "</span>";
     wrap.appendChild(lab);
   });
 })();
@@ -2159,6 +2177,7 @@ document.getElementById("heroStart").addEventListener("click", function(){
 document.querySelectorAll("[data-nav5]").forEach(function(b){
   b.addEventListener("click", function(){
     var k = b.getAttribute("data-nav5"); var el = null;
+    document.querySelectorAll("[data-nav5]").forEach(function(x){ x.classList.toggle("isActive", x===b); x.removeAttribute("aria-current"); }); b.setAttribute("aria-current","page");
     if(k === "today") el = document.getElementById("heroSection");
     if(k === "timer") el = document.getElementById("timerEyebrow");
     if(k === "meals"){ el = document.getElementById("mAdd"); if(el) el = el.closest("section") || el; }
