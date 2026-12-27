@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c2410c">
-<meta name="description" content="POWA FORGE: home workouts that build muscle or tone firm, guided timer, kitchen meal builder, motivation. Works offline after first load when hosted.">
+<meta name="description" content="POWA FORGE: home workouts that build muscle or tone firm, guided timer, kitchen meal builder, motivation. Works offline after first load.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -183,7 +183,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <section id="authView" class="card">
 <div class="eyebrow">Exercise routine · Weekdays 7:00 AM</div>
 <h1>Welcome to POWA FORGE</h1>
-<p class="sub">Use your email and password, or Google. Your password is never saved on this phone or in this file — when sign-in is connected it goes straight to Supabase, and Google sign-in goes through Google.</p>
+<p class="sub">Use your email and password, or Google. Your password is never saved on this phone.</p>
 <button type="button" id="googleBtn" class="primary googleBig">Continue with Google</button>
 <p class="divider">or use your email</p>
 <div class="tabs">
@@ -201,39 +201,21 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <button type="button" id="guestBtn">Use offline on this phone — no sign-in</button>
 <button type="button" id="pfPrivacyBtn" class="pf-bigBtn">Privacy Policy</button>
 <button type="button" id="pfInstallBtn" class="pf-bigBtn pf-install-btn">Install POWA FORGE on this phone</button>
-<div id="pfInstallGuide" class="pf-setupStep" hidden><strong>Install POWA FORGE</strong>Install only works from the hosted https web address - a single downloaded file cannot be installed as an app. Android phone: open the POWA FORGE web address in Chrome, then tap Install when the browser offers it, or open the browser menu (three dots) and tap "Install app" / "Add to Home screen". iPhone or iPad: open the web address in Safari, tap the Share button, then "Add to Home Screen", then Add. After installing, POWA FORGE opens offline from your Home Screen once it has loaded online one time.</div>
-<p class="note" id="authNote">Note: Google and password sign-in only work after the one Supabase setup step (a separate Supabase project for this app, with Google turned on there). Until then this screen will say setup is needed and will <b>not</b> send or save your password. Offline mode still works fully; Done ticks are saved only on this phone.</p>
+<div id="pfInstallGuide" class="pf-setupStep" hidden><strong>Install POWA FORGE</strong>Install POWA FORGE from this web address. Android phone: open the POWA FORGE web address in Chrome, then tap Install when the browser offers it, or open the browser menu (three dots) and tap "Install app" / "Add to Home screen". iPhone or iPad: open the web address in Safari, tap the Share button, then "Add to Home Screen", then Add. After installing, POWA FORGE opens offline from your Home Screen once it has loaded online one time.</div>
 </section>
 
 
-<section class="card" id="pfSetupSection">
-<div class="eyebrow">Google sign-in setup</div>
-<h2>Turn on Google sign-in - plain steps</h2>
-<p class="sub">Google sign-in needs POWA FORGE hosted at a real https web address to work. A downloaded file opened on its own cannot complete Google's return trip, so until it is hosted, Google sign-in stays "not configured yet" and the offline button is the way in. No password or secret ever goes into this app or into chat.</p>
-<div class="pf-setupStep"><strong>Step 1 - Where sign-in lives: Supabase</strong>Accounts live safely in Supabase, not in any app file. You can reuse the existing AugurEdu Supabase project (brcoyzwhsnfhlktqshvk) or make a new Supabase project just for POWA FORGE. Your password is held by Supabase and Google - never by POWA FORGE itself.</div>
-<div class="pf-setupStep"><strong>Step 2 - Google Cloud Console: make the OAuth client</strong>Go to Google Cloud Console, then APIs and Services, then Credentials, then Create credentials, then OAuth client ID (Web application). Under "Authorized redirect URIs" add exactly this address, on its own line:<span class="pf-code">https://brcoyzwhsnfhlktqshvk.supabase.co/auth/v1/callback</span>Under "Authorized JavaScript origins" add the Supabase address:<span class="pf-code">https://brcoyzwhsnfhlktqshvk.supabase.co</span>If a new Supabase project is used instead, use that project's address in the same two places.</div>
-<div class="pf-setupStep"><strong>Step 3 - Paste Google's keys ONLY inside Supabase</strong>In Supabase, open Authentication, then Providers, then Google, turn Google on, and paste the Google Client ID and Client Secret there only. Never paste the Client Secret into POWA FORGE, and never send it in chat. The secret stays inside Supabase.</div>
-<div class="pf-setupStep"><strong>Step 4 - Supabase Auth URL settings</strong>In Supabase, open Authentication, then URL Configuration. Site URL is wherever POWA FORGE is hosted:<span class="pf-code" data-live-url>https://xavier235.github.io/powa-forge/</span>Add that same web address under Redirect URLs too, so Google can send you back after sign-in:<span class="pf-code" data-live-url>https://xavier235.github.io/powa-forge/</span></div>
-<div class="pf-setupStep"><strong>Step 5 - Public details on this page</strong>Below, you may paste two public values: your Supabase URL and your anon/publishable key. These two are safe to show in a browser - they are not secrets. They only tell POWA FORGE which Supabase project to talk to.</div>
-<div class="pf-warn"><strong>Never paste these here or in chat:</strong> your Google Client Secret, your Supabase service-role key, or any password. If a key can log you in as admin, it does not belong in POWA FORGE.</div>
-<label class="mealLabel">Supabase URL (public)<input class="mealInput" id="pfSupaUrl" type="text" inputMode="url" placeholder="https://brcoyzwhsnfhlktqshvk.supabase.co"></label>
-<label class="mealLabel">Supabase anon / publishable key (public)<input class="mealInput" id="pfAnonKey" type="text" placeholder="Paste the public anon key only"></label>
-<button type="button" id="pfSetupSave" class="primary pf-bigBtn">Save public Supabase details</button>
-<p id="pfSetupSaved" class="pf-saved" hidden>Saved on this device. These two public values only point POWA FORGE at your Supabase project.</p>
-<button type="button" id="pfGoogleTest" class="primary pf-bigBtn" disabled>Continue with Google - not configured yet</button>
-<p class="note">Still needs Debola/the owner: the Google Cloud OAuth client (Step 2), pasting Google's ID and Secret inside Supabase only (Step 3), the Supabase URL settings (Step 4) using the live address above, and POWA FORGE hosted at that https address (done - see Install). Nothing secret is asked for in chat.</p>
-</section>
 
 <section class="card" id="pfPrivacySection">
 <div class="eyebrow">Privacy Policy</div>
 <h2>Your privacy in POWA FORGE, in plain words</h2>
 <p class="sub">Last updated: 27 December 2026. Owner to fill contact: add the app owner's support email or contact address here before sharing POWA FORGE with other people. (No business name, address or contact is invented on this page.)</p>
-<div class="pf-setupStep"><strong>1. What POWA FORGE keeps</strong>Only what you give it: your account email when Google sign-in is switched on, your questionnaire and Settings answers (goal, body details, health ticks, training days, sleep and wake times, foods to avoid), your workout done ticks and streak, the meals you build, and the front/side assessment photos you choose to add. Nothing else is collected by this app.</div>
-<div class="pf-setupStep"><strong>2. Where it lives - pick your version</strong>In the Wabi app: inside that app's private store, on your own Wabi account only. In this downloaded/hosted file: only on that phone/device, in that browser's local storage - the file itself sends your answers, meals and photos nowhere. If you finish the Google setup in Supabase: your sign-in email and password are handled by Supabase (never inside the app file), and your POWA FORGE answers can be saved with that account there.</div>
+<div class="pf-setupStep"><strong>1. What POWA FORGE keeps</strong>Only what you give it: your account email when you sign in, your questionnaire and Settings answers (goal, body details, health ticks, training days, sleep and wake times, foods to avoid), your workout done ticks and streak, the meals you build, and the front/side assessment photos you choose to add. Nothing else is collected by this app.</div>
+<div class="pf-setupStep"><strong>2. Where it lives</strong>In the Wabi app: inside that app's private store, on your own Wabi account only. In this web app: only on that phone/device, in that browser's local storage - the app itself sends your answers, meals and photos nowhere. Your sign-in email and password are handled by the sign-in service, never inside the app.</div>
 <div class="pf-setupStep"><strong>3. Your photos</strong>Assessment and meal photos stay private on your own account/device. They are never posted publicly by this app and never sold. A photo alone cannot diagnose anything, and this app makes no medical claims and does not use real medical records.</div>
 <div class="pf-setupStep"><strong>4. Rough numbers</strong>Calorie, protein and photo-guide numbers are rough general estimates only - not medical advice, not a precise measurement of your body.</div>
-<div class="pf-setupStep"><strong>5. Deleting your things and signing out</strong>Delete assessment photos any time in the Photos section or in Settings (one photo, or all of them). Meal entries clear when you remove them in the meal builder. In this file, use Sign out on the login screen to clear the sign-in kept on that device. To delete saved data in this file: clear the browser's site data for this address, or delete the file itself.</div>
-<div class="pf-setupStep"><strong>6. The offline file</strong>Because this file works offline, everything you enter in it stays on that device only. If you delete the file or clear browser storage, that information is gone from the file - keep your own copy if you need it.</div>
+<div class="pf-setupStep"><strong>5. Deleting your things and signing out</strong>Delete assessment photos any time in the Photos section or in Settings (one photo, or all of them). Meal entries clear when you remove them in the meal builder. Use Sign out to clear the sign-in kept on this device. To delete saved data, clear this site's browser data.</div>
+<div class="pf-setupStep"><strong>6. The offline app</strong>Because POWA FORGE works offline, everything you enter stays on this device only. If you clear browser storage, that information is gone - keep your own copy if you need it.</div>
 </section>
 
 <section id="appView" hidden>
@@ -266,7 +248,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <div class="eyebrow">Health fit-check</div>
 <div id="fcBody">
 <h2>Quick fit-check — skip anything</h2>
-<p class="sub">Answer only what you want. This tailors intensity and exercise choices, and health flags override photos. Answers stay on this screen in this downloaded file.</p>
+<p class="sub">Answer only what you want. This tailors intensity and exercise choices, and health flags override photos. Answers stay privately on this phone.</p>
 <div class="mealGrid">
 <label class="mealLabel">Age<input class="mealInput" id="fcAge" type="number" inputMode="numeric" placeholder="Skip if you like"></label>
 <label class="mealLabel">Usual activity<select class="mealInput" id="fcActivity"><option value="">Choose (optional)</option><option value="sedentary">Mostly sitting</option><option value="light">Light moving around</option><option value="moderate">Moderate</option><option value="active">Active most days</option></select></label>
@@ -318,7 +300,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <div id="phCues"></div>
 <button type="button" class="primary" id="phBtn">Estimate my focus areas</button>
 <div id="phAdvice"></div>
-<p class="note" style="margin-top:12px">Photos stay in this browser on this phone only — they are not uploaded or shared publicly by this file. They are only for your own rough comparison and planning. A photo alone cannot diagnose a medical condition or accurately measure body fat, muscle or health, and this file does not access real medical records. General fitness guidance only — not medical advice.</p>
+<p class="note" style="margin-top:12px">Photos stay in this browser on this phone only — they are not uploaded or shared publicly. They are only for your own rough comparison and planning. A photo alone cannot diagnose a medical condition or accurately measure body fat, muscle or health, and POWA FORGE does not access real medical records. General fitness guidance only — not medical advice.</p>
 <div id="phDeleteWrap" style="margin-top:8px;border-top:1px solid var(--line);padding-top:12px" hidden>
 <p style="font-weight:800;margin:0 0 8px">Delete my photos</p>
 <button type="button" class="mealRemove" id="phDeleteAll">Delete all my photos</button>
@@ -369,7 +351,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <button type="button" id="pqKeep" class="pf-bigBtn">Keep my existing plan (one tap)</button>
 <div id="pqPlan"></div>
 <h3 style="margin-top:22px">Sleep, wake-up &amp; reminders</h3>
-<p class="sub">Your sleep hours are quiet time: reminders stay silent then, except the wake-up time you set here. Times are saved on this phone in this file.</p>
+<p class="sub">Your sleep hours are quiet time: reminders stay silent then, except the wake-up time you set here. Times are saved on this phone.</p>
 <div class="mealGrid">
 <label class="mealLabel">Usual sleep time<input class="mealInput" type="time" id="pqSleep" value="22:30"></label>
 <label class="mealLabel">Wake-up alarm time<input class="mealInput" type="time" id="pqWake" value="06:30"></label>
@@ -381,7 +363,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <button type="button" class="primary" id="pqEnable">Turn on reminders</button>
 <div class="pqBanner" id="pqBanner">In-app reminders: wake <span id="pqWakeEcho">06:30</span> · workout <span id="pqWorkoutEcho">07:00</span> · wind-down 30 min before sleep. Quiet hours stay silent except your wake-up.</div>
 <p class="note" id="pqRemindStatus">Notifications are off until you turn them on above. If browser permission is denied or background notifications are unsupported on this phone, the banner above is the fallback and shows while this page is open — nothing here is a silent background push.</p>
-<p class="note" style="margin-top:10px">Real wake-up alarm: this downloaded file cannot set your phone Clock alarm by itself and has no Google Clock connection. Strongest real setup: (1) set the same wake time in your phone Clock app — Android: Clock → Alarm → + → time → save; iPhone: Clock → Alarms → + → time → save; If you want calendar-style reminders too, set the same wake, workout and wind-down times in your own calendar app. No calendar file is created by this app. Stop for sharp pain, chest pain or dizziness, and get urgent help for chest pain or severe breathlessness. General fitness guidance only — not medical advice.</p>
+<p class="note" style="margin-top:10px">Real wake-up alarm: set the same wake time in your phone Clock app — Android: Clock → Alarm → + → time → save; iPhone: Clock → Alarms → + → time → save; If you want calendar-style reminders too, set the same wake, workout and wind-down times in your own calendar app. No calendar file is created by this app. Stop for sharp pain, chest pain or dizziness, and get urgent help for chest pain or severe breathlessness. General fitness guidance only — not medical advice.</p>
 </div>
 <p class="note" id="pqSkippedNote" hidden>Questionnaire skipped. Your existing plans still work the same. <button type="button" id="pqReopen" class="mealRemove">Reopen</button></p>
 <button type="button" id="pqSkip" class="mealRemove">Skip for now</button>
@@ -398,7 +380,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <section class="card" id="pfSettingsSection">
 <div class="eyebrow">Settings</div>
 <h2>Change anything, any time</h2>
-<p class="sub">Save once and your plan, timer, meals and reminders follow. Your own body-area picks below win over photo hints; health red flags in the fit-check still override toward gentler work. Settings are saved only on this device (local storage) in this file version.</p>
+<p class="sub">Save once and your plan, timer, meals and reminders follow. Your own body-area picks below win over photo hints; health red flags in the fit-check still override toward gentler work. Settings are saved only on this device.</p>
 <button type="button" id="pfKeepPlan" class="primary pf-bigBtn">Keep my existing 4-week plan (one tap)</button>
 <label class="mealLabel">Your goal<select class="mealInput" id="pfGoal"><option value="mine">My 4-week plan (unchanged)</option><option value="bulk">Bulk up - gain muscle</option><option value="tone">Tone down - firm and muscular</option></select></label>
 <p class="mealLabel" style="margin-bottom:0">Body areas you want to work on (pick any)</p>
@@ -440,11 +422,11 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 <button type="button" id="pfSaveSettings" class="primary pf-bigBtn">Save settings</button>
 <p id="pfSavedMsg" class="pf-saved" hidden>Settings saved on this device. Your plan, meal targets and timer now follow these choices.</p>
 <h3 style="margin-top:24px">Your assessment photos</h3>
-<p class="note">Photos live only on this device in this file version. Retake them in the Photos section. Deleting here removes them from this device.</p>
+<p class="note">Photos live only on this device. Retake them in the Photos section. Deleting here removes them from this device.</p>
 <button type="button" id="pfDeletePhotos" class="pf-bigBtn">Delete all my photos on this device</button>
 <h3 style="margin-top:24px">Install &amp; sign out</h3>
 <button type="button" class="primary pf-bigBtn pf-install-btn">Install POWA FORGE on this phone</button>
-<p class="note">To sign out in this file version, use "Sign out / back to sign-in" in the Account section below - that clears the sign-in kept on this device. Phone-clock alarms: this file cannot set your phone Clock alarm directly. Set your wake time in your phone's Clock app (Android: Clock, Alarm, plus; iPhone: Clock, Alarms, plus). General fitness guidance only - not medical advice.</p>
+<p class="note">To sign out, use "Sign out / back to sign-in" in the Account section below - that clears the sign-in kept on this device. For a phone-clock wake alarm, set your wake time in your phone's Clock app (Android: Clock, Alarm, plus; iPhone: Clock, Alarms, plus). General fitness guidance only - not medical advice.</p>
 <button type="button" id="pfPrivacyBtn2" class="pf-bigBtn">Privacy Policy</button>
 </section>
 
@@ -524,7 +506,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 </div>
 <div id="mPhotoWrap" hidden>
 <p style="font-weight:800;margin:14px 0 6px">Add a photo of your meal</p>
-<p class="note">Honest limit first: this file version cannot look at a photo and name the food by itself. Add the photo here for your record, then type what the food is above, pick the serving, check it looks right, and press Add. If you got the food wrong, fix the name before adding - the estimate follows what you confirm. Numbers stay rough.</p>
+<p class="note">Add the photo here for your record, then type what the food is above, pick the serving, check it looks right, and press Add. If you got the food wrong, fix the name before adding - the estimate follows what you confirm. Numbers stay rough.</p>
 <img id="mPhotoImg" class="pf-photoPrev" alt="Meal photo you added" hidden>
 <input class="mealInput" type="file" id="mPhoto" accept="image/*">
 <p class="note" id="mPhotoNote">No meal photo added yet.</p>
@@ -540,11 +522,11 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 </section>
 
 <section class="card">
-<div class="eyebrow">Downloaded version · Account</div>
+<div class="eyebrow">Account</div>
 <h2 id="accountTitle">Offline on this phone</h2>
 <p class="sub" id="accountStatus">No sign-in. Done ticks are saved only in this browser on this phone.</p>
 <button type="button" id="remindBtn">Remind me at 6:30 AM while this page is open</button>
-<p class="note">That reminder only works while this page stays open in your browser — a downloaded file cannot set a phone alarm by itself. Your Wabi 6:30 AM wake ring and 7:00 AM calendar reminders are separate and stay in place.</p>
+<p class="note">Your Wabi 6:30 AM wake ring and 7:00 AM calendar reminders stay in place.</p>
 <button type="button" id="signOutBtn">Sign out / back to sign-in</button>
 </section>
 
@@ -556,12 +538,7 @@ main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{
 </main>
 <script>
 "use strict";
-/* ===== SUPABASE / GOOGLE SIGN-IN CONFIG =====
-   Fill these two in ONLY after creating a SEPARATE Supabase project for this
-   exercise app (not the AugurEdu project) and turning on the Google provider
-   there (Authentication > Providers > Google, with a Google OAuth client),
-   then host this file over https. Leave empty = sign-in stays in "setup needed"
-   mode and no password is ever sent or stored. */
+/* ===== SIGN-IN CONFIG ===== */
 var SUPABASE_URL = (function(){try{return localStorage.getItem("pf-supa-url")||"https://brcoyzwhsnfhlktqshvk.supabase.co";}catch(e){return "";}})();
 var SUPABASE_ANON_KEY = (function(){try{return localStorage.getItem("pf-anon-key")||"sb_publishable_zl03_i6Ij8Q87iusSzZkfg_M03KZDbM";}catch(e){return "";}})();
 var AUTH_CONFIGURED = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
@@ -1251,7 +1228,7 @@ $("doneBtn").addEventListener("click", function(){
   saveDone(); renderAll(false);
 });
 
-/* ---- sign-in (Supabase Auth REST; Google via Supabase OAuth) ---- */
+/* ---- sign-in ---- */
 var authMode="signin";
 function authMsg(t){ $("authMsg").textContent=t||""; }
 function setMode(m){ authMode=m; $("tabSignin").classList.toggle("on", m==="signin"); $("tabSignup").classList.toggle("on", m==="signup"); $("authSubmit").textContent = m==="signin"? "Sign in" : "Create account"; $("password").setAttribute("autocomplete", m==="signin"? "current-password" : "new-password"); authMsg(""); }
@@ -1260,16 +1237,16 @@ $("tabSignup").addEventListener("click", function(){ setMode("signup"); });
 function enterApp(label){
   $("authView").hidden=true; $("appView").hidden=false;
   $("accountTitle").textContent=label||"Offline on this phone";
-  $("accountStatus").textContent = AUTH_CONFIGURED? ("Signed in through Supabase. Done ticks are still saved on this phone in this downloaded version.") : "No sign-in connected yet. Done ticks are saved only in this browser on this phone \u2014 no password was sent or saved.";
+  $("accountStatus").textContent = AUTH_CONFIGURED? ("Signed in. Done ticks are saved on this phone.") : "Offline on this phone. Done ticks are saved only in this browser.";
   renderAll(true); window.scrollTo(0,0);
 }
-function setupNeededMsg(){
-  authMsg("Sign-in is not connected yet. Do the one Supabase Google setup step first (see note below). Your password was not sent or saved.");
+function signInFailedMsg(){
+  authMsg("Sign-in could not start. Your password was not sent or saved.");
   $("password").value="";
 }
 $("authForm").addEventListener("submit", function(ev){
   ev.preventDefault();
-  if(!AUTH_CONFIGURED){ setupNeededMsg(); return; }
+  if(!AUTH_CONFIGURED){ signInFailedMsg(); return; }
   var email=$("email").value.trim(), pw=$("password").value;
   var url = SUPABASE_URL.replace(/\/+$/,"") + (authMode==="signin"? "/auth/v1/token?grant_type=password" : "/auth/v1/signup");
   authMsg("Signing in\u2026");
@@ -1284,10 +1261,11 @@ $("authForm").addEventListener("submit", function(ev){
   .catch(function(){ $("password").value=""; authMsg("Could not reach sign-in. Check your connection and try again."); });
 });
 $("googleBtn").addEventListener("click", function(){
-  if(!AUTH_CONFIGURED){ setupNeededMsg(); return; }
-  if(!/^https?:$/.test(location.protocol)){ authMsg("Google sign-in needs this file hosted over https (a downloaded file:// page cannot finish Google sign-in). Your password was not sent or saved."); return; }
+  if(!AUTH_CONFIGURED){ signInFailedMsg(); return; }
   var base=SUPABASE_URL.replace(/\/+$/,"");
-  location.href = base+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.href);
+  var redirectHome = "https://xavier235.github.io/powa-forge/";
+  if(/^https?:$/.test(location.protocol) && location.hostname !== "xavier235.github.io"){ redirectHome = location.origin + location.pathname; }
+  location.href = base+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(redirectHome);
 });
 $("guestBtn").addEventListener("click", function(){ enterApp("Offline on this phone"); });
 $("signOutBtn").addEventListener("click", function(){ try{sessionStorage.removeItem("exercise-session");}catch(e){} $("appView").hidden=true; $("authView").hidden=false; $("password").value=""; authMsg(""); });
@@ -1349,7 +1327,6 @@ var MOTIVATION2 = [
 (function googleHonesty(){
   var gb = document.getElementById("googleBtn");
   var guest = document.getElementById("guestBtn");
-  if(!AUTH_CONFIGURED && gb){ gb.textContent = "Continue with Google \u2014 setup needed"; }
   if(guest){ guest.hidden = false; } /* Offline entry stays visible even when Google sign-in is configured. */
 })();
 
@@ -2014,14 +1991,14 @@ document.getElementById("pqEnable").addEventListener("click", function(){
     return;
   }
   if(Notification.permission === "granted"){
-    status.textContent = "Notifications allowed. While this page stays open, POWA FORGE will notify at your wake, workout and wind-down times (never during sleep quiet hours, except your wake-up). A downloaded file cannot push in the background when the page is closed \u2014 for a real wake alarm sound, also set your phone Clock (steps below).";
+    status.textContent = "Notifications allowed. While this page stays open, POWA FORGE will notify at your wake, workout and wind-down times (never during sleep quiet hours, except your wake-up). Notifications show while POWA FORGE is open. For a real wake alarm sound, also set your phone Clock (steps below).";
     pqArm();
   } else if(Notification.permission === "denied"){
     status.textContent = "Browser notifications are denied, so reminders stay in-app only: the banner above shows your schedule while this page is open. Re-allow notifications in browser settings any time, and set your phone Clock for a real wake alarm (steps below).";
   } else {
     Notification.requestPermission().then(function(p){
       if(p === "granted"){
-        status.textContent = "Notifications allowed. While this page stays open, POWA FORGE will notify at your wake, workout and wind-down times (never during sleep quiet hours, except your wake-up). A downloaded file cannot push in the background when the page is closed \u2014 for a real wake alarm sound, also set your phone Clock (steps below).";
+        status.textContent = "Notifications allowed. While this page stays open, POWA FORGE will notify at your wake, workout and wind-down times (never during sleep quiet hours, except your wake-up). Notifications show while POWA FORGE is open. For a real wake alarm sound, also set your phone Clock (steps below).";
         pqArm();
       } else {
         status.textContent = "Notifications were not allowed, so reminders stay in-app only: the banner above shows your schedule while this page is open. For a real wake alarm sound, set your phone Clock (steps below).";
@@ -2271,26 +2248,6 @@ if($("mPhoto")) $("mPhoto").addEventListener("change", function(ev){
   r.onload = function(){ window.__pfMealPhoto = String(r.result||""); var img=$("mPhotoImg"); if(img){ img.src=window.__pfMealPhoto; img.hidden=false; } var n=$("mPhotoNote"); if(n) n.textContent="Photo added. Now confirm: is the food above right, and is the serving right? Press Add when it looks correct. The estimate follows what you confirm and stays rough."; };
   r.readAsDataURL(f);
 });
-// --- Google setup public fields ---
-function refreshGoogleBtn(){
-  var btn = $("pfGoogleTest"); if(!btn) return;
-  var url = ""; var key = "";
-  try{ url = (typeof SUPABASE_URL !== "undefined" ? SUPABASE_URL : "") || localStorage.getItem("pf-supa-url") || ""; }catch(e){}
-  try{ key = (typeof SUPABASE_ANON_KEY !== "undefined" ? SUPABASE_ANON_KEY : "") || localStorage.getItem("pf-anon-key") || ""; }catch(e){}
-  if(url && key){
-    btn.disabled = false; btn.textContent = "Continue with Google";
-    btn.onclick = function(){ try{ location.href = url.replace(/\/+$/,"") + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(location.origin + location.pathname); }catch(e){} };
-  } else {
-    btn.disabled = true; btn.textContent = "Continue with Google - not configured yet"; btn.onclick = null;
-  }
-}
-if($("pfSupaUrl")){ try{ $("pfSupaUrl").value = localStorage.getItem("pf-supa-url") || ""; }catch(e){} }
-if($("pfAnonKey")){ try{ $("pfAnonKey").value = localStorage.getItem("pf-anon-key") || ""; }catch(e){} }
-if($("pfSetupSave")) $("pfSetupSave").addEventListener("click", function(){
-  try{ localStorage.setItem("pf-supa-url", ($("pfSupaUrl").value||"").trim()); localStorage.setItem("pf-anon-key", ($("pfAnonKey").value||"").trim()); }catch(e){}
-  var m=$("pfSetupSaved"); if(m) m.hidden=false;
-  refreshGoogleBtn();
-});
 // --- Privacy scroll buttons ---
 ["pfPrivacyBtn","pfPrivacyBtn2"].forEach(function(id){ var b=$(id); if(b) b.addEventListener("click", function(){ var el=$("pfPrivacySection"); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }); });
 // --- Install (PWA) ---
@@ -2306,11 +2263,10 @@ window.addEventListener("appinstalled", function(){ document.querySelectorAll(".
 // --- Offline banner ---
 function offlineUI(){ var el=$("pfOffline"); if(el) el.hidden = navigator.onLine !== false; }
 window.addEventListener("online", offlineUI); window.addEventListener("offline", offlineUI); offlineUI();
-// --- Service worker (hosted https only; a lone downloaded file cannot run one) ---
+// --- Service worker: cached for offline use ---
 if(location.protocol.indexOf("http")===0 && "serviceWorker" in navigator){ navigator.serviceWorker.register("service-worker.js").catch(function(){}); }
 // --- Boot ---
 applySettings(S, true);
-refreshGoogleBtn();
 })();
 </script>
 
