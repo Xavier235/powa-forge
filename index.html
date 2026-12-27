@@ -47,7 +47,7 @@ ol.ex{list-style:none;margin:0;padding:0}ol.ex li{display:flex;gap:14px;align-it
 [hidden]{display:none!important}
 
 #splash{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#101418,#7a2b00 55%,#1d4ed8);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
-#splash .logoBig{width:110px;height:110px;animation:splashPop .7s cubic-bezier(.2,1.6,.4,1) both}
+#splash .logoBig{width:110px;height:110px;animation:splashPop .7s cubic-bezier(.22,1,.36,1) both}
 @keyframes splashPop{from{transform:scale(.55) rotate(-7deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
 .splashName{font-size:44px;font-weight:900;letter-spacing:.03em;line-height:1}
 .splashBar{width:min(270px,72%);height:12px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
@@ -64,7 +64,7 @@ ol.ex{list-style:none;margin:0;padding:0}ol.ex li{display:flex;gap:14px;align-it
 .goalBtn.sel{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .goalBtn strong{display:block;font-size:17px}
 .goalBtn span{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.35}
-button{transition:transform .18s cubic-bezier(.2,1.8,.4,1)}
+button{transition:transform .18s cubic-bezier(.22,1,.36,1)}
 button:active{transform:scale(.96)}
 h1{font-size:34px}
 .clock{font-size:64px}
@@ -116,7 +116,7 @@ h1{font-size:34px}
 .card.finishCelebrate{background:linear-gradient(145deg,#ff5a1f 0%,#c2410c 52%,#1d4ed8 120%);color:#fff}
 .card.finishCelebrate #timerTitle{color:#fff;font-size:32px}
 .card.finishCelebrate #timerDetail,.card.finishCelebrate #timerMeta,.card.finishCelebrate #timerNext{color:#fff}
-.finishRing{width:98px;height:98px;border-radius:50%;background:#fff;color:#c2410c;font-size:56px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;margin:6px auto 14px;animation:finishPop5 .65s cubic-bezier(.2,1.7,.4,1) both;box-shadow:0 10px 22px rgba(0,0,0,.25)}
+.finishRing{width:98px;height:98px;border-radius:50%;background:#fff;color:#c2410c;font-size:56px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;margin:6px auto 14px;animation:finishPop5 .65s cubic-bezier(.22,1,.36,1) both;box-shadow:0 10px 22px rgba(0,0,0,.25)}
 @keyframes finishPop5{from{transform:scale(.5) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
 .bottomNav5{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:2px;background:light-dark(rgba(255,255,255,.96),rgba(20,26,33,.96));border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px rgba(16,24,40,.18);padding:5px;box-sizing:border-box}
 .bottomNav5 button{flex:1 1 0;min-width:0;min-height:52px;border:1px solid transparent;border-radius:15px;background:transparent;color:var(--muted);font-size:14px;font-weight:850;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto;margin-top:0;padding:10px 2px}
@@ -150,18 +150,18 @@ h2{font-size:25px;line-height:1.15}
 #timerClock{font-size:64px;text-shadow:0 4px 18px rgba(217,72,15,.25)}
 .card,.hero{border-radius:24px;box-shadow:0 14px 32px rgba(16,24,40,.12)}
 .hero{box-shadow:0 24px 48px rgba(194,65,12,.38),inset 0 1px 0 rgba(255,255,255,.35)}
-.heroVisual{transform:perspective(720px) rotateX(2deg) rotateY(-3deg);transition:transform .35s cubic-bezier(.2,1.6,.4,1);box-shadow:0 16px 30px rgba(0,0,0,.28)}
+.heroVisual{transform:perspective(720px) rotateX(2deg) rotateY(-3deg);transition:transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 16px 30px rgba(0,0,0,.28)}
 .heroVisual:hover{transform:perspective(720px) rotateX(0deg) rotateY(4deg) scale(1.02)}
-button{transition:transform .18s cubic-bezier(.2,1.8,.4,1),box-shadow .18s ease}
+button{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s ease}
 button:active{transform:scale(.96)}
 .primary{box-shadow:0 12px 24px rgba(194,65,12,.32);letter-spacing:.02em}
 .heroStart{box-shadow:0 14px 26px rgba(0,0,0,.32)}
 @keyframes pfRise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{animation:pfRise .5s cubic-bezier(.2,1.3,.4,1) both}
+main>section.card,main>section.hero,#appView>section.card,#appView>section.hero{animation:pfRise .5s cubic-bezier(.22,1,.36,1) both}
 @keyframes clockPulse{from{transform:scale(1)}to{transform:scale(1.025)}}
-#timerClock{animation:clockPulse .9s ease-in-out infinite alternate}
+#timerClock{animation:none}
 .bottomNav5{backdrop-filter:blur(14px);box-shadow:0 -10px 30px rgba(16,24,40,.16)}
-.pf-chip{transition:transform .18s cubic-bezier(.2,1.8,.4,1)}
+.pf-chip{transition:transform .18s cubic-bezier(.22,1,.36,1)}
 .pf-chip:active{transform:scale(.95)}
 .pf-setupStep{border-left:6px solid #c2410c}
 .mealInput:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c2410c;outline-offset:2px}
@@ -218,6 +218,62 @@ select.mealInput{padding-right:34px}
 .pf-drawerFoot{margin:16px 0 0;font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
 @media (prefers-reduced-motion:reduce){.pf-drawer{animation:none}}
 @media (max-width:430px){.brandHeader{gap:8px}.pf-menuBtn{padding:9px 11px}.brandName{font-size:23px}}
+
+/* POWA FORGE website-effects pass (27 Dec 2026): one fast, no-bounce motion verb.
+   Staggered page entrances, masked hero words, clip reveal, spring-lock drawer.
+   Reduced-motion users (OS setting or in-app toggle) get a still page. */
+:root{--pf-ease:cubic-bezier(.22,1,.36,1)}
+button{transition:transform .16s var(--pf-ease),box-shadow .18s ease,background-color .2s ease,color .2s ease}
+button:active{transform:scale(.97)}
+.bottomNav5 button{transition:background-color .22s ease,color .22s ease,transform .16s var(--pf-ease),box-shadow .22s ease}
+#appView section.pf-justEntered{animation:pfPageIn .3s var(--pf-ease) both}
+@keyframes pfPageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#heroSection.pf-justEntered .heroVisual{animation:pfClipIn .45s var(--pf-ease) both}
+@keyframes pfClipIn{from{clip-path:inset(0 0 100% 0);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}
+.pf-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.pf-wi{display:inline-block}
+.pf-justEntered .pf-wi{animation:pfWordIn .35s var(--pf-ease) both;animation-delay:calc(var(--pf-i,0)*55ms)}
+@keyframes pfWordIn{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+.pf-drawer{animation:pfDrawerIn2 .26s var(--pf-ease) both}
+@keyframes pfDrawerIn2{from{transform:translateX(-36px);opacity:.5}to{transform:none;opacity:1}}
+.pf-drawerScrim:not([hidden]){animation:pfFadeIn .2s ease both}
+@keyframes pfFadeIn{from{opacity:0}to{opacity:1}}
+.pf-drawer:not([hidden]) .pf-drawerItem{animation:pfDrawerItemIn .26s var(--pf-ease) both}
+.pf-drawerNav .pf-drawerItem:nth-child(1){animation-delay:.02s}
+.pf-drawerNav .pf-drawerItem:nth-child(2){animation-delay:.055s}
+.pf-drawerNav .pf-drawerItem:nth-child(3){animation-delay:.09s}
+.pf-drawerNav .pf-drawerItem:nth-child(4){animation-delay:.125s}
+.pf-drawerNav .pf-drawerItem:nth-child(5){animation-delay:.16s}
+.pf-drawerNav .pf-drawerItem:nth-child(6){animation-delay:.195s}
+@keyframes pfDrawerItemIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+#timerClock.pf-tick{animation:pfTick .18s var(--pf-ease)}
+@keyframes pfTick{0%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  #appView section.pf-justEntered,#heroSection.pf-justEntered .heroVisual,.pf-justEntered .pf-wi,.pf-drawer,.pf-drawer:not([hidden]) .pf-drawerItem,.pf-drawerScrim:not([hidden]),#timerClock.pf-tick{animation:none!important}
+  .pf-wi{transform:none;opacity:1}
+}
+
+/* Frosted-glass look from Debola's reference image (27 Dec 2026): soft muted teal backdrop, translucent very-rounded cards, pill bottom bar with expanded active tab. Original rebuild in this app's own code; no copied photos, names or branding. */
+body{background:radial-gradient(120% 55% at 88% -5%,rgba(255,122,61,.30),transparent 55%),radial-gradient(90% 45% at -10% 28%,rgba(190,214,203,.45),transparent 60%),linear-gradient(165deg,#8ea69c 0%,#6d8880 34%,#57736a 68%,#425c53 100%)}
+#appView section:not(.hero):not(.finishCelebrate){background:light-dark(rgba(255,255,255,.62),rgba(26,38,44,.58));backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border:1px solid light-dark(rgba(255,255,255,.65),rgba(255,255,255,.16));border-radius:28px;box-shadow:0 18px 38px rgba(38,62,56,.16)}
+.hero{background:linear-gradient(160deg,rgba(66,94,86,.88),rgba(43,66,60,.92));backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);border:1px solid rgba(255,255,255,.35);border-radius:30px;box-shadow:0 20px 40px rgba(38,62,56,.28)}
+.heroVisual{background:rgba(255,255,255,.92);border-radius:24px}
+#splash{background:radial-gradient(120% 55% at 88% -5%,rgba(255,122,61,.35),transparent 55%),linear-gradient(165deg,#7d968c 0%,#57736a 55%,#3d574f 100%)}
+button{border-radius:20px;background:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.10));border:1px solid light-dark(rgba(64,92,84,.16),rgba(255,255,255,.18))}
+button.primary{border-radius:999px}
+input,select,textarea{background:light-dark(rgba(255,255,255,.78),rgba(14,22,26,.55));border:1px solid light-dark(rgba(64,92,84,.18),rgba(255,255,255,.18));border-radius:18px;color:var(--text)}
+input::placeholder{color:var(--muted)}
+.bottomNav5{background:light-dark(rgba(255,255,255,.74),rgba(22,32,38,.80));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid light-dark(rgba(255,255,255,.65),rgba(255,255,255,.16));border-radius:999px;box-shadow:0 18px 36px rgba(38,62,56,.24);padding:6px}
+.bottomNav5 button{border-radius:999px;background:transparent;border-color:transparent}
+.bottomNav5 button.isActive{flex:1.7 1 0;background:light-dark(#33524b,#e8f2ee);color:light-dark(#ffffff,#23423a);border-color:transparent;box-shadow:0 8px 18px rgba(38,62,56,.28)}
+.pf-drawer{background:light-dark(rgba(248,251,250,.90),rgba(24,34,40,.92));backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border-right:1px solid light-dark(rgba(255,255,255,.65),rgba(255,255,255,.16));border-radius:0 28px 28px 0}
+.pf-drawerItem{background:light-dark(rgba(255,255,255,.66),rgba(255,255,255,.08));border:1px solid light-dark(rgba(64,92,84,.14),rgba(255,255,255,.14));border-radius:20px}
+.pf-drawerItem.isActive{background:light-dark(#33524b,#e8f2ee);color:light-dark(#ffffff,#23423a);border-color:transparent}
+.pf-drawerScrim{background:rgba(30,48,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.chip{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.12))}
+
+.card{background:light-dark(rgba(255,255,255,.68),rgba(26,38,44,.62));backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);border:1px solid light-dark(rgba(255,255,255,.65),rgba(255,255,255,.16));border-radius:28px;box-shadow:0 18px 38px rgba(38,62,56,.16)}
+.brandHeader{background:linear-gradient(160deg,rgba(66,94,86,.90),rgba(43,66,60,.94));backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);border:1px solid rgba(255,255,255,.35);border-radius:30px;box-shadow:0 20px 40px rgba(38,62,56,.28)}
 </style>
 </head>
 <body>
@@ -1195,6 +1251,7 @@ function showStep(leftMs){
   $("timerDetail").textContent=s.detail;
   $("timerClock").hidden=false; $("timerBarWrap").hidden=false;
   $("timerClock").textContent=fmtClock(Math.ceil(left/1000));
+  try{ var _tc=$("timerClock"), _sec=String(Math.ceil(left/1000)); if(_tc.dataset.sec!==_sec){ _tc.dataset.sec=_sec; var _rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches; if(!_rm){ _tc.classList.remove("pf-tick"); void _tc.offsetWidth; _tc.classList.add("pf-tick"); } } }catch(e){}
   var pct=Math.min(100,Math.max(0,(s.seconds*1000-left)/(s.seconds*1000)*100));
   $("timerBar").style.width=pct+"%";
   var future=T.steps.slice(T.idx+1).reduce(function(a,x){return a+x.seconds;},0);
@@ -2370,6 +2427,17 @@ showCount();
 </script>
 <script>
 "use strict";
+window.pfSplitHeroWords = function(){
+  var h=document.getElementById("heroTitle"); if(!h||h.querySelector(".pf-w")) return;
+  var words=h.textContent.trim().split(/\s+/).filter(Boolean); if(!words.length) return;
+  h.setAttribute("aria-label", words.join(" ")); h.textContent="";
+  words.forEach(function(w,i){
+    var s=document.createElement("span"); s.className="pf-w"; s.setAttribute("aria-hidden","true");
+    var inner=document.createElement("span"); inner.className="pf-wi"; inner.style.setProperty("--pf-i", i); inner.textContent=w;
+    s.appendChild(inner); h.appendChild(s); h.appendChild(document.createTextNode(" "));
+  });
+};
+try{ var _ht=document.getElementById("heroTitle"); if(_ht&&window.MutationObserver){ new MutationObserver(function(){ window.pfSplitHeroWords(); }).observe(_ht,{childList:true}); } window.pfSplitHeroWords(); }catch(e){}
 window.pfCloseDrawer = function(){
   var d=document.getElementById("pfDrawer"), s=document.getElementById("pfDrawerScrim"), b=document.getElementById("pfMenuBtn");
   if(d) d.hidden=true; if(s) s.hidden=true; if(b) b.setAttribute("aria-expanded","false");
@@ -2379,7 +2447,26 @@ window.pfOpenDrawer = function(){
   if(d) d.hidden=false; if(s) s.hidden=false; if(b) b.setAttribute("aria-expanded","true");
 };
 window.pfShowPage = function(tab){
+  try{ window.pfSplitHeroWords(); }catch(e){}
   var appView=document.getElementById("appView");
+  try{
+    var _nm=false;
+    try{ _nm=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
+    try{ if(typeof REDUCED!=="undefined"&&REDUCED) _nm=true; }catch(e){}
+    try{ var _pp=(typeof pfPrefs==="function")?pfPrefs():null; if(_pp&&_pp.reducedMotion) _nm=true; }catch(e){}
+    if(!_nm){
+      var _items=[];
+      document.querySelectorAll('[data-pf-page="'+tab+'"]').forEach(function(el){
+        if(appView&&el.closest("#appView")!==appView) return;
+        if(el.id==="pfPrivacySection") return;
+        _items.push(el);
+      });
+      _items.slice(0,6).forEach(function(el,i){
+        el.classList.remove("pf-justEntered"); void el.offsetWidth;
+        el.style.animationDelay=(i*45)+"ms"; el.classList.add("pf-justEntered");
+      });
+    }
+  }catch(e){}
   document.querySelectorAll("[data-pf-page]").forEach(function(el){
     if(appView && el.closest("#appView")!==appView) return;
     el.classList.toggle("pf-page-hidden", el.getAttribute("data-pf-page")!==tab);
