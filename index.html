@@ -121,7 +121,7 @@ h1{font-size:34px}
 .bottomNav5{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:2px;background:light-dark(rgba(255,255,255,.96),rgba(20,26,33,.96));border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px rgba(16,24,40,.18);padding:5px;box-sizing:border-box}
 .bottomNav5 button{flex:1 1 0;min-width:0;min-height:52px;border:1px solid transparent;border-radius:15px;background:transparent;color:var(--muted);font-size:14px;font-weight:850;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto;margin-top:0;padding:10px 2px}
 .bottomNav5 button.isActive{background:#2f7fb8;color:#fff;border-color:#2f7fb8;box-shadow:0 6px 16px rgba(47,127,184,.35)}
-#appView{padding-bottom:92px}
+#appView{padding-bottom:28px}
 @media(prefers-reduced-motion:reduce){.finishRing{animation:none}.heroProgress span{transition:none}}
 .bottomNav5{width:100%;box-sizing:border-box}
 .bottomNav5 button{min-width:0;padding:10px 2px;font-size:14px}
@@ -326,14 +326,7 @@ input::placeholder{color:var(--muted)}
 </section>
 
 <section id="appView" hidden>
-<nav class="bottomNav5" aria-label="App sections">
-<button type="button" class="isActive" aria-current="page" data-nav5="today">Today</button>
-<button type="button" data-nav5="timer">Timer</button>
-<button type="button" data-nav5="meals">Meals</button>
-<button type="button" data-nav5="photos">Photos</button>
-<button type="button" data-nav5="plan">Plan</button>
-<button type="button" data-nav5="settings">Settings</button>
-</nav>
+
 <div class="brandHeader"><button type="button" class="pf-menuBtn" id="pfMenuBtn" aria-label="Open menu" aria-expanded="false"><span aria-hidden="true">☰</span><span class="pf-menuBtnLabel">Menu</span></button><svg class="logoBig" viewBox="0 0 100 100" role="img" aria-label="POWA FORGE logo"><rect x="4" y="4" width="92" height="92" rx="22" fill="#ff5a1f"/><path d="M56 10 24 54h19l-7 34 36-46H53l9-32z" fill="#ffffff"/><rect x="20" y="68" width="60" height="9" rx="4.5" fill="#101418"/><rect x="11" y="62" width="11" height="21" rx="4" fill="#101418"/><rect x="78" y="62" width="11" height="21" rx="4" fill="#101418"/></svg><div><div class="brandName">POWA FORGE</div><div class="brandTag">Build muscle. Tone firm. Show up daily.</div></div></div>
 
 
@@ -2558,8 +2551,7 @@ window.pfShowPage = function(tab){
     new MutationObserver(function(){
       var priv=document.getElementById("pfPrivacySection");
       if(av.hidden){ var m=document.querySelector("main"); if(priv && m) m.insertBefore(priv, av); if(priv) priv.style.display=""; return; }
-      var t=document.querySelector("[data-nav5].isActive");
-      window.pfShowPage(t ? t.getAttribute("data-nav5") : "today");
+      var t=document.querySelector("[data-pf-drawer-tab].isActive"); window.pfShowPage(t ? t.getAttribute("data-pf-drawer-tab") : "today");
     }).observe(av,{attributes:true,attributeFilter:["hidden"]});
   }
   window.pfShowPage("today");
