@@ -204,6 +204,9 @@ select.mealInput{padding-right:34px}
 .pfHomeNextLabel{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#ffe9d6;margin:0 0 6px}
 .pfHomeNext{font-size:21px;line-height:1.35;font-weight:900;color:#fff}
 .pfHomeCount{font-size:16px;font-weight:800;color:#ffedd5;margin-top:6px}
+.pfHomeStreak{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.pfHomeStreakMain{background:#fff;color:#c2410c;border-radius:999px;padding:8px 14px;font-size:17px;font-weight:900;line-height:1.2}
+.pfHomeStreakBest{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 12px;font-size:15px;font-weight:800;line-height:1.2;color:#fff7ed}
 .pfHomeCta{width:100%;min-height:72px;margin:0;border:0;border-radius:20px;background:#fff;color:#c2410c;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.22)}
 .pfHomeNote{font-size:15px;line-height:1.5;font-weight:700;color:#ffe9d6;margin:12px 2px 0}
 .pfHomeGrid{display:flex;flex-direction:column;gap:12px;margin:0 0 16px}
@@ -416,6 +419,7 @@ input::placeholder{color:var(--muted)}
 <p class="pfHomeNextLabel">Next workout</p>
 <div id="pfHomeNext" class="pfHomeNext">Your next workout is ready</div>
 <div id="pfHomeCount" class="pfHomeCount"></div>
+<div id="pfHomeStreak" class="pfHomeStreak" aria-label="Streak"></div>
 </div>
 <button type="button" class="pfHomeCta" data-pf-home-go="today">▶ Open today’s exercise</button>
 <p class="pfHomeNote">The exercise page shows today’s workout move by move. When you are ready to train, the timer page guides you through it.</p>
@@ -429,7 +433,7 @@ input::placeholder{color:var(--muted)}
 <p class="note pfHomeFoot">Your done ticks, plan, meals and photos stay saved on this device. Open the Menu at the top left any time to move between pages.</p>
 </section>
 <section class="hero" id="heroSection" aria-label="Today workout" data-pf-page="today">
-<div class="heroTopRow"><span class="heroEyebrow" id="heroEyebrow">Next workout · Week 1</span><span class="heroStreak" id="heroStreak">Day 1 — start strong</span></div>
+<div class="heroTopRow"><span class="heroEyebrow" id="heroEyebrow">Next workout · Week 1</span><span class="heroStreak" id="heroStreak">Start your streak today</span></div>
 <h2 class="heroTitle" id="heroTitle">Easy start</h2>
 <p class="heroSub" id="heroSub"></p>
 <div class="heroVisual"><canvas class="model" id="heroCanvas" aria-label="Animated 3D model. Drag to turn it round."></canvas></div>
@@ -1354,6 +1358,46 @@ var DONE_KEY = "exercise-routine-done-v1";
 var completed = new Set();
 try{ completed = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]")); }catch(e){}
 function saveDone(){ try{ localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(completed))); }catch(e){} }
+function pfStreakTrainingDays(){
+  try{ var s=JSON.parse(localStorage.getItem("powa-forge-settings-v1")||"{}"); if(Array.isArray(s.trainingDays)&&s.trainingDays.length) return s.trainingDays; }catch(e){}
+  return ["Monday","Tuesday","Wednesday","Thursday","Friday"];
+}
+function pfStreakParse(iso){ if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||"")) return null; var d=new Date(iso+"T12:00:00Z"); return isNaN(d.getTime())?null:d; }
+function pfStreakAdd(iso,days){ var d=pfStreakParse(iso); if(!d) return null; d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10); }
+function pfStreakWeekday(iso){ var d=pfStreakParse(iso); if(!d) return ""; return ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getUTCDay()]; }
+function pfStreakTrainingSet(days){
+  var all=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var wanted={};
+  (days||[]).forEach(function(day){ var clean=String(day||"").trim().toLowerCase(); if(!clean) return; for(var i=0;i<all.length;i++){ if(all[i].toLowerCase()===clean||all[i].toLowerCase().indexOf(clean)===0){ wanted[all[i]]=true; break; } } });
+  if(!Object.keys(wanted).length){ ["Monday","Tuesday","Wednesday","Thursday","Friday"].forEach(function(d){ wanted[d]=true; }); }
+  return wanted;
+}
+function pfStreakIsTraining(iso,set){ return !!pfStreakParse(iso)&&!!set[pfStreakWeekday(iso)]; }
+function pfStreakStep(iso,delta,set){ var c=iso; for(var i=0;i<3700;i++){ var n=pfStreakAdd(c,delta); if(!n) return null; c=n; if(pfStreakIsTraining(c,set)) return c; } return null; }
+function streakCompute(doneDates,trainingDays,todayStr){
+  var training=pfStreakTrainingSet(trainingDays||pfStreakTrainingDays());
+  var doneAll={}; var list=[];
+  var src=doneDates||completed;
+  if(src&&typeof src.forEach==="function"){ src.forEach(function(d){ list.push(d); }); }
+  list.forEach(function(d){ if(pfStreakParse(d)) doneAll[d]=true; });
+  var doneTraining=Object.keys(doneAll).filter(function(d){ return pfStreakIsTraining(d,training); }).sort();
+  if(!doneTraining.length) return {current:0,best:0};
+  var best=1; var run=1;
+  for(var i=1;i<doneTraining.length;i++){ run=(pfStreakStep(doneTraining[i-1],1,training)===doneTraining[i])?run+1:1; if(run>best) best=run; }
+  var todayISO=(todayStr&&pfStreakParse(todayStr))?todayStr:todayLocal();
+  var last=doneTraining[doneTraining.length-1];
+  var missed=false;
+  if(last<todayISO){ var cursor=pfStreakStep(last,1,training); var guard=0; while(cursor&&cursor<todayISO&&guard<3700){ if(!doneAll[cursor]){ missed=true; break; } cursor=pfStreakStep(cursor,1,training); guard++; } }
+  if(missed) return {current:0,best:best};
+  var current=1; var cur=last;
+  for(var j=0;j<3700;j++){ var prev=pfStreakStep(cur,-1,training); if(!prev||!doneAll[prev]) break; current++; cur=prev; }
+  return {current:current,best:best};
+}
+function pfStreakDayWord(n){ return n===1?"1 day":(n+" days"); }
+function pfStreakTexts(st){
+  var main=st.current>0?(st.current+"-day streak"):(completed.size>0?"Next workout starts a new streak":"Start your streak today");
+  return {main:main,best:"Best streak: "+pfStreakDayWord(st.best)};
+}
 var selectedDate = null;
 
 /* ---- animated solid 3D models ---- */
@@ -1765,11 +1809,7 @@ function setOpeningMotivation(){
   var gm = document.getElementById("goalMotivation");
   if(!gm) return;
   var t = todayLocal();
-  var streak = 0;
-  for(var i = WORKOUTS.length - 1; i >= 0; i--){
-    if(!completed.has(WORKOUTS[i].date)) break;
-    streak++;
-  }
+  var streak = streakCompute(completed, pfStreakTrainingDays(), todayLocal()).current;
   if(completed.size === 0){ gm.textContent = MOTIVATION2[0]; }
   else if(streak >= 2){ gm.textContent = streak + " workouts in a row on your main plan \u2014 that streak is real. Protect it today."; }
   else { gm.textContent = MOTIVATION2[completed.size % MOTIVATION2.length]; }
@@ -2214,12 +2254,7 @@ function pqFocusOn(k){
 var pqTimer2 = null;
 var pqEnabled = false;
 function pqStreak2(){
-  var n = 0;
-  for(var i = WORKOUTS.length - 1; i >= 0; i--){
-    if(!completed.has(WORKOUTS[i].date)) break;
-    n++;
-  }
-  return n;
+  return streakCompute(completed, pfStreakTrainingDays(), todayLocal()).current;
 }
 function pqSavePlan(enableFlag){
   var data = {
@@ -2431,14 +2466,7 @@ var heroModel5 = null;
 try{ heroModel5 = registerModel(document.getElementById("heroCanvas"), "march"); }catch(e){}
 var WEEK_INTENSITY5 = ["Easy start","Moderate","Harder","Circuit week"];
 function heroStreak5(){
-  var t = todayLocal(); var n = 0;
-  for(var i = WORKOUTS.length - 1; i >= 0; i--){
-    var w = WORKOUTS[i];
-    if(w.date > t) continue;
-    if(!completed.has(w.date)) break;
-    n++;
-  }
-  return n;
+  return streakCompute(completed, pfStreakTrainingDays(), todayLocal()).current;
 }
 function heroFocus5(w){
   var text = w.exercises.map(function(e){ return e.name.toLowerCase(); }).join(" ");
@@ -2455,7 +2483,7 @@ function renderHero5(){
     var w = curWorkout(); var t = todayLocal();
     var st = heroStreak5();
     $("heroEyebrow").textContent = (w.date === t ? "Today" : "Next workout") + " \u00b7 Week " + w.week;
-    $("heroStreak").textContent = st > 0 ? (st + " in a row") : "Day 1 \u2014 start strong";
+    $("heroStreak").textContent = st > 0 ? (st + "-day streak") : "Start your streak today";
     $("heroTitle").textContent = w.title;
     $("heroSub").textContent = w.weekday + ", " + fmtDate(w.date) + " \u00b7 " + w.minutes + " \u00b7 at home, no equipment";
     var first = w.exercises[0];
@@ -2788,11 +2816,13 @@ window.pfShowPage = function(tab){
     try{
       var nextEl=document.getElementById("pfHomeNext");
       var countEl=document.getElementById("pfHomeCount");
+      var streakEl=document.getElementById("pfHomeStreak");
       var sub=document.getElementById("nextSub");
       var badge=document.getElementById("countBadge");
       var title=document.getElementById("nextTitle");
       if(nextEl) nextEl.textContent=(title && sub) ? (title.textContent+" \u2014 "+sub.textContent) : "Your next workout is ready";
       if(countEl) countEl.textContent=badge ? badge.textContent : "";
+      if(streakEl){ var _st=streakCompute(completed,pfStreakTrainingDays(),todayLocal()); var _tx=pfStreakTexts(_st); streakEl.innerHTML="<span class=\"pfHomeStreakMain\">"+_tx.main+"</span><span class=\"pfHomeStreakBest\">"+_tx.best+"</span>"; streakEl.setAttribute("aria-label","Current streak "+pfStreakDayWord(_st.current)+". Best streak "+pfStreakDayWord(_st.best)+"."); }
     }catch(e){}
   }
   document.querySelectorAll("[data-pf-home-go]").forEach(function(b){
